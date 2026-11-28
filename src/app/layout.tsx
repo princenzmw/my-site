@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { SITE } from "@/lib/portfolio";
+import { PUBLICATIONS, SITE } from "@/lib/portfolio";
 
 const satoshi = localFont({
   src: "../fonts/Satoshi-Variable.woff2",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Prince Nzamuwe",
   },
   description:
-    "Data scientist and ML engineer in Nairobi, Kenya. BSc Data Science student at USIU-Africa. Built Credio (ROC-AUC 0.869) and the FinAccess Kenya dashboard.",
+    "Data scientist and ML engineer in Nairobi. Built Credio (ROC-AUC 0.869), FinAccess Kenya, DukaPulse POS, Mzigo Chakula, and open SocArXiv research.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   authors: [{ name: SITE.name, url: SITE.github }],
@@ -114,7 +114,16 @@ const jsonLd = {
         "Survey Data Analysis",
         "Software Engineering",
       ],
-      sameAs: [SITE.linkedin, SITE.github],
+      sameAs: [SITE.linkedin, SITE.github, SITE.orcid, SITE.kaggle, SITE.devpost],
+    },
+    {
+      "@type": "ScholarlyArticle",
+      headline: PUBLICATIONS[0].title,
+      datePublished: PUBLICATIONS[0].publishedDate,
+      author: { "@id": `${SITE.url}/#person` },
+      publisher: { "@type": "Organization", name: "SocArXiv" },
+      sameAs: PUBLICATIONS[0].links.map((l) => l.href),
+      url: `${SITE.url}/research`,
     },
     {
       "@type": "WebSite",

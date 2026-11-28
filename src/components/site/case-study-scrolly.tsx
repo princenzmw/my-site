@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { EvidenceGallery } from "@/components/site/evidence-gallery";
 import type { Project } from "@/lib/portfolio";
 
 const SECTIONS = [
@@ -42,6 +43,11 @@ interface PipelineStage {
 interface ProjectArchitecture {
   frameworkBadge: string;
   systemTitle: string;
+  sectionHeadings: {
+    problem: string;
+    approach: string;
+    results: string;
+  };
   stages: Record<SectionId, PipelineStage>;
   realWorldConstraint?: {
     title: string;
@@ -65,6 +71,11 @@ const ARCHITECTURES: Record<string, ProjectArchitecture> = {
   credio: {
     frameworkBadge: "scikit-learn",
     systemTitle: "Credit Risk Scoring Pipeline",
+    sectionHeadings: {
+      problem: "Problem: Real underwriting cost vs. naive accuracy",
+      approach: "Approach: Leak-free pipelines and held-out selection",
+      results: "Results: Calibrated probabilities with receipts",
+    },
     stages: {
       problem: {
         title: "1. Ingestion & Clean",
@@ -117,6 +128,11 @@ const ARCHITECTURES: Record<string, ProjectArchitecture> = {
   finaccess: {
     frameworkBadge: "Power BI + pandas",
     systemTitle: "Financial Inclusion Analytics",
+    sectionHeadings: {
+      problem: "Problem: Locked 290 MB workbook and survey weights",
+      approach: "Approach: Bounded-memory XML streaming and weight calibration",
+      results: "Results: Reconciled toplines across 47 counties",
+    },
     stages: {
       problem: {
         title: "1. Workbook Pipeline",
@@ -169,6 +185,11 @@ const ARCHITECTURES: Record<string, ProjectArchitecture> = {
   dukapulse: {
     frameworkBadge: "FastAPI + TimescaleDB",
     systemTitle: "Retail POS & Demand Forecasting",
+    sectionHeadings: {
+      problem: "Problem: Concurrent checkout races and noisy demand",
+      approach: "Approach: Atomic SQL guards, TimescaleDB rollups, and ONNX search",
+      results: "Results: Zero oversells in 10,000-attempt CI race and honest forecasts",
+    },
     stages: {
       problem: {
         title: "1. Timescale Hypertables",
@@ -221,6 +242,11 @@ const ARCHITECTURES: Record<string, ProjectArchitecture> = {
   "mzigo-chakula": {
     frameworkBadge: "Power BI + Python",
     systemTitle: "Star Schema & PBIR Architecture",
+    sectionHeadings: {
+      problem: "Problem: Local food price shocks hidden by national CPI",
+      approach: "Approach: 4-table TMDL star schema on 20 years of RTFP prices",
+      results: "Results: 15 validated DAX measures and a 46-visual PBIR report",
+    },
     stages: {
       problem: {
         title: "1. World Bank RTFP Ingestion",
@@ -569,7 +595,7 @@ export function CaseStudyScrolly({ project, inDev, nextProject }: CaseStudyScrol
               <span>THE CHALLENGE</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Problem: Real constraints vs. synthetic baselines
+              {arch?.sectionHeadings.problem ?? "Problem: Core domain constraints"}
             </h2>
             <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
               {project.problem}
@@ -596,7 +622,7 @@ export function CaseStudyScrolly({ project, inDev, nextProject }: CaseStudyScrol
               <span>ENGINEERING METHODOLOGY</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Approach: Leak-free pipelines and model benchmarks
+              {arch?.sectionHeadings.approach ?? "Approach: Engineering methodology"}
             </h2>
             <p className="text-base leading-relaxed text-foreground/90 sm:text-lg">
               {project.approach}
@@ -634,7 +660,7 @@ export function CaseStudyScrolly({ project, inDev, nextProject }: CaseStudyScrol
               <span>MEASURABLE OUTCOMES</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-              {inDev ? "Built so far" : "Results: Calibrated probabilities with receipts"}
+              {inDev ? "Built so far" : (arch?.sectionHeadings.results ?? "Results: Verified outcomes")}
             </h2>
 
             <ul className="space-y-3" aria-label={`Key results for ${project.name}`}>
@@ -661,12 +687,42 @@ export function CaseStudyScrolly({ project, inDev, nextProject }: CaseStudyScrol
               </div>
             )}
 
+            {project.receiptSnippet && (
+              <div className="overflow-hidden rounded-xl border bg-card/80 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/40 px-4 py-2.5">
+                  <p className="text-xs font-semibold text-foreground">{project.receiptSnippet.title}</p>
+                  <span className="font-mono text-[11px] text-muted-foreground">{project.receiptSnippet.source}</span>
+                </div>
+                <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-foreground/90">
+                  <code>{project.receiptSnippet.code}</code>
+                </pre>
+              </div>
+            )}
+
             {project.demoNote && (
               <p className="rounded-md border border-dashed border-border bg-muted/50 px-3.5 py-2.5 text-sm text-muted-foreground">
                 {project.demoNote}
               </p>
             )}
           </div>
+
+          {/* Visual Evidence Gallery */}
+          {project.gallery.length > 0 && (
+            <div id="evidence" className="cv-auto scroll-mt-24 space-y-5 rounded-2xl border bg-card/40 p-6 sm:p-8 backdrop-blur shadow-xs">
+              <div className="inline-flex items-center gap-2 rounded-md bg-muted px-2.5 py-1 font-mono text-xs font-semibold text-primary">
+                <span>EVIDENCE</span>
+                <span>/</span>
+                <span>PRODUCTION SCREENSHOTS & ARTIFACTS</span>
+              </div>
+              <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
+                Product & verification captures
+              </h2>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Screenshots and schema diagrams exported from the live app or public repository. Select any frame to inspect at full resolution.
+              </p>
+              <EvidenceGallery projectName={project.name} items={project.gallery} />
+            </div>
+          )}
 
           {/* 04: Stack & Verification */}
           <div id="stack" className="cv-auto scroll-mt-24 space-y-5 rounded-2xl border bg-card/40 p-6 sm:p-8 backdrop-blur shadow-xs">

@@ -6,9 +6,8 @@ import { SpotlightCard } from "@/components/site/spotlight-card";
 import type { Project } from "@/lib/portfolio";
 
 /**
- * Project card with an honest visual: typographic metric chips built from the
- * project's own numbers — no stock photography anywhere. "In development"
- * projects are labeled as such instead of showing invented metrics.
+ * Project card pairing metric chips, a live production screenshot strip,
+ * Problem/Approach/Results proof points, and direct verification links.
  */
 export function ProjectCard({
   project,
@@ -65,6 +64,26 @@ export function ProjectCard({
             ))}
           </ul>
         </div>
+
+        {/* Uncropped real-product evidence strip */}
+        <Link
+          href={`/projects/${project.id}`}
+          aria-label={`Open ${project.name} case study (${project.previewImage.label})`}
+          className="group relative block border-b bg-muted/35 p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg border bg-card">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.previewImage.src}
+              alt={project.previewImage.alt}
+              loading="lazy"
+              className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.015]"
+            />
+            <span className="absolute right-2 top-2 rounded border bg-background/90 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground shadow-xs backdrop-blur-sm">
+              {project.previewImage.label}
+            </span>
+          </div>
+        </Link>
 
         <div className="flex flex-1 flex-col gap-4 p-6">
           <div>
@@ -132,7 +151,6 @@ export function ProjectCard({
                   </a>
                 </Button>
               )}
-              {/* Case study: the full write-up lives on the project's own page */}
               <Link
                 href={`/projects/${project.id}`}
                 data-pla={`case-study-${project.id}`}

@@ -2,54 +2,59 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Github, Hammer } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
-import { PROJECTS } from "@/lib/portfolio";
+import { ShippedBuildsGrid } from "@/components/site/shipped-builds-grid";
+import { OpenSourceList } from "@/components/site/open-source-list";
+import { OPEN_SOURCE, PROJECTS, SHIPPED_BUILDS } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Four builds with receipts: Credio (ROC-AUC 0.869), FinAccess Kenya, DukaPulse retail POS, and Mzigo Chakula food-price BI on World Bank data.",
+    "Four flagship case studies plus hybrid AI, TimescaleDB, COBOL, and Solana builds, all backed by public repositories and automated tests.",
   alternates: { canonical: "/projects" },
   openGraph: {
     title: "Projects | Prince Nzamuwe",
     description:
-      "Four builds with receipts: Credio (ROC-AUC 0.869), FinAccess Kenya, DukaPulse retail POS, and Mzigo Chakula food-price BI.",
+      "Four flagship case studies plus hybrid AI, TimescaleDB, COBOL, and Solana builds, all backed by public repositories.",
     url: "/projects",
   },
   twitter: {
     title: "Projects | Prince Nzamuwe",
     description:
-      "Four builds with receipts: Credio (ROC-AUC 0.869), FinAccess Kenya, DukaPulse retail POS, and Mzigo Chakula food-price BI.",
+      "Credio, FinAccess Kenya, DukaPulse, Mzigo Chakula, plus shipped hackathon and data-engineering builds.",
   },
 };
 
 export default function ProjectsPage() {
   return (
     <PageShell>
-      <section className="py-20 sm:py-28">
+      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
-            kicker="Projects"
+            kicker="Flagship case studies"
             title="Every build, one page"
-            description="Each row links to a full case study: the problem, the approach, the measured results, and the repository to verify all of it."
+            description="Four core systems with full architecture write-ups, production captures, and test receipts, followed by shipped hackathon and tooling builds."
             level="h1"
           />
 
-          <ul className="reveal-view mx-auto mt-12 max-w-3xl space-y-4">
+          <ul className="reveal-view mx-auto mt-12 max-w-4xl space-y-4">
             {PROJECTS.map((p) => {
               const inDev = p.status === "in-development";
               return (
-                <li key={p.id}>
-                  <Link
-                    href={`/projects/${p.id}`}
-                    data-pla={`index-case-study-${p.id}`}
-                    className="lift group flex flex-col gap-3 rounded-xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-primary/5 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-                  >
-                    <div className="min-w-0">
+                <li
+                  key={p.id}
+                  className="lift rounded-xl border bg-card p-5 shadow-sm transition-shadow hover:shadow-md hover:shadow-primary/5"
+                >
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-lg font-bold tracking-tight">{p.name}</h2>
+                        <Link
+                          href={`/projects/${p.id}`}
+                          className="text-lg font-bold tracking-tight hover:text-primary hover:underline underline-offset-4"
+                        >
+                          {p.name}
+                        </Link>
                         {inDev ? (
                           <Badge variant="outline" className="border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-400">
                             <Hammer className="mr-1 h-3 w-3" aria-hidden />
@@ -74,18 +79,60 @@ export default function ProjectsPage() {
                         ))}
                       </ul>
                     </div>
-                    <span className="inline-flex shrink-0 items-center gap-2 self-start text-sm font-semibold text-primary sm:self-center">
-                      Case study
-                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                    </span>
-                  </Link>
+
+                    <div className="flex shrink-0 flex-wrap items-center gap-3 self-start sm:self-center">
+                      {p.demo && (
+                        <a
+                          href={p.demo}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-pla={`index-demo-${p.id}`}
+                          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium text-foreground hover:bg-accent"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5 text-primary" aria-hidden />
+                          Live app
+                        </a>
+                      )}
+                      <Link
+                        href={`/projects/${p.id}`}
+                        data-pla={`index-case-study-${p.id}`}
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-primary/10 px-3 py-1.5 text-sm font-semibold text-primary hover:bg-primary/15"
+                      >
+                        Case study
+                        <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                    </div>
+                  </div>
                 </li>
               );
             })}
           </ul>
+        </div>
+      </section>
 
-          <p className="reveal-view mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-            Prefer going straight to the code? The repositories are public:{" "}
+      <section id="shipped-builds" className="border-t bg-muted/40 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="More shipped systems"
+            title="Hackathons, telemetry & protocol builds"
+            description="Focused systems built across hybrid on-device AI, mainframe interpretation, TimescaleDB vector search, and Solana."
+          />
+          <ShippedBuildsGrid builds={SHIPPED_BUILDS} />
+        </div>
+      </section>
+
+      <section className="border-t py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Open source"
+            title="Upstream contributions"
+            description="Merged code and CI-verified pull requests across Python data and localization ecosystems."
+          />
+          <div className="mt-10">
+            <OpenSourceList items={OPEN_SOURCE} />
+          </div>
+          <p className="mt-10 text-center text-sm leading-relaxed text-muted-foreground">
+            All source repositories live on{" "}
             <a
               href="https://github.com/princenzmw"
               target="_blank"
@@ -94,20 +141,9 @@ export default function ProjectsPage() {
             >
               <Github className="h-3.5 w-3.5" aria-hidden />
               github.com/princenzmw
-            </a>{" "}
-            <span aria-hidden>(opens in a new tab)</span>
+            </a>
+            .
           </p>
-          <div className="mt-6 text-center">
-            <Button asChild variant="outline" className="min-h-11">
-              <a href="https://credio.nzamuwe.com/" target="_blank" rel="noopener noreferrer" data-pla="index-demo-credio">
-                <ExternalLink className="h-4 w-4" aria-hidden />
-                Try Credio live
-                <span className="ml-1.5 text-xs font-normal text-muted-foreground">
-                  (first load wakes the app, ~30s)
-                </span>
-              </a>
-            </Button>
-          </div>
         </div>
       </section>
     </PageShell>

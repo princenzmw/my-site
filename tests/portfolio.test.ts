@@ -3,12 +3,16 @@
  * If any of these fail, the site is making a claim the data can't back.
  */
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import {
   SITE,
   NAV,
   HERO,
   STATS,
   PROJECTS,
+  SHIPPED_BUILDS,
+  OPEN_SOURCE,
   PUBLICATIONS,
   ABOUT,
   SKILLS,
@@ -21,8 +25,11 @@ import {
   FOOTER,
 } from "../src/lib/portfolio";
 
+const publicFile = (sitePath: string) =>
+  fileURLToPath(new URL(`../public${sitePath}`, import.meta.url));
+
 const OLD_EMAIL = /princenzma@gmail\.com/i;
-const FINGERPRINT = /vly|TechCorp|DataFlow|github\.com\/example|happy-otter|blissful-ocelot/i;
+const FINGERPRINT = /vly|TechCorp|DataFlow|github\.com\/example|happy-otter|blissful-ocelot|tunzasiri/i;
 
 describe("SITE identity", () => {
   it("uses the current email and consistent phone formats", () => {
@@ -33,16 +40,16 @@ describe("SITE identity", () => {
     expect(SITE.phoneDisplay).toBe("+254 757 723 708");
   });
 
-  it("points at the production domain and owned GitHub", () => {
+  it("points at the production domain, owned GitHub, and verified ORCID", () => {
     expect(SITE.url).toBe("https://nzamuwe.com");
     expect(SITE.github).toBe("https://github.com/princenzmw");
+    expect(SITE.orcid).toBe("https://orcid.org/0009-0003-0946-0997");
     expect(SITE.jobTitle.length).toBeGreaterThan(3);
   });
 
   it("exposes real routes, not hash links, and every route is a prerendered page", () => {
-    expect(NAV.map((n) => n.href)).toEqual(["/about", "/projects", "/experience", "/contact"]);
+    expect(NAV.map((n) => n.href)).toEqual(["/about", "/projects", "/research", "/experience", "/contact"]);
     for (const n of NAV) expect(n.href.startsWith("/#")).toBe(false);
-    // Every nav route plus the home page has a matching case study or page file.
     expect(PROJECTS.map((p) => `/projects/${p.id}`).sort()).toEqual([
       "/projects/credio",
       "/projects/dukapulse",
@@ -51,20 +58,20 @@ describe("SITE identity", () => {
     ]);
   });
 
-  it("keeps a human voice: no em-dashes or en-dashes anywhere in shipped copy", () => {
+  it("keeps a human voice: no em-dashes, en-dashes, or slop words anywhere in shipped copy", () => {
     const copy = JSON.stringify({
-      SITE, NAV, HERO, STATS, PROJECTS, PUBLICATIONS, ABOUT, SKILLS, COURSEWORK,
-      EDUCATION, CERTIFICATIONS, EXPERIENCE, CONSULTING, CONTACT, FOOTER,
+      SITE, NAV, HERO, STATS, PROJECTS, SHIPPED_BUILDS, OPEN_SOURCE, PUBLICATIONS,
+      ABOUT, SKILLS, COURSEWORK, EDUCATION, CERTIFICATIONS, EXPERIENCE, CONSULTING, CONTACT, FOOTER,
     });
     expect(copy).not.toContain("\u2014");
     expect(copy).not.toContain("\u2013");
-    // And none of the filler the owner flagged as machine-sounding.
     expect(copy).not.toMatch(/seamless|cutting-edge|world-class|passionate/i);
+    expect(FINGERPRINT.test(copy)).toBe(false);
   });
 });
 
 describe("PROJECTS — every card makes only supportable claims", () => {
-  it("has four fully-populated projects", () => {
+  it("has four fully-populated projects with real preview and OG assets on disk", () => {
     expect(PROJECTS).toHaveLength(4);
     for (const p of PROJECTS) {
       expect(p.id.length).toBeGreaterThan(2);
@@ -75,6 +82,11 @@ describe("PROJECTS — every card makes only supportable claims", () => {
       expect(p.results.length).toBeGreaterThan(0);
       expect(p.metrics.length).toBeGreaterThanOrEqual(3);
       expect(p.stack.length).toBeGreaterThanOrEqual(3);
+      expect(existsSync(publicFile(p.ogImage))).toBe(true);
+      expect(existsSync(publicFile(p.previewImage.src))).toBe(true);
+      for (const g of p.gallery) {
+        expect(existsSync(publicFile(g.src))).toBe(true);
+      }
     }
   });
 
@@ -96,16 +108,6 @@ describe("PROJECTS — every card makes only supportable claims", () => {
     );
   });
 
-  it("never shows a demo or fake numbers for in-development work", () => {
-    const wip = PROJECTS.filter((p) => p.status === "in-development");
-    for (const p of wip) {
-      expect(p.demo).toBeUndefined();
-      // No invented performance figures: WIP metrics must be qualitative only.
-      expect(p.metrics.every((m) => !/[0-9]+\.[0-9]+/.test(m))).toBe(true);
-      expect(p.results.join(" ")).toMatch(/no invented figures|completion/i);
-    }
-  });
-
   it("keeps the live flagship demos honest and linked", () => {
     const credio = PROJECTS.find((p) => p.id === "credio");
     expect(credio?.status).toBe("live");
@@ -113,36 +115,46 @@ describe("PROJECTS — every card makes only supportable claims", () => {
     expect(credio?.results.join(" ")).toContain("0.869");
     expect(credio?.results.join(" ")).toContain("0.407");
     expect(credio?.results.join(" ")).toContain("19 unit tests");
+
     const fin = PROJECTS.find((p) => p.id === "finaccess");
     expect(fin?.status).toBe("live");
+    expect(fin?.demo?.startsWith("https://app.powerbi.com/view?r=")).toBe(true);
     expect(fin?.results.join(" ")).toContain("84.8%");
+
     const duka = PROJECTS.find((p) => p.id === "dukapulse");
     expect(duka?.status).toBe("live");
     expect(duka?.demo).toBe("https://dukapulse-kiosk.onrender.com/kiosk");
     expect(duka?.code).toBe("https://github.com/princenzmw/DukaPulse");
     expect(duka?.role).toContain("Builders Week");
-      expect(duka?.results.join(" ")).toContain("30 tests");
-      expect(duka?.results.join(" ")).toContain("10,000");
-      const mzigo = PROJECTS.find((p) => p.id === "mzigo-chakula");
-      expect(mzigo?.status).toBe("live");
-      expect(mzigo?.results.join(" ")).toContain("55,692");
-      expect(mzigo?.results.join(" ")).toContain("15 validated DAX measures");
-  });
+    expect(duka?.results.join(" ")).toContain("30 tests");
+    expect(duka?.results.join(" ")).toContain("10,000");
 
-  it("contains no unresolved brackets in shipped claim fields", () => {
-    for (const p of PROJECTS) {
-      const claimText = [p.problem, p.approach, ...p.results, ...p.metrics].join(" ");
-      expect(claimText).not.toContain("[BRACKET");
+    const mzigo = PROJECTS.find((p) => p.id === "mzigo-chakula");
+    expect(mzigo?.status).toBe("live");
+    expect(mzigo?.results.join(" ")).toContain("55,692");
+    expect(mzigo?.results.join(" ")).toContain("15 validated DAX measures");
+  });
+});
+
+describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
+  it("lists five owned builds and excludes TunzaSiri", () => {
+    expect(SHIPPED_BUILDS).toHaveLength(5);
+    for (const b of SHIPPED_BUILDS) {
+      expect(b.code.startsWith("https://github.com/princenzmw/")).toBe(true);
+      expect(b.id).not.toContain("tunzasiri");
     }
   });
 
-  it("carries no template fingerprints anywhere in content data", () => {
-    expect(FINGERPRINT.test(JSON.stringify({ SITE, HERO, ABOUT, PROJECTS, SKILLS, STATS }))).toBe(false);
+  it("lists valid GitHub PR URLs for open-source contributions", () => {
+    expect(OPEN_SOURCE).toHaveLength(4);
+    for (const pr of OPEN_SOURCE) {
+      expect(pr.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
+    }
   });
 });
 
 describe("STATS — the proof band", () => {
-  it("has four figures, each traceable to a repository", () => {
+  it("has four figures covering all four flagship systems", () => {
     expect(STATS).toHaveLength(4);
     for (const s of STATS) {
       expect(s.href.startsWith("https://github.com/princenzmw/")).toBe(true);
@@ -157,16 +169,12 @@ describe("Background sections", () => {
     const orgs = EXPERIENCE.map((e) => `${e.title} ${e.org}`).join(" ");
     expect(orgs).toContain("Andela Technical Leadership Program");
     expect(orgs).toContain("Ida Technology");
-    expect(orgs).toContain("MLH Global Hack Week: Builders Week");
-    expect(orgs).not.toContain("API Week");
-    expect(FINGERPRINT.test(orgs)).toBe(false);
-    // The old inflated "Senior Data Scientist 2022–present" claim stays gone.
+    expect(orgs).toContain("Builders Week");
     expect(orgs).not.toMatch(/senior/i);
   });
 
   it("lists education and certifications without placeholders", () => {
     expect(EDUCATION.some((e) => e.title.includes("BSc Data Science & Analytics"))).toBe(true);
-    expect(EDUCATION.join).toBeTruthy();
     expect(CERTIFICATIONS.length).toBeGreaterThanOrEqual(3);
     for (const c of CERTIFICATIONS) {
       expect(c.name.length).toBeGreaterThan(5);

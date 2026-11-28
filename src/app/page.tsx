@@ -14,6 +14,7 @@ import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ProjectCard } from "@/components/site/project-card";
 import { PublicationCard } from "@/components/site/publication-card";
+import { OpenSourceList } from "@/components/site/open-source-list";
 import { RoleRotator } from "@/components/site/role-rotator";
 import dynamic from "next/dynamic";
 
@@ -31,7 +32,7 @@ const RocPanel = dynamic(
   }
 );
 import { HeroRocBg } from "@/components/site/hero-roc-bg";
-import { HERO, PROJECTS, PUBLICATIONS, SITE, STATS } from "@/lib/portfolio";
+import { HERO, OPEN_SOURCE, PROJECTS, PUBLICATIONS, SITE, STATS } from "@/lib/portfolio";
 
 const CHANNELS = [
   { icon: Linkedin, label: "LinkedIn", value: "in/princenzmw", href: SITE.linkedin, pla: "linkedin" },
@@ -66,8 +67,8 @@ export default function Home() {
               {HERO.subheadline}
             </p>
 
-            {/* Recruiter-first CTAs — booking/pricing is NOT the first action */}
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            {/* Recruiter-first CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="shine min-h-11">
                 <Link href={HERO.primaryCta.href}>
                   {HERO.primaryCta.label}
@@ -80,23 +81,32 @@ export default function Home() {
                   {HERO.secondaryCta.label}
                 </a>
               </Button>
+              <Button asChild size="lg" variant="ghost" className="min-h-11">
+                <a href={HERO.backendCta.href} download data-pla="resume-backend-download">
+                  <Download className="h-4 w-4" aria-hidden />
+                  {HERO.backendCta.label}
+                </a>
+              </Button>
+            </div>
+
+            <div className="mt-4">
               <a
                 href={HERO.tertiaryCta.href}
                 data-pla="email-hero"
-                className="inline-flex min-h-11 items-center gap-2 px-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
               >
                 <Mail className="h-4 w-4" aria-hidden />
                 {HERO.tertiaryCta.label}: prince@nzamuwe.com
               </a>
             </div>
 
-            <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
+            <p className="mt-4 flex items-center gap-2 text-sm text-muted-foreground">
               <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden />
               Every metric on this page links to the repository it came from. Clone it. Rerun it. Check me.
             </p>
           </div>
 
-          {/* Signature moment: Credio's ROC curve, drawn */}
+          {/* Signature moment: Credio's ROC curve on the 30K held-out split */}
           <div className="flex justify-center lg:justify-end">
             <RocPanel />
           </div>
@@ -135,10 +145,9 @@ export default function Home() {
           <SectionHeading
             kicker="Featured work"
             title="Projects with receipts"
-            description="Public repositories you can clone, rerun, and critique, plus one built in the open right now. Every project has a case-study page."
+            description="Public repositories you can clone, rerun, and critique. Every flagship card links to its live system and full case study."
             size="large"
           />
-          {/* Alternating 2/1-column rhythm, same as the reviewed design */}
           <div className="mt-12 grid gap-6 lg:grid-cols-3">
             {PROJECTS.map((project, i) => (
               <div key={project.id} className={i % 2 === 0 ? "lg:col-span-2" : ""}>
@@ -149,10 +158,25 @@ export default function Home() {
           <div className="mt-10 text-center">
             <Button asChild variant="outline" size="lg" className="min-h-11">
               <Link href="/projects">
-                Browse all projects
+                Browse all projects & shipped builds
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================== OPEN SOURCE ========================== */}
+      <section id="open-source" className="cv-auto border-t bg-muted/40 py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Open source"
+            title="Upstream pull requests"
+            description="Merged fixes and CI-verified contributions to Python data, visualization, and localization libraries."
+            size="large"
+          />
+          <div className="mt-10">
+            <OpenSourceList items={OPEN_SOURCE} />
           </div>
         </div>
       </section>
@@ -163,7 +187,7 @@ export default function Home() {
           <SectionHeading
             kicker="Research"
             title="Publications & working papers"
-            description="Peer-reviewed submissions, open preprints, and reproducible replication packages archived with DOIs."
+            description="Working papers, open preprints, and reproducible replication packages archived with DOIs."
             size="large"
           />
           <div className="mx-auto mt-12 max-w-4xl space-y-6">
@@ -174,6 +198,14 @@ export default function Home() {
                 style={{ animationDelay: `${i * 80}ms` }}
               />
             ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Button asChild variant="outline" size="lg" className="min-h-11">
+              <Link href="/research">
+                Open Research Hub & BibTeX
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -220,7 +252,13 @@ export default function Home() {
             <Button asChild size="lg" variant="outline" className="min-h-11">
               <a href={SITE.resume} download data-pla="resume-download">
                 <Download className="h-4 w-4" aria-hidden />
-                Résumé (PDF)
+                Data Science CV
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="min-h-11">
+              <a href={SITE.resumeBackend} download data-pla="resume-backend-download">
+                <Download className="h-4 w-4" aria-hidden />
+                Backend CV
               </a>
             </Button>
           </div>

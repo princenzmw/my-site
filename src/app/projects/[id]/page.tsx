@@ -54,6 +54,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: `${p.name} | ${SITE.name}`,
       description: p.tagline,
       url: `/projects/${p.id}`,
+      images: [{ url: p.ogImage, width: 1200, height: 630, alt: p.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${p.name} | ${SITE.name}`,
+      description: p.tagline,
+      images: [p.ogImage],
     },
   };
 }

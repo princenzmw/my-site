@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { CalendarCheck, Clock, ShieldCheck } from "lucide-react";
+import { CalendarCheck, Clock, Download, ShieldCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
 import { CopyEmail } from "@/components/site/copy-email";
 import { ContactForm } from "@/components/site/contact-form";
@@ -58,6 +59,21 @@ export default function ContactPage() {
 
           <div className="mt-8 flex justify-center">
             <CopyEmail email={SITE.email} />
+          </div>
+
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5">
+            <Button asChild size="sm" variant="outline" className="min-h-10">
+              <a href={SITE.resume} download data-pla="contact-resume-ds">
+                <Download className="h-4 w-4" aria-hidden />
+                Data Science CV (PDF)
+              </a>
+            </Button>
+            <Button asChild size="sm" variant="outline" className="min-h-10">
+              <a href={SITE.resumeBackend} download data-pla="contact-resume-be">
+                <Download className="h-4 w-4" aria-hidden />
+                Backend SWE CV (PDF)
+              </a>
+            </Button>
           </div>
 
           <p className="mt-8 text-sm text-muted-foreground">{CONSULTING.text}</p>

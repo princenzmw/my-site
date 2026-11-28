@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Award, GraduationCap, MapPin } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from "@/lib/portfolio";
+import { OpenSourceList } from "@/components/site/open-source-list";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, OPEN_SOURCE } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -98,6 +99,17 @@ export default function ExperiencePage() {
                   </li>
                 ))}
               </ul>
+            </div>
+          </div>
+
+          <div className="reveal-view mx-auto mt-14 max-w-4xl">
+            <SectionHeading
+              kicker="Upstream engineering"
+              title="Open-source pull requests"
+              description="Merged and CI-verified upstream contributions alongside core projects."
+            />
+            <div className="mt-8">
+              <OpenSourceList items={OPEN_SOURCE} />
             </div>
           </div>
         </div>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { MapPin } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, BookOpen, ExternalLink, MapPin } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
-import { PublicationCard } from "@/components/site/publication-card";
 import { SectionHeading } from "@/components/site/section-heading";
 import { ABOUT, COURSEWORK, PUBLICATIONS, SITE, SKILLS } from "@/lib/portfolio";
 
@@ -25,6 +26,8 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const leadPub = PUBLICATIONS[0];
+
   return (
     <PageShell>
       {/* ============================== STORY ============================= */}
@@ -59,6 +62,15 @@ export default function AboutPage() {
               <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
                 Part-time engineering
               </Badge>
+              <a
+                href={SITE.orcid}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs text-muted-foreground hover:border-primary hover:text-primary"
+              >
+                ORCID 0009-0003-0946-0997
+                <ExternalLink className="h-3 w-3" aria-hidden />
+              </a>
               <Badge variant="outline" className="text-muted-foreground">
                 {SITE.location}
               </Badge>
@@ -73,7 +85,7 @@ export default function AboutPage() {
           <SectionHeading
             kicker="Skills"
             title="Evidence over percentages"
-            description="No “Python 95%” bars. Every group links to the project that proves it: if I list it, you can watch me use it."
+            description="No “Python 95%” bars. Every group links to the project or PR that proves it: if I list it, you can watch me use it."
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {SKILLS.map((group, i) => (
@@ -127,22 +139,26 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* =========================== PUBLICATIONS ========================= */}
-      <section id="publications" className="border-t bg-muted/40 py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <SectionHeading
-            kicker="Research"
-            title="Publications & working papers"
-            description="Open preprints, methodological audits, and replication datasets archived with DOIs."
-          />
-          <div className="mx-auto mt-12 max-w-4xl space-y-6">
-            {PUBLICATIONS.map((pub, i) => (
-              <PublicationCard
-                key={pub.id}
-                publication={pub}
-                style={{ animationDelay: `${i * 80}ms` }}
-              />
-            ))}
+      {/* =========================== RESEARCH CALLOUT ===================== */}
+      <section className="border-t bg-muted/40 py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="flex flex-col gap-5 rounded-xl border bg-card p-6 shadow-xs sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <p className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-primary">
+                <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                {leadPub.venue}
+              </p>
+              <h2 className="text-lg font-bold tracking-tight">{leadPub.title}</h2>
+              <p className="text-sm text-muted-foreground">
+                Full SocArXiv preprint, Zenodo replication data, key empirical contrasts, and BibTeX citation.
+              </p>
+            </div>
+            <Button asChild className="min-h-11 shrink-0">
+              <Link href="/research">
+                View Research
+                <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>

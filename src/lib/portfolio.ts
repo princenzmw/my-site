@@ -2,7 +2,7 @@
  * nzamuwe.com: single source of truth for all site content.
  *
  * Every claim below traces to Prince's resume, a public repository,
- * or a live demo.
+ * a DOI archive, or a live demo.
  *
  * Shipped copy is written in a direct human voice: no em dashes, en dashes, or filler words.
  */
@@ -20,16 +20,21 @@ export const SITE = {
   whatsapp: "https://wa.me/254757723708",
   github: "https://github.com/princenzmw",
   linkedin: "https://www.linkedin.com/in/princenzmw/",
+  orcid: "https://orcid.org/0009-0003-0946-0997",
+  kaggle: "https://www.kaggle.com/princenzmw",
+  devpost: "https://devpost.com/princenzmw",
   credio: "https://credio.nzamuwe.com/",
   url: "https://nzamuwe.com",
   ogImage: "/og-image.png",
   resume: "/resume.pdf",
+  resumeBackend: "/resume-backend.pdf",
 } as const;
 
 /** Real routes, not hash links: each nav item is a prerendered page. */
 export const NAV = [
   { label: "About", href: "/about" },
   { label: "Projects", href: "/projects" },
+  { label: "Research", href: "/research" },
   { label: "Experience", href: "/experience" },
   { label: "Contact", href: "/contact" },
 ] as const;
@@ -51,17 +56,26 @@ export const HERO = {
   subheadline:
     "Third-year BSc Data Science & Analytics student at USIU-Africa (expected 2028), trained through ALX and Andela's ATLP. I build the whole stack: PostgreSQL schemas, Python machine learning, FastAPI services, React front ends. Tested, documented, deployed.",
   primaryCta: { label: "View projects", href: "/projects" },
-  secondaryCta: { label: "Download résumé (PDF)", href: "/resume.pdf" },
+  secondaryCta: { label: "Data Science CV (PDF)", href: "/resume.pdf" },
+  backendCta: { label: "Backend CV (PDF)", href: "/resume-backend.pdf" },
   tertiaryCta: { label: "Hiring? Email me", href: "mailto:prince@nzamuwe.com" },
 } as const;
 
 /** Count-up targets. Every number is reproducible from the linked repository. */
 export const STATS = [
-  { value: 150000, decimals: 0, suffix: "", label: "borrowers modeled in Credio", href: "https://github.com/princenzmw/credit-risk-scorecard" },
-  { value: 0.869, decimals: 3, suffix: "", label: "ROC-AUC on a held-out test set", href: "https://github.com/princenzmw/credit-risk-scorecard" },
-  { value: 28.1, decimals: 1, suffix: "M", label: "Kenyan adults represented in FinAccess", href: "https://github.com/princenzmw/finaccess-kenya-dashboard" },
-  { value: 84.8, decimals: 1, suffix: "%", label: "formal financial access, matching the published topline", href: "https://github.com/princenzmw/finaccess-kenya-dashboard" },
+  { value: 0.869, decimals: 3, suffix: "", label: "held-out ROC-AUC in Credio", href: "https://github.com/princenzmw/credit-risk-scorecard" },
+  { value: 10000, decimals: 0, suffix: "", label: "concurrent race checks, 0 oversells in DukaPulse", href: "https://github.com/princenzmw/DukaPulse" },
+  { value: 28.1, decimals: 1, suffix: "M", label: "Kenyan adults reconciled in FinAccess (84.8%)", href: "https://github.com/princenzmw/finaccess-kenya-dashboard" },
+  { value: 55692, decimals: 0, suffix: "", label: "food price records across 233 Kenya markets", href: "https://github.com/princenzmw/mzigo-chakula" },
 ] as const;
+
+export type ProjectGalleryItem = {
+  src: string;
+  alt: string;
+  title: string;
+  caption: string;
+  badge?: string;
+};
 
 export type Project = {
   id: string;
@@ -78,6 +92,19 @@ export type Project = {
   codeLabel?: string;
   demo?: string;
   demoNote?: string;
+  ogImage: string;
+  previewImage: {
+    src: string;
+    alt: string;
+    label: string;
+  };
+  gallery: ProjectGalleryItem[];
+  receiptSnippet?: {
+    title: string;
+    language: string;
+    code: string;
+    source: string;
+  };
   accent: string;
   accentSolid: string;
   featured?: boolean;
@@ -98,14 +125,55 @@ export const PROJECTS: Project[] = [
       "Leak-free pipeline on 150,000 real borrower records, with special codes and 20% missing income handled inside the scikit-learn pipeline. I built a logistic scorecard baseline (0.823 ROC-AUC on validation) and a gradient-boosting model, then picked between them on a held-out test set, not on the leaderboard.",
     results: [
       "ROC-AUC 0.869 · PR-AUC 0.407 · KS 0.584 · Brier 0.0486",
-      "Calibrated risk bands: observed default runs from 1.1% (safest band) to 39.0% (riskiest), with a cost-based approval threshold",
-      "Tested class weights and SMOTE, then rejected both because they distorted predicted probabilities",
+      "Calibrated risk bands: observed default runs from 1.1% (safest band) to 39.0% (riskiest), with a cost-based approval threshold (0.16 at 5:1 FN:FP cost ratio)",
+      "Tested class weights and SMOTE, then rejected both because they distorted predicted probabilities (Brier worsened from 0.0493 to 0.1398 and 0.0601)",
       "Streamlit app with per-applicant explanations, 19 unit tests, and GitHub Actions CI",
     ],
     stack: ["Python", "scikit-learn", "pandas", "Streamlit", "pytest", "GitHub Actions"],
     metrics: ["0.869 ROC-AUC", "0.407 PR-AUC", "150K borrowers", "19 tests"],
     code: "https://github.com/princenzmw/credit-risk-scorecard",
     demo: "https://credio.nzamuwe.com/",
+    ogImage: "/assets/credio/og-image.png",
+    previewImage: {
+      src: "/assets/credio/app-score.webp",
+      alt: "Credio Streamlit scoring screen showing a 36.2% probability of default and top risk drivers",
+      label: "Live Applicant Scoring",
+    },
+    gallery: [
+      {
+        src: "/assets/credio/app-score.webp",
+        alt: "Credio applicant scoring interface with risk band and feature attribution chart",
+        title: "Applicant Scorecard & Explanation",
+        caption: "Live Streamlit app showing predicted default odds, risk band assignment, and feature-level driver contributions at threshold 0.16.",
+        badge: "Streamlit UI",
+      },
+      {
+        src: "/assets/credio/app-performance.webp",
+        alt: "Credio model performance view showing risk bands and calibration metrics",
+        title: "Validation & Band Performance",
+        caption: "Observed delinquency steps cleanly across Low (1.14%), Moderate (4.96%), High (12.81%), and Very High (38.98%) test bands.",
+        badge: "Model Telemetry",
+      },
+      {
+        src: "/assets/credio/calibration-test.webp",
+        alt: "Calibration reliability plot on the 30,000-borrower held-out test split",
+        title: "Held-Out Calibration Curve",
+        caption: "Decile calibration check across 30,000 test borrowers confirming predicted probabilities track actual defaults without SMOTE distortion.",
+        badge: "Brier 0.0486",
+      },
+    ],
+    receiptSnippet: {
+      title: "Champion vs. Resampling Audit (Validation Set, n = 30,000)",
+      language: "text",
+      source: "reports/resampling_check.csv",
+      code: [
+        "variant                                 roc_auc   pr_auc     ks    brier",
+        "Logistic, no resampling                  0.8232   0.3542   0.514  0.0516",
+        "Logistic, class_weight=balanced          0.8247   0.3554   0.514  0.1529  # broken odds",
+        "Gradient boosting, no resampling [WIN]   0.8651   0.3936   0.572  0.0493  # shipped prior",
+        "Gradient boosting, SMOTE                 0.8457   0.3504   0.540  0.0601  # rejected",
+      ].join("\n"),
+    },
     accent: "from-blue-600/20 via-primary/10 to-cyan-400/15",
     accentSolid: "border-l-blue-600",
   },
@@ -118,15 +186,50 @@ export const PROJECTS: Project[] = [
     problem:
       "Kenya's FinAccess 2024 survey (CBK · KNBS · FSD Kenya) ships as a 290 MB workbook that almost nobody can explore. I made household financial inclusion explorable at county level, with survey weights handled correctly.",
     approach:
-      "A streaming prep script turned the 290 MB workbook into an 8 MB CSV: 19,750 adult records × 63 columns, weight variables included, reconciled against the published topline. On top of it sits a five-page Power BI model with DAX measures.",
+      "A streaming prep script turned the 290 MB workbook into an 8 MB CSV: 19,750 adult records × 63 columns, weight variables included, reconciled against the published topline. On top of it sits a Power BI model with DAX measures.",
     results: [
       "Weighted results reconcile with the published topline: 84.8% formal access, 9.9% excluded",
       "County formal access ranges from 48.5% to 94.0%, a 45-point gap across Kenya",
       "Among adults without an ID, 63% are excluded from formal finance. With an ID, that figure is 5%",
     ],
     stack: ["Power BI (DAX)", "Python", "pandas"],
-    metrics: ["28.1M weighted", "290 MB → 8 MB", "5 pages", "84.8% matched"],
+    metrics: ["28.1M weighted", "290 MB → 8 MB", "6 pages", "84.8% matched"],
     code: "https://github.com/princenzmw/finaccess-kenya-dashboard",
+    demo: "https://app.powerbi.com/view?r=eyJrIjoiYTJjMDVkMmUtZGYxMC00ZTExLTlhZGEtYjcyZTZiNjk1YzhkIiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9&embedImagePlaceholder=true&pageName=a09621f88fac873c711f",
+    demoNote: "Interactive Power BI report published to web, backed by the bounded-memory Python XML ETL pipeline in the repository.",
+    ogImage: "/assets/finaccess/og-image.png",
+    previewImage: {
+      src: "/assets/finaccess/summary.webp",
+      alt: "FinAccess Kenya 2024 Power BI summary showing 28.14M represented adults and 84.8% formal financial access",
+      label: "Published Power BI View",
+    },
+    gallery: [
+      {
+        src: "/assets/finaccess/summary.webp",
+        alt: "FinAccess Kenya 2024 summary page reconciling 28.14M adults and 84.8% formal access",
+        title: "Published Top-Line Reconciliation",
+        caption: "Power BI summary matching CBK/KNBS published benchmarks: 28.14M adults represented, 84.8% formal access, 9.9% excluded.",
+        badge: "Power BI Live",
+      },
+      {
+        src: "/assets/finaccess/pipeline-overview-light.svg",
+        alt: "FinAccess streaming XML extraction pipeline diagram",
+        title: "Bounded-Memory XML ETL Flow",
+        caption: "16 MB chunked streaming parser converts a 290 MB government workbook (~3 GB uncompressed XML) into a weighted 8 MB star-ready dataset.",
+        badge: "Python ETL",
+      },
+    ],
+    receiptSnippet: {
+      title: "Weighted Survey Expansion & Formal Access Check",
+      language: "text",
+      source: "src/prep.py + DAX Model",
+      code: [
+        "Input workbook   : 290 MB xlsx (~3 GB XML) -> 16 MB chunked stream",
+        "Clean output CSV : 8.0 MB | 19,750 adult rows x 63 columns",
+        "Survey weight    : SUM(weight) = 28.14M Kenyan adults (47 counties)",
+        "Topline audit    : Formal = 84.8% | Informal only = 5.2% | Excluded = 9.9%",
+      ].join("\n"),
+    },
     accent: "from-emerald-600/20 via-primary/10 to-teal-400/15",
     accentSolid: "border-l-emerald-600",
   },
@@ -158,6 +261,70 @@ export const PROJECTS: Project[] = [
     codeLabel: "View the code",
     demo: "https://dukapulse-kiosk.onrender.com/kiosk",
     demoNote: "Built for MLH Global Hack Week: Builders Week (November 2026). Live Kiosk POS: https://dukapulse-kiosk.onrender.com/kiosk · Analytics Dashboard: https://dukapulse.streamlit.app.",
+    ogImage: "/assets/dukapulse/og-image.png",
+    previewImage: {
+      src: "/assets/dukapulse/timeseries-analytics.webp",
+      alt: "DukaPulse Streamlit analytics dashboard backed by TimescaleDB hypertables",
+      label: "TimescaleDB Analytics",
+    },
+    gallery: [
+      {
+        src: "/assets/dukapulse/concurrency-race.webp",
+        alt: "DukaPulse side-by-side HTTP 200 vs 409 concurrency race verification",
+        title: "200 vs. 409 Race Proof",
+        caption: "Competing checkouts against the last unit on shelf: one atomic decrement commits (200), the rival hits InsufficientStockError (409).",
+        badge: "0 Oversells",
+      },
+      {
+        src: "/assets/dukapulse/fastembed-search.webp",
+        alt: "FastEmbed semantic search matching Swahili query unga ya ugali to Pembe and Jogoo maize flour",
+        title: "Swahili ONNX Semantic Search",
+        caption: "384-dim all-MiniLM-L6-v2 embeddings map vernacular terms like unga ya ugali (0.8611) cleanly to stocked SKUs.",
+        badge: "FastEmbed ONNX",
+      },
+      {
+        src: "/assets/dukapulse/mpesa-receipt.webp",
+        alt: "Lipa na M-PESA checkout confirmation and atomic ledger receipt",
+        title: "Lipa na M-PESA Checkout",
+        caption: "Atomic stock decrement paired with itemized sales receipt creation in a single database transaction.",
+        badge: "POS Kiosk",
+      },
+      {
+        src: "/assets/dukapulse/rbac-staff-view.webp",
+        alt: "Auth0 staff role with redacted profit margins and HTTP 403 restock guard",
+        title: "Auth0 RBAC Margin Redaction",
+        caption: "Cashier tokens mask wholesale unit margins in API payloads and reject restock mutations with HTTP 403.",
+        badge: "Auth0 RS256",
+      },
+      {
+        src: "/assets/dukapulse/owner-stock-ledger.webp",
+        alt: "Owner role stock ledger revealing wholesale unit margins and tabular restock controls",
+        title: "Owner Stock & Margin Ledger",
+        caption: "Authenticated owners unlock cost margins and row-locked (SELECT FOR UPDATE) restock shipments.",
+        badge: "Owner RBAC",
+      },
+      {
+        src: "/assets/dukapulse/timeseries-analytics.webp",
+        alt: "DukaPulse Streamlit TimescaleDB revenue and forecast tournament dashboard",
+        title: "TimescaleDB Telemetry & Forecasts",
+        caption: "7-day hypertable chunks and 30m/1h continuous aggregates feeding the Seasonal-Naive demand tournament.",
+        badge: "Timescale Cloud",
+      },
+    ],
+    receiptSnippet: {
+      title: "Engine-Level Conditional Decrement & CI Stress Receipt",
+      language: "sql",
+      source: "app/services/checkout.py & tests/test_integration_engine.py",
+      code: [
+        "UPDATE inventory",
+        "   SET current_stock = current_stock - :qty",
+        " WHERE sku_id = :sku_id AND current_stock >= :qty",
+        "RETURNING current_stock;  -- paired with CHECK (current_stock >= 0)",
+        "",
+        "-- 16 threads x 10,000 concurrent attempts on stock = 1:",
+        "-- HTTP 200: 1 | HTTP 409: 9,999 | Final stock: 0 (never negative)",
+      ].join("\n"),
+    },
     accent: "from-amber-500/20 via-primary/10 to-orange-400/15",
     accentSolid: "border-l-amber-500",
   },
@@ -180,8 +347,188 @@ export const PROJECTS: Project[] = [
     stack: ["Power BI (PBIP/TMDL)", "DAX", "Power Query (M)", "Python", "pandas", "pytest"],
     metrics: ["55,692 rows", "233 markets · 27 counties", "15 DAX measures", "46 PBIR visuals"],
     code: "https://github.com/princenzmw/mzigo-chakula",
+    ogImage: "/assets/mzigo/og-image.png",
+    previewImage: {
+      src: "/assets/mzigo/executive-pulse.webp",
+      alt: "Mzigo Chakula Page 1 Executive Pulse showing the 2007-2026 Kenya National Food Price Index trend and county inflation watchlist",
+      label: "PBIR Executive Pulse",
+    },
+    gallery: [
+      {
+        src: "/assets/mzigo/executive-pulse.webp",
+        alt: "Mzigo Chakula Page 1 Executive Pulse report page",
+        title: "Page 1: Executive Pulse",
+        caption: "238-month National Food Price Index trend alongside top 10 counties ranked by recent 12-month YoY inflation.",
+        badge: "PBIR Page 1",
+      },
+      {
+        src: "/assets/mzigo/county-commodity.webp",
+        alt: "Mzigo Chakula Page 2 County and Commodity breakdown",
+        title: "Page 2: County & Commodity Matrix",
+        caption: "Side-by-side comparison of beans, maize, and goat price paths between ASAL and agri-urban counties.",
+        badge: "PBIR Page 2",
+      },
+      {
+        src: "/assets/mzigo/trends-diagnostics.webp",
+        alt: "Mzigo Chakula Page 3 Trends and Diagnostics volatility page",
+        title: "Page 3: Trends & Diagnostics",
+        caption: "Coefficient-of-variation volatility tracking and seasonal price decomposition across 233 physical markets.",
+        badge: "PBIR Page 3",
+      },
+      {
+        src: "/assets/mzigo/decisions-action.webp",
+        alt: "Mzigo Chakula Page 4 Decisions and Action watchlists",
+        title: "Page 4: Decisions & Action",
+        caption: "Actionable county watchlist thresholds highlighting localized price spikes for intervention planners.",
+        badge: "PBIR Page 4",
+      },
+      {
+        src: "/assets/mzigo/model-diagram.webp",
+        alt: "4-table TMDL star schema showing dim_markets, dim_date, dim_commodity, and fact_prices",
+        title: "4-Table TMDL Star Schema",
+        caption: "Single-direction 1:* relationships defined in Git-diffable TMDL with dim_markets, dim_date, dim_commodity, and fact_prices.",
+        badge: "TMDL Schema",
+      },
+    ],
+    receiptSnippet: {
+      title: "Market-Month Deduplicated Food Price Index (DAX)",
+      language: "dax",
+      source: "pbip/mzigo-chakula.SemanticModel/definition/tables/fact_prices.tmdl",
+      code: [
+        "National Food Price Index :=",
+        "AVERAGEX(",
+        "    SUMMARIZE(fact_prices, fact_prices[mkt_id], fact_prices[date_key]),",
+        "    CALCULATE(AVERAGE(fact_prices[food_price_index]))",
+        ")",
+      ].join("\n"),
+    },
     accent: "from-violet-600/20 via-primary/10 to-fuchsia-400/15",
     accentSolid: "border-l-violet-600",
+  },
+];
+
+export type ShippedBuildCategory = "ML & AI" | "Backend & Data Eng" | "Systems & Web";
+
+export type ShippedBuild = {
+  id: string;
+  name: string;
+  category: ShippedBuildCategory;
+  venue: string;
+  summary: string;
+  proofMetric: string;
+  stack: string[];
+  code: string;
+  demo?: string;
+};
+
+/** Public repositories and live hackathon apps beyond the 4 primary case studies. */
+export const SHIPPED_BUILDS: ShippedBuild[] = [
+  {
+    id: "sokomind",
+    name: "SokoMind: Privacy-First Hybrid AI Shop Ledger",
+    category: "ML & AI",
+    venue: "#BuildHybridAI 2026 (Nov 2026)",
+    summary:
+      "Offline-ready micro-retail ledger parsing Swahili, Sheng, and English credit notes locally via Chrome Gemini Nano, masking phone numbers, M-PESA codes, and IDs before any cloud fallback via Firebase AI Logic and App Check.",
+    proofMetric: "12 tests passing · App Check + Firestore",
+    stack: ["TypeScript", "React", "Firebase AI Logic", "Gemini Nano", "App Check"],
+    code: "https://github.com/princenzmw/sokomind-hybrid",
+    demo: "https://sokomind-hybrid-2026.web.app/",
+  },
+  {
+    id: "necrobol",
+    name: "NecroBOL: COBOL-85 Interpreter & Modernizer",
+    category: "Systems & Web",
+    venue: "Kiroween 2026 (Nov 2026)",
+    summary:
+      "Browser IBM 3270 workbench featuring a zero-eval COBOL-85 lexer and time-travel interpreter, Exorcist static bug detector, TypeScript/Python transpiler, and a stdio MCP server exposing 4 mainframe tools to agents.",
+    proofMetric: "10 engine/MCP tests · 4 MCP tools",
+    stack: ["TypeScript", "COBOL-85", "React", "MCP SDK", "Vitest"],
+    code: "https://github.com/princenzmw/necrobol-kiroween",
+    demo: "https://necrobol-kiroween-2026.web.app/",
+  },
+  {
+    id: "grid-ops-search",
+    name: "grid-ops-search: Hybrid Vector & Time-Series CLI",
+    category: "Backend & Data Eng",
+    venue: "Tiger Data / PostgreSQL (Nov 2026)",
+    summary:
+      "Joins 1536-dim pgvector operational note embeddings (StreamingDiskANN with HNSW fallback) against 5-minute TimescaleDB substation telemetry rollups in one SQL query, with keyless deterministic embedding fallback.",
+    proofMetric: "16 pytest CI tests · Ruff lint",
+    stack: ["Python", "PostgreSQL", "TimescaleDB", "pgvector", "pgvectorscale"],
+    code: "https://github.com/princenzmw/grid-ops-search",
+  },
+  {
+    id: "voltstream",
+    name: "VoltStream: Power-Grid Telemetry Monitor",
+    category: "Backend & Data Eng",
+    venue: "MLH Builders Week (Nov 2026)",
+    summary:
+      "Streams simulated load and voltage readings from four substations into a TimescaleDB hypertable on Tiger Cloud, feeding a live Streamlit KPI and 5-minute rollup monitor.",
+    proofMetric: "6 pytest tests · GitHub Actions CI",
+    stack: ["Python", "TimescaleDB", "Streamlit", "Plotly"],
+    code: "https://github.com/princenzmw/voltstream",
+  },
+  {
+    id: "tiririka",
+    name: "Tiririka: Pay-Per-Litre Solana Water Kiosk Protocol",
+    category: "Systems & Web",
+    venue: "MLH Solana Hackathon (Nov 2026)",
+    summary:
+      "Off-chain Ed25519 payment channels on Solana allowing informal-settlement water kiosks to settle dozens of micro-dispenses with one on-chain close transaction.",
+    proofMetric: "7 channel/Anchor tests · Live Devnet",
+    stack: ["TypeScript", "Next.js", "Solana", "Anchor"],
+    code: "https://github.com/princenzmw/tiririka",
+    demo: "https://tiririka.vercel.app/",
+  },
+];
+
+export type OpenSourcePR = {
+  repo: string;
+  prNumber: number;
+  title: string;
+  status: "merged" | "open";
+  checks: string;
+  summary: string;
+  href: string;
+};
+
+export const OPEN_SOURCE: OpenSourcePR[] = [
+  {
+    repo: "translate/translate",
+    prNumber: 6766,
+    title: "feat(poterminology): sort multiple translations by frequency",
+    status: "merged",
+    checks: "Merged Nov 23, 2026 · +67 / -3",
+    summary: "Deterministic frequency ordering in create_termunit covered by 3 unit tests.",
+    href: "https://github.com/translate/translate/pull/6766",
+  },
+  {
+    repo: "vega/altair",
+    prNumber: 4202,
+    title: "fix: validate 2-element sequence in selection_interval and clarify docs (#3896)",
+    status: "open",
+    checks: "CI passing · +76 / -5",
+    summary: "Rejects malformed non-sequence bounds early and clarifies interval typing in docs.",
+    href: "https://github.com/vega/altair/pull/4202",
+  },
+  {
+    repo: "narwhals-dev/narwhals",
+    prNumber: 4212,
+    title: "fix(pyarrow): preserve leading NaN in cum_max and cum_min",
+    status: "open",
+    checks: "CI passing · +129 / -5",
+    summary: "Aligns PyArrow backend cumulative min/max null handling with Polars and pandas semantics.",
+    href: "https://github.com/narwhals-dev/narwhals/pull/4212",
+  },
+  {
+    repo: "arnaudmiribel/streamlit-extras",
+    prNumber: 421,
+    title: "feat(directory_tree): add sort parameter to allow preserving insertion order",
+    status: "open",
+    checks: "CI passing · +91 / -8",
+    summary: "Lets callers keep custom dict ordering instead of forced alphabetical directory sorting.",
+    href: "https://github.com/arnaudmiribel/streamlit-extras/pull/421",
   },
 ];
 
@@ -194,8 +541,14 @@ export type Publication = {
   id: string;
   title: string;
   venue: string;
+  publishedDate: string;
   summary: string;
   links: PublicationLink[];
+  bibtex: string;
+  contrasts: {
+    label: string;
+    detail: string;
+  }[];
 };
 
 export const PUBLICATIONS: Publication[] = [
@@ -204,6 +557,7 @@ export const PUBLICATIONS: Publication[] = [
     title:
       "Beyond Korogocho and Viwandani: Sampling Bias and External Validity in Research on Single Motherhood in Nairobi, Kenya",
     venue: "Working Paper (SocArXiv) | Under Review at Demographic Research | November 2026",
+    publishedDate: "2026-11-25",
     summary:
       "Audited 10 empirical studies, 2008-2022 KDHS analyses, and 2019 KNBS census counts to test how far findings from Nairobi's two NUHDSS informal settlements (<2% of the city's 4.40M residents) generalize to single mothers across Nairobi's formal and mixed-income estates (~40% of the city). Documents structural drivers of informal-settlement sampling bias, including Kenya's unmapped 11-sub-county vs. 17-constituency boundary split, and proposes a cross-stratum analytical framework and multi-channel non-HDSS recruitment standards.",
     links: [
@@ -220,6 +574,34 @@ export const PUBLICATIONS: Publication[] = [
         href: "https://doi.org/10.5281/zenodo.24393200",
       },
     ],
+    bibtex: [
+      "@article{nzamuwe2026beyond,",
+      "  author  = {Nzamuwe, Prince},",
+      "  title   = {Beyond Korogocho and Viwandani: Sampling Bias and External Validity in Research on Single Motherhood in Nairobi, Kenya},",
+      "  year    = {2026},",
+      "  month   = {nov},",
+      "  journal = {SocArXiv (Under Review at Demographic Research)},",
+      "  doi     = {10.31235/osf.io/y96u8},",
+      "  url     = {https://doi.org/10.31235/osf.io/y96u8}",
+      "}",
+    ].join("\n"),
+    contrasts: [
+      {
+        label: "Education & Work Divide",
+        detail:
+          "Only 14.9% of single mothers in Korogocho completed secondary school and 86.3% in the JAMO cohort lack regular salaried jobs, whereas post-secondary attainment among never-married Kenyan women rose from 9.5% to 21.7% in the 2022 KDHS.",
+      },
+      {
+        label: "Childcare Model Mismatch",
+        detail:
+          "Policies centered on low-cost informal settlement daycares miss mixed-income estates such as Zimmerman in Roysambu, where 41.2% of single mothers rely on paid domestic workers.",
+      },
+      {
+        label: "Census vs. Constituency Gap",
+        detail:
+          "KNBS publishes 11 Nairobi census sub-counties while IEBC maps 17 constituencies and 85 wards with no official crosswalk, pushing quantitative sampling frames back onto legacy HDSS zones.",
+      },
+    ],
   },
 ];
 
@@ -230,7 +612,7 @@ export const ABOUT = {
   paragraphs: [
     "I got into data science through a question about money: who gets credit, and why? That question became Credio, a credit-risk scorecard trained on 150,000 real borrower records. Building it taught me why calibrated probabilities matter more than a leaderboard metric, and why a model you can't explain shouldn't ship.",
     "I trained deliberately. Nine months in the Andela Technical Leadership Program, shipping features of a full-stack e-commerce app in a 9-person Agile team, including the PostgreSQL schema behind it. Django and React work at Ida Technology. The ALX Software Engineering Foundations phase before that. The pattern in all of it: build end to end, test as you go, and let other people rerun your work.",
-    "The parts of data work I care about are the unglamorous ones: correct survey weights, calibrated probabilities, honest baselines, and code other people can rerun without having to ask you questions. My GitHub (github.com/princenzmw) is the receipts column for everything on this site.",
+    "The parts of data work I care about are the unglamorous ones: correct survey weights, calibrated probabilities, honest baselines, and code other people can rerun without having to ask you questions. My GitHub (github.com/princenzmw) and ORCID (0009-0003-0946-0997) carry the receipts for everything on this site.",
   ],
   currently:
     "Now: third year of the BSc in Data Science & Analytics at United States International University-Africa (USIU-Africa), Nairobi, expected 2028. Open to data, ML, and backend engineering internships and part-time roles, remote or in Nairobi.",
@@ -240,18 +622,18 @@ export const ABOUT = {
 export const SKILLS = [
   {
     area: "Data & Machine Learning",
-    tools: ["Python", "pandas", "scikit-learn", "SQL", "PostgreSQL", "MySQL", "Power BI (DAX)", "R", "MATLAB"],
-    proof: { label: "Credio scorecard · FinAccess pipeline", href: "https://github.com/princenzmw/credit-risk-scorecard" },
+    tools: ["Python", "pandas", "scikit-learn", "SQL", "PostgreSQL", "MySQL", "Power BI (DAX/TMDL)", "R", "MATLAB"],
+    proof: { label: "Credio scorecard · Mzigo Chakula", href: "https://github.com/princenzmw/credit-risk-scorecard" },
   },
   {
     area: "Web & Software",
-    tools: ["FastAPI", "Django", "Flask", "TypeScript", "JavaScript", "React", "REST APIs", "JWT auth", "Streamlit"],
-    proof: { label: "DukaPulse POS · VoltStream & grid-ops-search", href: "https://github.com/princenzmw/DukaPulse" },
+    tools: ["FastAPI", "Django", "Flask", "TypeScript", "JavaScript", "React", "Next.js", "REST APIs", "Auth0/JWT", "Streamlit"],
+    proof: { label: "DukaPulse POS · SokoMind · grid-ops-search", href: "https://github.com/princenzmw/DukaPulse" },
   },
   {
     area: "Tools & Practice",
-    tools: ["Git/GitHub", "GitHub Actions (CI)", "Docker", "pytest", "Playwright", "Agile teamwork", "Code review", "Figma-to-code"],
-    proof: { label: "CI badges on every repo", href: "https://github.com/princenzmw" },
+    tools: ["Git/GitHub", "GitHub Actions (CI)", "Docker", "pytest", "Vitest", "Playwright", "TimescaleDB", "pgvector", "Code review"],
+    proof: { label: "Merged & CI-green open-source PRs", href: "https://github.com/translate/translate/pull/6766" },
   },
 ] as const;
 
@@ -308,8 +690,26 @@ export const CERTIFICATIONS = [
   },
 ] as const;
 
-/** The honest timeline, fully sourced from the résumé. */
+/** The honest timeline, fully sourced from the résumé and public logs. */
 export const EXPERIENCE = [
+  {
+    title: "Independent Research & Open Source",
+    org: "Nairobi, Kenya · SocArXiv / Zenodo / GitHub",
+    period: "2024 to present",
+    points: [
+      "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
+      "Shipped merged Python localization PR #6766 to translate/translate and CI-passing fixes/features to vega/altair (#4202), narwhals (#4212), and streamlit-extras (#421).",
+      "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), and grid-ops-search alongside USIU-Africa coursework.",
+    ],
+  },
+  {
+    title: "Builder · #BuildHybridAI, Kiroween & MLH Builders Week",
+    org: "Online Hackathons",
+    period: "Nov 2026",
+    points: [
+      "Built and deployed DukaPulse (FastAPI + TimescaleDB POS with 10,000-attempt CI race proof), SokoMind (Chrome Gemini Nano + Firebase AI Logic retail ledger), NecroBOL (COBOL-85 interpreter + stdio MCP server), and Tiririka (Solana payment channels).",
+    ],
+  },
   {
     title: "Apprentice · Andela Technical Leadership Program (ATLP)",
     org: "Kigali, Rwanda (remote, concurrent)",
@@ -326,22 +726,6 @@ export const EXPERIENCE = [
     points: [
       "Completed a 6-month Rwanda Ministry of Education and RTB certified program spanning 6 competence modules across Python frameworks, HTML/CSS/JavaScript, React, Next.js, Node.js, and DevOps.",
       "Built Django user auth and online flight booking modules (7 templates), 4 responsive Figma-to-HTML/CSS/Django interfaces, and Django REST Framework endpoints with JWT authentication.",
-    ],
-  },
-  {
-    title: "Participant · MLH Global Hack Week: Builders Week",
-    org: "Major League Hacking, online",
-    period: "Nov 2026",
-    points: [
-      "Built and shipped DukaPulse: full-stack retail POS with race-proof inventory checkouts, TimescaleDB hypertables, and backtested demand forecasting.",
-    ],
-  },
-  {
-    title: "Independent data science projects",
-    org: "Nairobi",
-    period: "2024 to present",
-    points: [
-      "Credio, the FinAccess dashboard, and DukaPulse, alongside the USIU-Africa degree. Full commit history on GitHub.",
     ],
   },
 ] as const;

@@ -106,6 +106,7 @@ HEADER = {
         LinkItem("", "nzamuwe.com", "https://nzamuwe.com/"),
         LinkItem("", "github.com/princenzmw", "https://github.com/princenzmw"),
         LinkItem("", "linkedin.com/in/princenzmw", "https://www.linkedin.com/in/princenzmw/"),
+        LinkItem("", "orcid.org/0009-0003-0946-0997", "https://orcid.org/0009-0003-0946-0997"),
     ),
 }
 
@@ -132,16 +133,40 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="translate/translate (PR #6766, merged)",
-        detail="Frequency sort in create_termunit (3 tests)",
+        repo="translate/translate (#6766, merged)",
+        detail="Frequency sort in create_termunit",
         display_url="github.com/translate/translate/pull/6766",
         href="https://github.com/translate/translate/pull/6766",
     ),
     OpenSourceItem(
-        repo="vega/altair (PR #4202, open)",
-        detail="Sequence validation in selection_interval & docs (#3896)",
+        repo="vega/altair (#4202, open)",
+        detail="Sequence validation in selection_interval",
         display_url="github.com/vega/altair/pull/4202",
         href="https://github.com/vega/altair/pull/4202",
+    ),
+    OpenSourceItem(
+        repo="narwhals (#4212, open)",
+        detail="Preserve leading NaN in PyArrow cum_max/cum_min",
+        display_url="github.com/narwhals-dev/narwhals/pull/4212",
+        href="https://github.com/narwhals-dev/narwhals/pull/4212",
+    ),
+    OpenSourceItem(
+        repo="streamlit-extras (#421, open)",
+        detail="Add sort flag preserving insertion order",
+        display_url="github.com/arnaudmiribel/streamlit-extras/pull/421",
+        href="https://github.com/arnaudmiribel/streamlit-extras/pull/421",
+    ),
+)
+
+PUBLICATIONS: tuple[Entry, ...] = (
+    Entry(
+        title="Beyond Korogocho and Viwandani: Sampling Bias in Single Motherhood Research (Nairobi)",
+        meta="SocArXiv Preprint | Under Review, Demographic Research (Nov 2026)",
+        links=(
+            LinkItem("Preprint", "doi.org/10.31235/osf.io/y96u8", "https://doi.org/10.31235/osf.io/y96u8"),
+            LinkItem("Code", "doi.org/10.5281/zenodo.24564828", "https://doi.org/10.5281/zenodo.24564828"),
+        ),
+        bullets=(),
     ),
 )
 
@@ -345,12 +370,12 @@ def render_html(variant: ResumeVariant) -> str:
             if entry.links:
                 sub_parts.append(_html_links(entry.links))
             sub_html = " | ".join(sub_parts)
-            bullets_html = "".join(f"<li>{_format_body_html(b)}</li>" for b in entry.bullets)
+            bullets_html = f"<ul>{''.join(f'<li>{_format_body_html(b)}</li>' for b in entry.bullets)}</ul>" if entry.bullets else ""
             blocks.append(
                 f"""<div class="entry">
                   <div class="entry-title">{_format_body_html(entry.title)}</div>
                   <div class="entry-sub">{sub_html}</div>
-                  <ul>{bullets_html}</ul>
+                  {bullets_html}
                 </div>"""
             )
         return "\n".join(blocks)
@@ -390,7 +415,7 @@ def render_html(variant: ResumeVariant) -> str:
   <style>
     @page {{
       size: letter;
-      margin: 0.5in;
+      margin: 0.36in 0.45in;
     }}
     * {{
       box-sizing: border-box;
@@ -402,8 +427,8 @@ def render_html(variant: ResumeVariant) -> str:
     }}
     body {{
       font-family: Calibri, Arial, Helvetica, sans-serif;
-      font-size: 10.0pt;
-      line-height: 1.11;
+      font-size: 9.1pt;
+      line-height: 1.07;
       color: #111827;
       background: #ffffff;
     }}
@@ -529,6 +554,9 @@ def render_html(variant: ResumeVariant) -> str:
     {os_html}
   </ul>
 
+  <h2>Research</h2>
+  {render_entries(PUBLICATIONS)}
+
   <h2>Certifications</h2>
   <ul>
     {certs_html}
@@ -624,14 +652,14 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
     for sec in doc.sections:
         sec.page_width = Inches(8.5)
         sec.page_height = Inches(11.0)
-        sec.top_margin = Inches(0.5)
-        sec.bottom_margin = Inches(0.5)
-        sec.left_margin = Inches(0.5)
-        sec.right_margin = Inches(0.5)
+        sec.top_margin = Inches(0.36)
+        sec.bottom_margin = Inches(0.36)
+        sec.left_margin = Inches(0.45)
+        sec.right_margin = Inches(0.45)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(10.0)
+    normal.font.size = Pt(9.1)
     normal.font.color.rgb = RGBColor(0x11, 0x18, 0x27)
 
     def add_p(space_before: float = 0, space_after: float = 0.5, line_spacing: float = 1.03):
@@ -789,7 +817,9 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
 
     add_heading("Open Source")
     for item in OPEN_SOURCE:
-        add_bullet(item.detail, prefix_bold=f"{item.repo}: ", link=(item.display_url, item.href), link_pt=9.5)
+        add_bullet(item.detail, prefix_bold=f"{item.repo}: ", link=(item.display_url, item.href), link_pt=9.0)
+
+    write_entries("Research", PUBLICATIONS)
 
     add_heading("Certifications")
     for cert in CERTIFICATIONS:
