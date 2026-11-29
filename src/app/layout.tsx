@@ -91,7 +91,7 @@ const jsonLd = {
       email: `mailto:${SITE.email}`,
       telephone: "+254757723708",
       url: `${SITE.url}/`,
-      image: `${SITE.url}${SITE.ogImage}`,
+      image: `${SITE.url}/assets/prince-portrait.webp`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Nairobi",
@@ -136,7 +136,7 @@ const jsonLd = {
       "@type": "ProfilePage",
       "@id": `${SITE.url}/`,
       url: `${SITE.url}/`,
-      image: `${SITE.url}${SITE.ogImage}`,
+      image: `${SITE.url}/assets/prince-portrait.webp`,
       mainEntity: { "@id": `${SITE.url}/#person` },
       dateModified: process.env.BUILD_DATE,
     },

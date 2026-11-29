@@ -49,6 +49,14 @@ export default function ContactPage() {
         <div aria-hidden className="bg-grid absolute inset-0" />
         <div aria-hidden className="bg-glow absolute inset-0" />
         <div className="relative mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/prince-portrait.webp"
+            alt="Prince Nzamuwe"
+            width={64}
+            height={64}
+            className="mx-auto mb-4 h-16 w-16 rounded-full border-2 border-primary/30 object-cover object-top shadow-xs"
+          />
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">Contact</p>
           <h1 id="contact-heading" className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
             {CONTACT.heading}

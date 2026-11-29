@@ -34,47 +34,63 @@ export default function AboutPage() {
       <section className="relative overflow-hidden border-b" aria-labelledby="about-heading">
         <div aria-hidden className="bg-grid absolute inset-0" />
         <div aria-hidden className="bg-glow absolute inset-0" />
-        <div className="relative mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">{ABOUT.kicker}</p>
-            <h1 id="about-heading" className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
-              About Prince Nzamuwe
-            </h1>
-            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{ABOUT.title}</p>
+        <div className="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
+          <div className="grid items-start gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-primary">{ABOUT.kicker}</p>
+              <h1 id="about-heading" className="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">
+                About Prince Nzamuwe
+              </h1>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{ABOUT.title}</p>
 
-            <div className="mt-10 max-w-prose space-y-5 text-base leading-relaxed">
-              {ABOUT.paragraphs.map((p) => (
-                <p key={p.slice(0, 32)}>{p}</p>
-              ))}
+              <div className="mt-10 max-w-prose space-y-5 text-base leading-relaxed">
+                {ABOUT.paragraphs.map((p) => (
+                  <p key={p.slice(0, 32)}>{p}</p>
+                ))}
+              </div>
+
+              <div className="mt-10 rounded-xl border bg-card p-5">
+                <p className="flex items-start gap-3 text-sm leading-relaxed">
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
+                  {ABOUT.currently}
+                </p>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Badge variant="outline" className="border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  <span className="pulse-dot relative mr-1.5 inline-flex h-2 w-2 rounded-full bg-emerald-500 text-emerald-500" aria-hidden />
+                  Open to internships
+                </Badge>
+                <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
+                  Part-time engineering
+                </Badge>
+                <a
+                  href={SITE.orcid}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs text-muted-foreground hover:border-primary hover:text-primary"
+                >
+                  ORCID 0009-0003-0946-0097
+                  <ExternalLink className="h-3 w-3" aria-hidden />
+                </a>
+                <Badge variant="outline" className="text-muted-foreground">
+                  {SITE.location}
+                </Badge>
+              </div>
             </div>
 
-            <div className="mt-10 rounded-xl border bg-card p-5">
-              <p className="flex items-start gap-3 text-sm leading-relaxed">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />
-                {ABOUT.currently}
-              </p>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Badge variant="outline" className="border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
-                <span className="pulse-dot relative mr-1.5 inline-flex h-2 w-2 rounded-full bg-emerald-500 text-emerald-500" aria-hidden />
-                Open to internships
-              </Badge>
-              <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                Part-time engineering
-              </Badge>
-              <a
-                href={SITE.orcid}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs text-muted-foreground hover:border-primary hover:text-primary"
-              >
-                ORCID 0009-0003-0946-0097
-                <ExternalLink className="h-3 w-3" aria-hidden />
-              </a>
-              <Badge variant="outline" className="text-muted-foreground">
-                {SITE.location}
-              </Badge>
-            </div>
+            <figure className="mx-auto w-full max-w-[280px] overflow-hidden rounded-2xl border bg-card p-2 shadow-sm lg:mx-0 lg:max-w-none">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/prince-portrait.webp"
+                alt="Portrait of Prince Nzamuwe, Data Science student and ML engineer in Nairobi"
+                width={732}
+                height={915}
+                className="aspect-[4/5] w-full rounded-xl object-cover object-top"
+              />
+              <figcaption className="px-2 pt-2.5 pb-1 text-center font-mono text-[11px] text-muted-foreground">
+                Prince Nzamuwe · {SITE.location}
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
