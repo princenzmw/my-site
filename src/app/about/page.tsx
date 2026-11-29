@@ -68,7 +68,7 @@ export default function AboutPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 rounded-md border px-2.5 py-0.5 font-mono text-xs text-muted-foreground hover:border-primary hover:text-primary"
               >
-                ORCID 0009-0003-0946-0997
+                ORCID 0009-0003-0946-0097
                 <ExternalLink className="h-3 w-3" aria-hidden />
               </a>
               <Badge variant="outline" className="text-muted-foreground">

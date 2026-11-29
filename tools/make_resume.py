@@ -106,7 +106,7 @@ HEADER = {
         LinkItem("", "nzamuwe.com", "https://nzamuwe.com/"),
         LinkItem("", "github.com/princenzmw", "https://github.com/princenzmw"),
         LinkItem("", "linkedin.com/in/princenzmw", "https://www.linkedin.com/in/princenzmw/"),
-        LinkItem("", "orcid.org/0009-0003-0946-0997", "https://orcid.org/0009-0003-0946-0997"),
+        LinkItem("", "orcid.org/0009-0003-0946-0097", "https://orcid.org/0009-0003-0946-0097"),
     ),
 }
 

@@ -43,7 +43,7 @@ describe("SITE identity", () => {
   it("points at the production domain, owned GitHub, and verified ORCID", () => {
     expect(SITE.url).toBe("https://nzamuwe.com");
     expect(SITE.github).toBe("https://github.com/princenzmw");
-    expect(SITE.orcid).toBe("https://orcid.org/0009-0003-0946-0997");
+    expect(SITE.orcid).toBe("https://orcid.org/0009-0003-0946-0097");
     expect(SITE.jobTitle.length).toBeGreaterThan(3);
   });
 
@@ -146,7 +146,7 @@ describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
   });
 
   it("lists valid GitHub PR URLs for open-source contributions", () => {
-    expect(OPEN_SOURCE).toHaveLength(4);
+    expect(OPEN_SOURCE).toHaveLength(7);
     for (const pr of OPEN_SOURCE) {
       expect(pr.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
     }

@@ -11,7 +11,7 @@ import { PUBLICATIONS, SITE } from "@/lib/portfolio";
 export const metadata: Metadata = {
   title: "Research",
   description:
-    "Working papers, demographic sampling audits, BibTeX citations, and open Zenodo replication datasets by Prince Nzamuwe (ORCID 0009-0003-0946-0997).",
+    "Working papers, demographic sampling audits, BibTeX citations, and open Zenodo replication datasets by Prince Nzamuwe (ORCID 0009-0003-0946-0097).",
   alternates: { canonical: "/research" },
   openGraph: {
     title: "Research | Prince Nzamuwe",
@@ -40,7 +40,7 @@ export default function ResearchPage() {
             <Button asChild variant="outline" size="sm" className="min-h-9">
               <a href={SITE.orcid} target="_blank" rel="noopener noreferrer" data-pla="orcid-badge">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                ORCID 0009-0003-0946-0997
+                ORCID 0009-0003-0946-0097
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </a>
             </Button>
