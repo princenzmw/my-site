@@ -116,8 +116,8 @@ EXPERIENCE: tuple[Entry, ...] = (
         meta="Andela | Kigali, Rwanda | Jan 2024 - Sep 2024",
         links=(),
         bullets=(
-            "Shipped 5 merged PRs and 18 peer code reviews (9 backend, 9 frontend) in a 9-person remote Agile squad (concurrent with Ida), building 5 Swagger-documented REST endpoints (password reset, admin roles) and 2 React admin dashboards.",
-            "Authored 22 Jest unit tests for profile and permission controllers and designed normalized PostgreSQL tables for products, users, and orders, plus a 6-module Node.js/Express REST API for the solo capstone.",
+            "Shipped 5 merged PRs and 18 peer code reviews in a 9-person remote Agile squad, building 5 Swagger-documented REST endpoints (password reset, admin roles) and 2 React admin dashboards.",
+            "Authored 22 Jest unit tests for profile and permission controllers and designed normalized PostgreSQL tables for products, users, and orders, plus a 6-module Node.js/Express REST API.",
         ),
     ),
     Entry(
@@ -125,8 +125,8 @@ EXPERIENCE: tuple[Entry, ...] = (
         meta="Ida Technology | Kigali, Rwanda | Dec 2023 - Jun 2024",
         links=(),
         bullets=(
-            "Completed a 6-month Rwanda Ministry of Education / RTB certified program (concurrent with ATLP and ALX), mastering 6 modules in Python frameworks, HTML/CSS/JavaScript, React, Next.js, Node.js, and DevOps.",
-            "Built Django modules for user authentication (register, login, logout) and flight booking across 7 templates, 4 responsive Figma-to-HTML/CSS/Django pages, and Django REST Framework endpoints with JWT auth.",
+            "Completed a 6-month Rwanda TVET Board certified program covering Python frameworks, HTML/CSS/JavaScript, React, Next.js, Node.js, and DevOps.",
+            "Built Django modules for user authentication and flight booking across 7 templates, 4 responsive Figma-to-HTML/CSS/Django pages, and Django REST Framework endpoints with JWT auth.",
         ),
     ),
 )
@@ -275,7 +275,7 @@ VARIANTS: dict[str, ResumeVariant] = {
     "data_science": ResumeVariant(
         key="data_science",
         title="Data Science & Machine Learning",
-        target_line="Seeking Data Science, Analytics & Machine Learning Internships | Full-Time Jan 2027 - Apr 2027 (Flexible Availability)",
+        target_line="Data Science, Analytics & Machine Learning",
         pdf_name="Prince_Nzamuwe_Resume_Data_Science.pdf",
         docx_name="Prince_Nzamuwe_Resume_Data_Science.docx",
         public_pdf_name="resume.pdf",
@@ -303,7 +303,7 @@ VARIANTS: dict[str, ResumeVariant] = {
     "backend": ResumeVariant(
         key="backend",
         title="Python Backend Software Engineering",
-        target_line="Seeking Python Backend & Software Engineering Internships | Full-Time Jan 2027 - Apr 2027 (Flexible Availability)",
+        target_line="Python Backend & Software Engineering",
         pdf_name="Prince_Nzamuwe_Resume_Backend.pdf",
         docx_name="Prince_Nzamuwe_Resume_Backend.docx",
         public_pdf_name="resume-backend.pdf",
@@ -536,7 +536,7 @@ def render_html(variant: ResumeVariant) -> str:
     <div class="entry-title">ALX Software Engineering Programme</div>
     <div class="entry-sub">Software Engineering Foundations (9 Months) | Remote | Jun 2023 - May 2024</div>
     <ul>
-      <li>Concurrent with ATLP &amp; Ida: built C Unix shell, Flask/MySQL AirBnB API, data structures, Linux shell, and Git.</li>
+      <li>Built a C Unix shell, Flask/MySQL AirBnB API, data structures, Linux shell scripts, and Git workflows.</li>
     </ul>
   </div>
 
@@ -771,7 +771,7 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
     r2.font.size = Pt(8.9)
     r2.font.color.rgb = RGBColor(0x33, 0x41, 0x55)
     add_bullet(
-        "Concurrent with ATLP & Ida: built C Unix shell, Flask/MySQL AirBnB API, data structures, Linux shell, and Git."
+        "Built a C Unix shell, Flask/MySQL AirBnB API, data structures, Linux shell scripts, and Git workflows."
     )
 
     # Technical Skills

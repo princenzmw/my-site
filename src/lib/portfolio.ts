@@ -688,7 +688,7 @@ export const EDUCATION = [
   },
   {
     title: "ALX Software Engineering Programme",
-    org: "Remote (concurrent)",
+    org: "Remote",
     period: "Jun 2023 to May 2024 · Foundations Phase (9 months)",
     points: ["Project repositories public on GitHub."],
   },
@@ -739,16 +739,16 @@ export const EXPERIENCE = [
   },
   {
     title: "Apprentice · Andela Technical Leadership Program (ATLP)",
-    org: "Kigali, Rwanda (remote, concurrent)",
+    org: "Kigali, Rwanda (remote)",
     period: "Jan 2024 to Sep 2024",
     points: [
-      "Shipped 5 merged PRs and completed 18 peer code reviews (9 backend, 9 frontend) in a 9-person Agile squad, delivering 5 Swagger-documented REST endpoints (password reset, admin role management) and 2 React admin pages.",
+      "Shipped 5 merged PRs and completed 18 peer code reviews in a 9-person Agile squad, delivering 5 Swagger-documented REST endpoints (password reset, admin role management) and 2 React admin pages.",
       "Authored 22 Jest unit tests for profile and permission controllers and designed normalized PostgreSQL tables for products, users, and orders.",
     ],
   },
   {
     title: "Software Development Trainee · Ida Technology (Industrial-Based Training)",
-    org: "Kigali, Rwanda (on-site, concurrent)",
+    org: "Kigali, Rwanda (on-site)",
     period: "Dec 2023 to Jun 2024",
     points: [
       "Completed a 6-month Rwanda Ministry of Education and RTB certified program spanning 6 competence modules across Python frameworks, HTML/CSS/JavaScript, React, Next.js, Node.js, and DevOps.",
