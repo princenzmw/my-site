@@ -133,28 +133,28 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="translate/translate (#6766, merged)",
-        detail="Frequency sort in create_termunit",
-        display_url="github.com/translate/translate/pull/6766",
-        href="https://github.com/translate/translate/pull/6766",
+        repo="translate/translate (#6766, #6775, #6776, merged)",
+        detail="Term freq sort, HTML attr & WebExtension JSON",
+        display_url="github.com/translate/translate/pull/6776",
+        href="https://github.com/translate/translate/pull/6776",
     ),
     OpenSourceItem(
-        repo="vega/altair (#4202, open)",
-        detail="Sequence validation in selection_interval",
-        display_url="github.com/vega/altair/pull/4202",
-        href="https://github.com/vega/altair/pull/4202",
+        repo="streamlit-extras (#422 merged, #421 open)",
+        detail="Windows npm.cmd build fix & insertion sort",
+        display_url="github.com/arnaudmiribel/streamlit-extras/pull/422",
+        href="https://github.com/arnaudmiribel/streamlit-extras/pull/422",
     ),
     OpenSourceItem(
-        repo="narwhals (#4212, open)",
-        detail="Preserve leading NaN in PyArrow cum_max/cum_min",
+        repo="py-pdf/pypdf (#4640, open)",
+        detail="Strict mypy typing for actions, annotations & protocols tests",
+        display_url="github.com/py-pdf/pypdf/pull/4640",
+        href="https://github.com/py-pdf/pypdf/pull/4640",
+    ),
+    OpenSourceItem(
+        repo="narwhals (#4212) & vega/altair (#4202, open)",
+        detail="PyArrow cum_max/min NaN & interval typing",
         display_url="github.com/narwhals-dev/narwhals/pull/4212",
         href="https://github.com/narwhals-dev/narwhals/pull/4212",
-    ),
-    OpenSourceItem(
-        repo="streamlit-extras (#421, open)",
-        detail="Add sort flag preserving insertion order",
-        display_url="github.com/arnaudmiribel/streamlit-extras/pull/421",
-        href="https://github.com/arnaudmiribel/streamlit-extras/pull/421",
     ),
 )
 

@@ -14,15 +14,19 @@ export const metadata: Metadata = {
     "Working papers, demographic sampling audits, BibTeX citations, and open Zenodo replication datasets by Prince Nzamuwe (ORCID 0009-0003-0946-0097).",
   alternates: { canonical: "/research" },
   openGraph: {
+    type: "website",
     title: "Research | Prince Nzamuwe",
     description:
       "Working papers, demographic sampling audits, BibTeX citations, and open Zenodo replication datasets archived with persistent DOIs.",
     url: "/research",
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Research | Prince Nzamuwe" }],
   },
   twitter: {
+    card: "summary_large_image",
     title: "Research | Prince Nzamuwe",
     description:
       "Working papers, methodological audits, and open Zenodo replication packages by Prince Nzamuwe.",
+    images: [SITE.ogImage],
   },
 };
 

@@ -137,8 +137,8 @@ describe("PROJECTS — every card makes only supportable claims", () => {
 });
 
 describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
-  it("lists five owned builds and excludes TunzaSiri", () => {
-    expect(SHIPPED_BUILDS).toHaveLength(5);
+  it("lists six owned builds and excludes TunzaSiri", () => {
+    expect(SHIPPED_BUILDS).toHaveLength(6);
     for (const b of SHIPPED_BUILDS) {
       expect(b.code.startsWith("https://github.com/princenzmw/")).toBe(true);
       expect(b.id).not.toContain("tunzasiri");
@@ -146,7 +146,7 @@ describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
   });
 
   it("lists valid GitHub PR URLs for open-source contributions", () => {
-    expect(OPEN_SOURCE).toHaveLength(7);
+    expect(OPEN_SOURCE).toHaveLength(8);
     for (const pr of OPEN_SOURCE) {
       expect(pr.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
     }

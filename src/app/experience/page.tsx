@@ -3,7 +3,7 @@ import { Award, GraduationCap, MapPin } from "lucide-react";
 import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
 import { OpenSourceList } from "@/components/site/open-source-list";
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE, OPEN_SOURCE } from "@/lib/portfolio";
+import { CERTIFICATIONS, EDUCATION, EXPERIENCE, OPEN_SOURCE, SITE } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "Experience",
@@ -11,15 +11,19 @@ export const metadata: Metadata = {
     "The honest timeline: Andela's ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi, plus education and certifications.",
   alternates: { canonical: "/experience" },
   openGraph: {
+    type: "website",
     title: "Experience | Prince Nzamuwe",
     description:
       "The honest timeline: Andela's ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi, plus education and certifications.",
     url: "/experience",
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Experience | Prince Nzamuwe" }],
   },
   twitter: {
+    card: "summary_large_image",
     title: "Experience | Prince Nzamuwe",
     description:
       "The honest timeline: ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi.",
+    images: [SITE.ogImage],
   },
 };
 
@@ -75,6 +79,13 @@ export default function ExperiencePage() {
                     <p className="font-medium leading-snug">{ed.title}</p>
                     <p className="mt-0.5 text-sm text-muted-foreground">{ed.org}</p>
                     <p className="mt-0.5 font-mono text-xs text-muted-foreground">{ed.period}</p>
+                    {ed.points.length > 0 && (
+                      <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-muted-foreground">
+                        {ed.points.map((pt) => (
+                          <li key={pt}>{pt}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -12,15 +12,19 @@ export const metadata: Metadata = {
     "Hiring for a data, ML, or backend internship or part-time engineering role in Nairobi or remote? Email prince@nzamuwe.com or use the form.",
   alternates: { canonical: "/contact" },
   openGraph: {
+    type: "website",
     title: "Contact | Prince Nzamuwe",
     description:
       "Hiring for a data, ML, or backend internship or part-time engineering role in Nairobi or remote? Email prince@nzamuwe.com or use the form.",
     url: "/contact",
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Contact | Prince Nzamuwe" }],
   },
   twitter: {
+    card: "summary_large_image",
     title: "Contact | Prince Nzamuwe",
     description:
       "Hiring for a data, ML, or backend internship or part-time role? Email prince@nzamuwe.com or use the form. I reply within a day.",
+    images: [SITE.ogImage],
   },
 };
 
@@ -79,7 +83,7 @@ export default function ContactPage() {
             <Button asChild size="sm" variant="outline" className="min-h-10">
               <a href={SITE.resumeBackend} download data-pla="contact-resume-be">
                 <Download className="h-4 w-4" aria-hidden />
-                Backend SWE CV (PDF)
+                Backend CV (PDF)
               </a>
             </Button>
           </div>

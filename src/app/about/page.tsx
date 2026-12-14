@@ -13,15 +13,19 @@ export const metadata: Metadata = {
     "Who Prince Nzamuwe is: a Nairobi-based data science student who ships tested, documented projects. Training at Andela's ATLP, Ida Technology, and ALX.",
   alternates: { canonical: "/about" },
   openGraph: {
+    type: "website",
     title: "About | Prince Nzamuwe",
     description:
       "Who Prince Nzamuwe is: a Nairobi-based data science student who ships tested, documented projects. Training at Andela's ATLP, Ida Technology, and ALX.",
     url: "/about",
+    images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Prince Nzamuwe | Data Scientist & ML Engineer" }],
   },
   twitter: {
+    card: "summary_large_image",
     title: "About | Prince Nzamuwe",
     description:
       "Who Prince Nzamuwe is: a Nairobi-based data science student who ships tested, documented projects.",
+    images: [SITE.ogImage],
   },
 };
 
