@@ -44,6 +44,14 @@ export function OpenSourceList({ items }: { items: OpenSourcePR[] }) {
                       <CheckCircle2 className="mr-1 h-3 w-3" aria-hidden="true" />
                       Merged
                     </Badge>
+                  ) : pr.ciStatus === "awaiting" ? (
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 border-amber-600/40 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                    >
+                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
+                      Open · Awaiting CI
+                    </Badge>
                   ) : (
                     <Badge
                       variant="outline"

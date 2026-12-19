@@ -39,15 +39,7 @@ export function RoleRotator({ words }: { words: readonly string[] }) {
                   : "opacity-0 invisible pointer-events-none z-0"
               }`}
             >
-              {phrase.split("").map((char, charIdx) => (
-                <span
-                  key={charIdx}
-                  style={{ animationDelay: `${charIdx * 25}ms` }}
-                  className="rotate-char inline-block"
-                >
-                  {char === " " ? "\u00A0" : char}
-                </span>
-              ))}
+              {phrase}
             </span>
           );
         })}

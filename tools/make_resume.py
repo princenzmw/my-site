@@ -133,6 +133,12 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
+        repo="apache/iceberg-python (#4888, merged)",
+        detail="builtins.type fix (20 type: ignore removed)",
+        display_url="github.com/apache/iceberg-python/pull/4888",
+        href="https://github.com/apache/iceberg-python/pull/4888",
+    ),
+    OpenSourceItem(
         repo="translate/translate (#6766, #6775, #6776, merged)",
         detail="Term freq sort, HTML attr & WebExtension JSON",
         display_url="github.com/translate/translate/pull/6776",
@@ -415,7 +421,7 @@ def render_html(variant: ResumeVariant) -> str:
   <style>
     @page {{
       size: letter;
-      margin: 0.36in 0.45in;
+      margin: 0.30in 0.45in;
     }}
     * {{
       box-sizing: border-box;
@@ -480,8 +486,8 @@ def render_html(variant: ResumeVariant) -> str:
       letter-spacing: 0.35pt;
       border-bottom: 1pt solid #1d4ed8;
       padding-bottom: 0.8pt;
-      margin-top: 3.5pt;
-      margin-bottom: 1.8pt;
+      margin-top: 2.8pt;
+      margin-bottom: 1.5pt;
     }}
     .entry {{
       margin-bottom: 2.2pt;
@@ -652,8 +658,8 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
     for sec in doc.sections:
         sec.page_width = Inches(8.5)
         sec.page_height = Inches(11.0)
-        sec.top_margin = Inches(0.36)
-        sec.bottom_margin = Inches(0.36)
+        sec.top_margin = Inches(0.30)
+        sec.bottom_margin = Inches(0.30)
         sec.left_margin = Inches(0.45)
         sec.right_margin = Inches(0.45)
 

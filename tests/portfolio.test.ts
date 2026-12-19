@@ -146,7 +146,7 @@ describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
   });
 
   it("lists valid GitHub PR URLs for open-source contributions", () => {
-    expect(OPEN_SOURCE).toHaveLength(8);
+    expect(OPEN_SOURCE).toHaveLength(9);
     for (const pr of OPEN_SOURCE) {
       expect(pr.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
     }

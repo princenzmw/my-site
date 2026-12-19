@@ -500,12 +500,22 @@ export type OpenSourcePR = {
   prNumber: number;
   title: string;
   status: "merged" | "open";
+  ciStatus?: "passing" | "awaiting";
   checks: string;
   summary: string;
   href: string;
 };
 
 export const OPEN_SOURCE: OpenSourcePR[] = [
+  {
+    repo: "apache/iceberg-python",
+    prNumber: 4888,
+    title: "Build: Use builtins.type for as_bound return annotations",
+    status: "merged",
+    checks: "Merged Dec 18, 2026 · +21 / -20",
+    summary: "Removed 20 bare # type: ignore suppressions in pyiceberg/expressions/__init__.py using builtins.type[...]; 677 expression tests passed.",
+    href: "https://github.com/apache/iceberg-python/pull/4888",
+  },
   {
     repo: "translate/translate",
     prNumber: 6776,
@@ -547,7 +557,7 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     prNumber: 4640,
     title: "TST: Enable type checking for actions, annotations, and protocols tests",
     status: "open",
-    checks: "CI passing · +262 / -197",
+    checks: "CI passing · re-review pending · +201 / -103",
     summary: "Enables strict mypy type checking across actions, annotations, and protocols test suites.",
     href: "https://github.com/py-pdf/pypdf/pull/4640",
   },
@@ -556,7 +566,8 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     prNumber: 4212,
     title: "fix(pyarrow): preserve leading NaN in cum_max and cum_min",
     status: "open",
-    checks: "CI passing · +129 / -5",
+    ciStatus: "awaiting",
+    checks: "Awaiting CI approval · +129 / -5",
     summary: "Aligns PyArrow backend cumulative min/max null handling with Polars and pandas semantics.",
     href: "https://github.com/narwhals-dev/narwhals/pull/4212",
   },
@@ -681,7 +692,7 @@ export const SKILLS = [
   {
     area: "Tools & Practice",
     tools: ["Git/GitHub", "GitHub Actions (CI)", "Docker", "pytest", "Vitest", "Playwright", "TimescaleDB", "pgvector", "Code review"],
-    proof: { label: "Merged & CI-green open-source PRs", href: "https://github.com/translate/translate/pull/6766" },
+    proof: { label: "Merged & CI-green open-source PRs", href: "https://github.com/apache/iceberg-python/pull/4888" },
   },
 ] as const;
 
@@ -746,7 +757,7 @@ export const EXPERIENCE = [
     period: "2024 to present",
     points: [
       "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
-      "Shipped 4 merged Python and tooling PRs to translate/translate (#6766, #6775, #6776) and streamlit-extras (#422), plus CI-passing open PRs to py-pdf/pypdf (#4640), narwhals (#4212), vega/altair (#4202), and streamlit-extras (#421).",
+      "Shipped 5 merged Python and tooling PRs to apache/iceberg-python (#4888), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to py-pdf/pypdf (#4640), narwhals (#4212), vega/altair (#4202), and streamlit-extras (#421).",
       "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), grid-ops-search, and NuktaQR alongside USIU-Africa coursework.",
     ],
   },
