@@ -509,6 +509,33 @@ export type OpenSourcePR = {
 export const OPEN_SOURCE: OpenSourcePR[] = [
   {
     repo: "apache/iceberg-python",
+    prNumber: 4931,
+    title: "Build: Use builtins.list where class methods shadow list",
+    status: "merged",
+    checks: "Merged Dec 20, 2026 · +11 / -7",
+    summary: "Replaced shadowed list annotations with builtins.list across resolver, glue, hive, and schema conversion modules (4 files).",
+    href: "https://github.com/apache/iceberg-python/pull/4931",
+  },
+  {
+    repo: "apache/iceberg-python",
+    prNumber: 4932,
+    title: "Fix: Remove ignored parent_snapshot_id argument from SetSnapshotRefUpdate",
+    status: "merged",
+    checks: "Merged Dec 20, 2026 · +0 / -1",
+    summary: "Removed an ignored parent_snapshot_id argument passed into SetSnapshotRefUpdate in pyiceberg/table/update/snapshot.py.",
+    href: "https://github.com/apache/iceberg-python/pull/4932",
+  },
+  {
+    repo: "apache/iceberg-python",
+    prNumber: 4937,
+    title: "Build: Cast catalog format_version to TableVersion and drop type ignores",
+    status: "merged",
+    checks: "Merged Dec 20, 2026 · +32 / -11",
+    summary: "Cast format_version to TableVersion across four catalog modules and dropped redundant Schema annotations and # type: ignore comments.",
+    href: "https://github.com/apache/iceberg-python/pull/4937",
+  },
+  {
+    repo: "apache/iceberg-python",
     prNumber: 4888,
     title: "Build: Use builtins.type for as_bound return annotations",
     status: "merged",
@@ -757,7 +784,7 @@ export const EXPERIENCE = [
     period: "2024 to present",
     points: [
       "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
-      "Shipped 5 merged Python and tooling PRs to apache/iceberg-python (#4888), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to py-pdf/pypdf (#4640), narwhals (#4212), vega/altair (#4202), and streamlit-extras (#421).",
+      "Shipped 8 merged Python and tooling PRs to apache/iceberg-python (#4888, #4931, #4932, #4937), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to py-pdf/pypdf (#4640), narwhals (#4212), vega/altair (#4202), and streamlit-extras (#421).",
       "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), grid-ops-search, and NuktaQR alongside USIU-Africa coursework.",
     ],
   },

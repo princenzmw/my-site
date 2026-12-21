@@ -133,10 +133,10 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (#4888, merged)",
-        detail="builtins.type fix (20 type: ignore removed)",
-        display_url="github.com/apache/iceberg-python/pull/4888",
-        href="https://github.com/apache/iceberg-python/pull/4888",
+        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, merged)",
+        detail="Typing fixes & dead arg removal",
+        display_url="github.com/apache/iceberg-python/pull/4937",
+        href="https://github.com/apache/iceberg-python/pull/4937",
     ),
     OpenSourceItem(
         repo="translate/translate (#6766, #6775, #6776, merged)",
