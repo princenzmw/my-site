@@ -5,7 +5,7 @@ Allow: /
 # attaches to that group only (was ClaudeBot-only; Google/GPTBot saw no block).
 Disallow: /auth
 
-# AI answer engines (optional but recommended for a job-seeking portfolio)
+# AI answer engines
 User-agent: GPTBot
 Allow: /
 

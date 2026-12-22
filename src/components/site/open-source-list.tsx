@@ -52,6 +52,14 @@ export function OpenSourceList({ items }: { items: OpenSourcePR[] }) {
                       <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true" />
                       Open · Awaiting CI
                     </Badge>
+                  ) : pr.ciStatus === "review" ? (
+                    <Badge
+                      variant="outline"
+                      className="shrink-0 border-sky-600/40 bg-sky-500/10 text-sky-700 dark:text-sky-400"
+                    >
+                      <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-sky-500" aria-hidden="true" />
+                      Open · Re-review
+                    </Badge>
                   ) : (
                     <Badge
                       variant="outline"

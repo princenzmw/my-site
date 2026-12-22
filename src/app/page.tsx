@@ -2,13 +2,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   Download,
+  ExternalLink,
   Github,
   Linkedin,
+  Lock,
   Mail,
   MessageCircle,
   Phone,
   ShieldCheck,
 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
@@ -32,7 +35,7 @@ const RocPanel = dynamic(
   }
 );
 import { HeroRocBg } from "@/components/site/hero-roc-bg";
-import { HERO, OPEN_SOURCE, PROJECTS, PUBLICATIONS, SITE, STATS } from "@/lib/portfolio";
+import { CONTACT, HERO, OPEN_SOURCE, PROJECTS, PUBLICATIONS, SHIPPED_BUILDS, SITE, STATS } from "@/lib/portfolio";
 
 const CHANNELS = [
   { icon: Linkedin, label: "LinkedIn", value: "in/princenzmw", href: SITE.linkedin, pla: "linkedin" },
@@ -166,6 +169,73 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ====================== LIVE PLATFORMS ============================ */}
+      <section id="platforms" className="cv-auto border-t bg-muted/20 py-16 sm:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <SectionHeading
+            kicker="Live platforms & protocols"
+            title="Production systems running today"
+            description="Beyond the flagship case studies: MeritVane, NuktaQR, and SokoRelay are live on custom domains and Cloudflare infrastructure."
+          />
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {SHIPPED_BUILDS.filter((b) => b.highlight).map((b) => (
+              <article key={b.id} className="lift flex h-full flex-col rounded-xl border bg-card p-5 shadow-xs">
+                <div className="flex items-start justify-between gap-2">
+                  <span className="font-mono text-[11px] font-medium text-primary">{b.category}</span>
+                  <Badge
+                    variant="outline"
+                    className="shrink-0 border-emerald-600/40 bg-emerald-500/10 text-[11px] text-emerald-700 dark:text-emerald-400"
+                  >
+                    <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+                    {b.privateRepo ? "Product" : "Live"}
+                  </Badge>
+                </div>
+                <h3 className="mt-2 text-base font-bold tracking-tight">{b.name}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.summary}</p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4">
+                  {b.code ? (
+                    <a
+                      href={b.code}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary"
+                    >
+                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      Source
+                    </a>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      Private repo
+                    </span>
+                  )}
+                  {b.demo && (
+                    <a
+                      href={b.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                    >
+                      {b.privateRepo ? "Visit site" : "Open app"}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link
+              href="/projects#shipped-builds"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              See all {SHIPPED_BUILDS.length} shipped platforms, AI apps, and protocol builds
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* =========================== OPEN SOURCE ========================== */}
       <section id="open-source" className="cv-auto border-t bg-muted/40 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -216,7 +286,7 @@ export default function Home() {
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">Contact</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Fastest ways to reach me</h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground">
-            Hiring for a data, ML, or backend internship or part-time engineering role? Email is fastest, and I reply within a day.
+            {CONTACT.text}
           </p>
 
           <div className="mt-8 flex justify-center">

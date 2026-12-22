@@ -40,7 +40,7 @@ export const NAV = [
 ] as const;
 
 export const HERO = {
-  kicker: "Nairobi, Kenya · Open to internships & part-time roles",
+  kicker: "Nairobi, Kenya · Founder of MeritVane · Data, ML & Backend",
   // Role + proof in one screen, no generic tagline.
   // The accent word rotates (client enhancement); words[0] ships statically.
   headline: {
@@ -54,11 +54,11 @@ export const HERO = {
     plainAfter: "on real data, not toy datasets.",
   },
   subheadline:
-    "Third-year BSc Data Science & Analytics student at USIU-Africa (expected 2028), trained through ALX and Andela's ATLP. I build the whole stack: PostgreSQL schemas, Python machine learning, FastAPI services, React front ends. Tested, documented, deployed.",
+    "Founder of MeritVane and third-year BSc Data Science & Analytics student at USIU-Africa (expected 2028), trained through ALX and Andela's ATLP. I build PostgreSQL schemas, calibrated Python ML pipelines, FastAPI services, and TypeScript web apps. Tested, documented, deployed.",
   primaryCta: { label: "View projects", href: "/projects" },
   secondaryCta: { label: "Data Science CV (PDF)", href: "/resume.pdf" },
   backendCta: { label: "Backend CV (PDF)", href: "/resume-backend.pdf" },
-  tertiaryCta: { label: "Hiring? Email me", href: "mailto:prince@nzamuwe.com" },
+  tertiaryCta: { label: "Get in touch", href: "mailto:prince@nzamuwe.com" },
 } as const;
 
 /** Count-up targets. Every number is reproducible from the linked repository. */
@@ -193,7 +193,7 @@ export const PROJECTS: Project[] = [
       "Among adults without an ID, 63% are excluded from formal finance. With an ID, that figure is 5%",
     ],
     stack: ["Power BI (DAX)", "Python", "pandas"],
-    metrics: ["28.1M weighted", "290 MB → 8 MB", "6 pages", "84.8% matched"],
+    metrics: ["28.1M weighted", "290 MB → 8 MB", "5 pages", "84.8% matched"],
     code: "https://github.com/princenzmw/finaccess-kenya-dashboard",
     demo: "https://app.powerbi.com/view?r=eyJrIjoiYTJjMDVkMmUtZGYxMC00ZTExLTlhZGEtYjcyZTZiNjk1YzhkIiwidCI6IjE2ZDgzZWU2LTI1NGEtNDY5ZC1hNmNjLTU0ZTJjYTIzMTNlNyIsImMiOjh9&embedImagePlaceholder=true&pageName=a09621f88fac873c711f",
     demoNote: "Interactive Power BI report published to web, backed by the bounded-memory Python XML ETL pipeline in the repository.",
@@ -222,7 +222,7 @@ export const PROJECTS: Project[] = [
     receiptSnippet: {
       title: "Weighted Survey Expansion & Formal Access Check",
       language: "text",
-      source: "src/prep.py + DAX Model",
+      source: "prepare_finaccess.py + DAX Model",
       code: [
         "Input workbook   : 290 MB xlsx (~3 GB XML) -> 16 MB chunked stream",
         "Clean output CSV : 8.0 MB | 19,750 adult rows x 63 columns",
@@ -379,7 +379,7 @@ export const PROJECTS: Project[] = [
         src: "/assets/mzigo/decisions-action.webp",
         alt: "Mzigo Chakula Page 4 Decisions and Action watchlists",
         title: "Page 4: Decisions & Action",
-        caption: "Actionable county watchlist thresholds highlighting localized price spikes for intervention planners.",
+        caption: "County watchlist thresholds flagging localized price spikes for intervention planners.",
         badge: "PBIR Page 4",
       },
       {
@@ -417,12 +417,53 @@ export type ShippedBuild = {
   summary: string;
   proofMetric: string;
   stack: string[];
-  code: string;
+  code?: string;
+  privateRepo?: boolean;
   demo?: string;
+  highlight?: boolean;
 };
 
-/** Public repositories and live hackathon apps beyond the 4 primary case studies. */
+/** Public repositories and live products beyond the 4 primary case studies. */
 export const SHIPPED_BUILDS: ShippedBuild[] = [
+  {
+    id: "meritvane",
+    name: "MeritVane: Remote Tech & AI Hiring Platform",
+    category: "Systems & Web",
+    venue: "Founder & Engineer · Dec 2026",
+    summary:
+      "Pay-transparent remote hiring board enforcing annual salary ranges, explicit legal hiring regions, 30-day expiry with cron freshness pings, capped proof-of-work applications (5 to 100), domain-verified employers, Paystack checkout, and private signed CV storage.",
+    proofMetric: "Live production · Postgres RLS + Paystack + Resend",
+    stack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers", "Paystack"],
+    privateRepo: true,
+    demo: "https://meritvane.com/",
+    highlight: true,
+  },
+  {
+    id: "nuktaqr",
+    name: "NuktaQR: Dynamic QR & Prepress Studio",
+    category: "Systems & Web",
+    venue: "Open Source (AGPL-3.0) · Dec 2026",
+    summary:
+      "Full-stack Turborepo platform for dynamic QR routing, boolean-unioned SVG 1.1 and DeviceCMYK prepress PDF exports, scan-confidence analysis, R2 asset uploads, and a 7-tool MCP server.",
+    proofMetric: "35 tests passing (8 suites) · Edge redirect worker",
+    stack: ["TypeScript", "Next.js", "Cloudflare Workers", "PostgreSQL", "MCP SDK"],
+    code: "https://github.com/princenzmw/nuktaqr",
+    demo: "https://qr.nzamuwe.com/",
+    highlight: true,
+  },
+  {
+    id: "sokorelay",
+    name: "SokoRelay: Multi-Agent Procurement Network",
+    category: "ML & AI",
+    venue: "Open Agentic Web (Apache-2.0) · Dec 2026",
+    summary:
+      "Four-origin Open Agentic Web procurement desk for Kenyan maize, beans, and goats backed by 55,692 World Bank RTFP rows (233 markets, 27 counties), browser-only sly_data privacy vaults, ECDSA P-256 signed receipts, and a public 5-tool MCP Worker.",
+    proofMetric: "20 adversarial security checks · 5-tool MCP Worker",
+    stack: ["TypeScript", "Cloudflare Pages", "Cloudflare Workers", "MCP", "Web Crypto"],
+    code: "https://github.com/princenzmw/sokorelay",
+    demo: "https://sokorelay.pages.dev/",
+    highlight: true,
+  },
   {
     id: "sokomind",
     name: "SokoMind: Privacy-First Hybrid AI Shop Ledger",
@@ -470,18 +511,6 @@ export const SHIPPED_BUILDS: ShippedBuild[] = [
     code: "https://github.com/princenzmw/voltstream",
   },
   {
-    id: "nuktaqr",
-    name: "NuktaQR: Dynamic QR & Prepress Studio",
-    category: "Systems & Web",
-    venue: "Open Source (AGPL-3.0) · Dec 2026",
-    summary:
-      "Full-stack Turborepo platform for dynamic QR routing, boolean-unioned SVG 1.1 and DeviceCMYK prepress PDF exports, scan-confidence analysis, R2 asset uploads, and a 7-tool MCP server.",
-    proofMetric: "35 tests passing (8 suites) · Edge redirect worker",
-    stack: ["TypeScript", "Next.js", "Cloudflare Workers", "PostgreSQL", "MCP SDK"],
-    code: "https://github.com/princenzmw/nuktaqr",
-    demo: "https://nuktaqr.vercel.app/",
-  },
-  {
     id: "tiririka",
     name: "Tiririka: Pay-Per-Litre Solana Water Kiosk Protocol",
     category: "Systems & Web",
@@ -500,7 +529,7 @@ export type OpenSourcePR = {
   prNumber: number;
   title: string;
   status: "merged" | "open";
-  ciStatus?: "passing" | "awaiting";
+  ciStatus?: "passing" | "awaiting" | "review";
   checks: string;
   summary: string;
   href: string;
@@ -533,6 +562,15 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     checks: "Merged Dec 20, 2026 · +32 / -11",
     summary: "Cast format_version to TableVersion across four catalog modules and dropped redundant Schema annotations and # type: ignore comments.",
     href: "https://github.com/apache/iceberg-python/pull/4937",
+  },
+  {
+    repo: "cognizant-ai-labs/agentic-web",
+    prNumber: 282,
+    title: "Add SokoRelay network to docs/agentic_websites.md",
+    status: "merged",
+    checks: "Merged Dec 19, 2026 · +4 / -0",
+    summary: "Listed SokoRelay's four-origin Kenyan wholesale procurement network in the official Open Agentic Web directory.",
+    href: "https://github.com/cognizant-ai-labs/agentic-web/pull/282",
   },
   {
     repo: "apache/iceberg-python",
@@ -580,11 +618,22 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     href: "https://github.com/translate/translate/pull/6766",
   },
   {
+    repo: "vega/altair",
+    prNumber: 4202,
+    title: "fix: validate 2-element sequence in selection_interval and clarify docs (#3896)",
+    status: "open",
+    ciStatus: "passing",
+    checks: "13/13 checks passing · re-review pending · +84 / -4",
+    summary: "Rejects non-2-element sequences early and separates continuous endpoints from categorical selections in docs, docstring, and error text.",
+    href: "https://github.com/vega/altair/pull/4202",
+  },
+  {
     repo: "py-pdf/pypdf",
     prNumber: 4640,
     title: "TST: Enable type checking for actions, annotations, and protocols tests",
     status: "open",
-    checks: "CI passing · re-review pending · +201 / -103",
+    ciStatus: "review",
+    checks: "20/21 checks passing (codecov -0.02%) · +197 / -103",
     summary: "Enables strict mypy type checking across actions, annotations, and protocols test suites.",
     href: "https://github.com/py-pdf/pypdf/pull/4640",
   },
@@ -599,20 +648,12 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     href: "https://github.com/narwhals-dev/narwhals/pull/4212",
   },
   {
-    repo: "vega/altair",
-    prNumber: 4202,
-    title: "fix: validate 2-element sequence in selection_interval and clarify docs (#3896)",
-    status: "open",
-    checks: "CI passing · +76 / -5",
-    summary: "Rejects malformed non-sequence bounds early and clarifies interval typing in docs.",
-    href: "https://github.com/vega/altair/pull/4202",
-  },
-  {
     repo: "arnaudmiribel/streamlit-extras",
     prNumber: 421,
     title: "feat(directory_tree): add sort parameter to allow preserving insertion order",
     status: "open",
-    checks: "CI passing · +91 / -8",
+    ciStatus: "passing",
+    checks: "6/6 checks passing · +91 / -8",
     summary: "Lets callers keep custom dict ordering instead of forced alphabetical directory sorting.",
     href: "https://github.com/arnaudmiribel/streamlit-extras/pull/421",
   },
@@ -701,7 +742,7 @@ export const ABOUT = {
     "The parts of data work I care about are the unglamorous ones: correct survey weights, calibrated probabilities, honest baselines, and code other people can rerun without having to ask you questions. My GitHub (github.com/princenzmw) and ORCID (0009-0003-0946-0097) carry the receipts for everything on this site.",
   ],
   currently:
-    "Now: third year of the BSc in Data Science & Analytics at United States International University-Africa (USIU-Africa), Nairobi, expected 2028. Open to data, ML, and backend engineering internships and part-time roles, remote or in Nairobi.",
+    "Now: third year of the BSc in Data Science & Analytics at United States International University-Africa (USIU-Africa), Nairobi (expected 2028), while building MeritVane (meritvane.com), NuktaQR (qr.nzamuwe.com), SokoRelay, and open-source Python contributions.",
 } as const;
 
 /** Evidence-linked groups, no percentage bars. */
@@ -779,13 +820,22 @@ export const CERTIFICATIONS = [
 /** The honest timeline, fully sourced from the résumé and public logs. */
 export const EXPERIENCE = [
   {
+    title: "Founder & Engineer · MeritVane",
+    org: "meritvane.com · Remote",
+    period: "Dec 2026 to present",
+    points: [
+      "Built and run a pay-transparent remote tech, data, and AI hiring platform enforcing annual salary ranges, explicit legal hiring regions, 30-day listing expiry with daily freshness crons, and capped proof-of-work applications (5 to 100 in Postgres).",
+      "Shipped Next.js 16 on Cloudflare Workers, Supabase Postgres with RLS and private signed CV storage, domain-verified employer badges, Paystack checkout with HMAC-SHA512 webhooks, and Resend transactional/digest emails.",
+    ],
+  },
+  {
     title: "Independent Research & Open Source",
     org: "Nairobi, Kenya · SocArXiv / Zenodo / GitHub",
     period: "2024 to present",
     points: [
       "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
-      "Shipped 8 merged Python and tooling PRs to apache/iceberg-python (#4888, #4931, #4932, #4937), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to py-pdf/pypdf (#4640), narwhals (#4212), vega/altair (#4202), and streamlit-extras (#421).",
-      "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), grid-ops-search, and NuktaQR alongside USIU-Africa coursework.",
+      "Shipped 9 merged PRs to apache/iceberg-python (#4888, #4931, #4932, #4937), cognizant-ai-labs/agentic-web (#282), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to vega/altair (#4202), py-pdf/pypdf (#4640), narwhals (#4212), and streamlit-extras (#421).",
+      "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), SokoRelay, NuktaQR (qr.nzamuwe.com), and grid-ops-search alongside USIU-Africa coursework.",
     ],
   },
   {
@@ -816,14 +866,14 @@ export const EXPERIENCE = [
   },
 ] as const;
 
-/** Recruiters first, consulting secondary. */
+/** Collaborations and consulting. */
 export const CONSULTING = {
-  text: "Open to data, ML, and backend internships or part-time engineering roles (remote or Nairobi), plus select analytics dashboard engagements.",
+  text: "Available for select data, ML, backend engineering, and analytics dashboard collaborations (remote or Nairobi).",
 } as const;
 
 export const CONTACT = {
   heading: "Let's build something real",
-  text: "Hiring for a data, ML, or backend internship or part-time engineering role? Email is fastest, and I reply within a day.",
+  text: "Want to collaborate on a product, data pipeline, or research project? Email is fastest, and I reply within a day.",
 } as const;
 
 export const FOOTER = {

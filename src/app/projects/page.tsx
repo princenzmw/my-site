@@ -11,13 +11,13 @@ import { OPEN_SOURCE, PROJECTS, SHIPPED_BUILDS, SITE } from "@/lib/portfolio";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Four flagship case studies plus hybrid AI, TimescaleDB, COBOL, dynamic QR prepress, and Solana builds backed by public repositories and tests.",
+    "Four flagship case studies plus MeritVane, SokoRelay, NuktaQR, hybrid AI, TimescaleDB, COBOL, and Solana builds backed by live deployments and tests.",
   alternates: { canonical: "/projects" },
   openGraph: {
     type: "website",
     title: "Projects | Prince Nzamuwe",
     description:
-      "Four flagship case studies plus hybrid AI, TimescaleDB, COBOL, dynamic QR prepress, and Solana builds backed by public repositories.",
+      "Four flagship case studies plus MeritVane, SokoRelay, NuktaQR, hybrid AI, TimescaleDB, COBOL, and Solana builds backed by live deployments.",
     url: "/projects",
     images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Projects | Prince Nzamuwe" }],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Projects | Prince Nzamuwe",
     description:
-      "Credio, FinAccess Kenya, DukaPulse, Mzigo Chakula, plus shipped hackathon, QR prepress, and data-engineering builds.",
+      "Credio, FinAccess Kenya, DukaPulse, Mzigo Chakula, MeritVane, SokoRelay, NuktaQR, and data-engineering builds.",
     images: [SITE.ogImage],
   },
 };
@@ -118,8 +118,8 @@ export default function ProjectsPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
             kicker="More shipped systems"
-            title="Hackathons, telemetry & protocol builds"
-            description="Focused systems built across hybrid on-device AI, mainframe interpretation, dynamic QR prepress, TimescaleDB vector search, and Solana."
+            title="Live products, AI apps & protocol builds"
+            description="Production platforms and focused builds across hiring infrastructure, multi-agent procurement, dynamic QR prepress, hybrid on-device AI, mainframe interpretation, TimescaleDB vector search, and Solana."
           />
           <ShippedBuildsGrid builds={SHIPPED_BUILDS} />
         </div>

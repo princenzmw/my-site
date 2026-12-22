@@ -62,10 +62,10 @@ export default function AboutPage() {
               <div className="mt-4 flex flex-wrap gap-2">
                 <Badge variant="outline" className="border-emerald-600/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
                   <span className="pulse-dot relative mr-1.5 inline-flex h-2 w-2 rounded-full bg-emerald-500 text-emerald-500" aria-hidden />
-                  Open to internships
+                  Building MeritVane
                 </Badge>
                 <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                  Part-time engineering
+                  9 merged OSS PRs
                 </Badge>
                 <a
                   href={SITE.orcid}

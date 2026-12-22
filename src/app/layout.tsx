@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Prince Nzamuwe",
   },
   description:
-    "Data scientist and ML engineer in Nairobi. Built Credio (ROC-AUC 0.869), FinAccess Kenya, DukaPulse POS, Mzigo Chakula, and open SocArXiv research.",
+    "Founder of MeritVane, data scientist, and ML engineer in Nairobi. Built Credio (ROC-AUC 0.869), FinAccess, DukaPulse, NuktaQR, SokoRelay, and research.",
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
   authors: [{ name: SITE.name, url: SITE.github }],
@@ -100,6 +100,11 @@ const jsonLd = {
       alumniOf: {
         "@type": "CollegeOrUniversity",
         name: "United States International University-Africa",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "MeritVane",
+        url: "https://meritvane.com",
       },
       knowsAbout: [
         "Machine Learning",

@@ -8,13 +8,13 @@ import { CERTIFICATIONS, EDUCATION, EXPERIENCE, OPEN_SOURCE, SITE } from "@/lib/
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "The honest timeline: Andela's ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi, plus education and certifications.",
+    "Building MeritVane, independent research and open-source PRs, Andela's ATLP, Ida Technology, and MLH Builders Week, plus education and certifications.",
   alternates: { canonical: "/experience" },
   openGraph: {
     type: "website",
     title: "Experience | Prince Nzamuwe",
     description:
-      "The honest timeline: Andela's ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi, plus education and certifications.",
+      "Building MeritVane, independent research and open-source PRs, Andela's ATLP, Ida Technology, and MLH Builders Week, plus education and certifications.",
     url: "/experience",
     images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Experience | Prince Nzamuwe" }],
   },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Experience | Prince Nzamuwe",
     description:
-      "The honest timeline: ATLP, Ida Technology, MLH Builders Week, and independent projects in Nairobi.",
+      "MeritVane, open-source PRs, ATLP, Ida Technology, and MLH Builders Week in Nairobi.",
     images: [SITE.ogImage],
   },
 };

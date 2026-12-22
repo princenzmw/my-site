@@ -112,6 +112,14 @@ HEADER = {
 
 EXPERIENCE: tuple[Entry, ...] = (
     Entry(
+        title="Founder & Engineer, MeritVane",
+        meta="meritvane.com | Remote | Dec 2026 - Present",
+        links=(),
+        bullets=(
+            "Built a pay-transparent remote hiring platform (Next.js 16, Cloudflare Workers, Supabase Postgres/RLS, Paystack, Resend) enforcing annual pay ranges, legal hiring regions, 30-day freshness crons, and capped proof-of-work applications.",
+        ),
+    ),
+    Entry(
         title="Apprentice, Technical Leadership Program (ATLP)",
         meta="Andela | Kigali, Rwanda | Jan 2024 - Sep 2024",
         links=(),
@@ -137,6 +145,12 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         detail="Typing fixes & dead arg removal",
         display_url="github.com/apache/iceberg-python/pull/4937",
         href="https://github.com/apache/iceberg-python/pull/4937",
+    ),
+    OpenSourceItem(
+        repo="cognizant-ai-labs/agentic-web (#282, merged)",
+        detail="Listed SokoRelay in Open Agentic Web directory",
+        display_url="github.com/cognizant-ai-labs/agentic-web/pull/282",
+        href="https://github.com/cognizant-ai-labs/agentic-web/pull/282",
     ),
     OpenSourceItem(
         repo="translate/translate (#6766, #6775, #6776, merged)",
@@ -421,7 +435,7 @@ def render_html(variant: ResumeVariant) -> str:
   <style>
     @page {{
       size: letter;
-      margin: 0.30in 0.45in;
+      margin: 0.24in 0.42in;
     }}
     * {{
       box-sizing: border-box;
@@ -433,8 +447,8 @@ def render_html(variant: ResumeVariant) -> str:
     }}
     body {{
       font-family: Calibri, Arial, Helvetica, sans-serif;
-      font-size: 9.1pt;
-      line-height: 1.07;
+      font-size: 8.5pt;
+      line-height: 1.04;
       color: #111827;
       background: #ffffff;
     }}
@@ -447,11 +461,11 @@ def render_html(variant: ResumeVariant) -> str:
       white-space: nowrap;
     }}
     .cert-verify {{
-      font-size: 9.0pt;
+      font-size: 8.3pt;
       color: #334155;
     }}
     .cert-url {{
-      font-size: 8.8pt;
+      font-size: 8.1pt;
     }}
     .header {{
       margin-bottom: 3.2pt;
@@ -479,18 +493,18 @@ def render_html(variant: ResumeVariant) -> str:
       margin-top: 0.8pt;
     }}
     h2 {{
-      font-size: 10.1pt;
+      font-size: 9.5pt;
       font-weight: 700;
       color: #1d4ed8;
       text-transform: uppercase;
       letter-spacing: 0.35pt;
       border-bottom: 1pt solid #1d4ed8;
-      padding-bottom: 0.8pt;
-      margin-top: 2.8pt;
-      margin-bottom: 1.5pt;
+      padding-bottom: 0.6pt;
+      margin-top: 2.0pt;
+      margin-bottom: 1.1pt;
     }}
     .entry {{
-      margin-bottom: 2.2pt;
+      margin-bottom: 1.5pt;
     }}
     .entry:last-child {{
       margin-bottom: 0;
@@ -658,14 +672,14 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
     for sec in doc.sections:
         sec.page_width = Inches(8.5)
         sec.page_height = Inches(11.0)
-        sec.top_margin = Inches(0.30)
-        sec.bottom_margin = Inches(0.30)
-        sec.left_margin = Inches(0.45)
-        sec.right_margin = Inches(0.45)
+        sec.top_margin = Inches(0.24)
+        sec.bottom_margin = Inches(0.24)
+        sec.left_margin = Inches(0.42)
+        sec.right_margin = Inches(0.42)
 
     normal = doc.styles["Normal"]
     normal.font.name = "Calibri"
-    normal.font.size = Pt(9.1)
+    normal.font.size = Pt(8.5)
     normal.font.color.rgb = RGBColor(0x11, 0x18, 0x27)
 
     def add_p(space_before: float = 0, space_after: float = 0.5, line_spacing: float = 1.03):

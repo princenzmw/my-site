@@ -65,7 +65,8 @@ describe("SITE identity", () => {
     });
     expect(copy).not.toContain("\u2014");
     expect(copy).not.toContain("\u2013");
-    expect(copy).not.toMatch(/seamless|cutting-edge|world-class|passionate/i);
+    expect(copy).not.toMatch(/seamless|cutting-edge|world-class|passionate|actionable/i);
+    expect(copy).not.toMatch(/\binternships?\b|\bpart-time\b/i);
     expect(FINGERPRINT.test(copy)).toBe(false);
   });
 });
@@ -137,16 +138,21 @@ describe("PROJECTS — every card makes only supportable claims", () => {
 });
 
 describe("SHIPPED_BUILDS & OPEN_SOURCE", () => {
-  it("lists six owned builds and excludes TunzaSiri", () => {
-    expect(SHIPPED_BUILDS).toHaveLength(6);
+  it("lists eight builds (owned repos plus live private products) and excludes TunzaSiri", () => {
+    expect(SHIPPED_BUILDS).toHaveLength(8);
     for (const b of SHIPPED_BUILDS) {
-      expect(b.code.startsWith("https://github.com/princenzmw/")).toBe(true);
+      if (b.privateRepo) {
+        expect(b.code).toBeUndefined();
+        expect(b.demo?.startsWith("https://")).toBe(true);
+      } else {
+        expect(b.code?.startsWith("https://github.com/princenzmw/")).toBe(true);
+      }
       expect(b.id).not.toContain("tunzasiri");
     }
   });
 
   it("lists valid GitHub PR URLs for open-source contributions", () => {
-    expect(OPEN_SOURCE).toHaveLength(12);
+    expect(OPEN_SOURCE).toHaveLength(13);
     for (const pr of OPEN_SOURCE) {
       expect(pr.href).toMatch(/^https:\/\/github\.com\/[^/]+\/[^/]+\/pull\/\d+$/);
     }

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Lock } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { ShippedBuild, ShippedBuildCategory } from "@/lib/portfolio";
@@ -59,7 +59,7 @@ export function ShippedBuildsGrid({ builds }: { builds: ShippedBuild[] }) {
                   className="shrink-0 border-emerald-600/40 bg-emerald-500/10 text-[11px] text-emerald-700 dark:text-emerald-400"
                 >
                   <span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
-                  Live
+                  {b.privateRepo ? "Live Product" : "Live"}
                 </Badge>
               ) : (
                 <Badge variant="outline" className="shrink-0 font-mono text-[10px] text-muted-foreground">
@@ -88,17 +88,24 @@ export function ShippedBuildsGrid({ builds }: { builds: ShippedBuild[] }) {
               </ul>
 
               <div className="flex flex-wrap gap-2">
-                <Button asChild size="sm" variant={b.demo ? "outline" : "default"} className="min-h-9">
-                  <a href={b.code} target="_blank" rel="noopener noreferrer" data-pla={`build-code-${b.id}`}>
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    Code
-                  </a>
-                </Button>
+                {b.code ? (
+                  <Button asChild size="sm" variant={b.demo ? "outline" : "default"} className="min-h-9">
+                    <a href={b.code} target="_blank" rel="noopener noreferrer" data-pla={`build-code-${b.id}`}>
+                      <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                      Code
+                    </a>
+                  </Button>
+                ) : (
+                  <span className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-dashed px-2.5 text-xs text-muted-foreground">
+                    <Lock className="h-3 w-3" aria-hidden="true" />
+                    Private repo
+                  </span>
+                )}
                 {b.demo && (
                   <Button asChild size="sm" className="min-h-9">
                     <a href={b.demo} target="_blank" rel="noopener noreferrer" data-pla={`build-demo-${b.id}`}>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      Live app
+                      {b.privateRepo ? "Visit site" : "Live app"}
                     </a>
                   </Button>
                 )}

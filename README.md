@@ -19,18 +19,21 @@ npm test         # run Vitest suites
 
 | Path | Purpose |
 |------|---------|
-| `src/lib/portfolio.ts` | Site content data; edit this file first rather than hard-coding copy in components |
-| `src/app/page.tsx` | Home page: hero, stat band, four project cards, contact band |
+| `src/lib/portfolio.ts` | Site content data (`PROJECTS`, `SHIPPED_BUILDS`, `OPEN_SOURCE`, `PUBLICATIONS`); edit this file first rather than hard-coding copy in components |
+| `src/app/page.tsx` | Home page: hero, stat band, four flagship cards, live platforms strip, open-source PRs, research, and contact band |
 | `src/app/about/page.tsx` | `/about`: background, current focus, skills with proof links, coursework |
-| `src/app/projects/page.tsx` | `/projects`: index of all projects |
+| `src/app/projects/page.tsx` | `/projects`: flagship case studies, filterable shipped builds, and upstream PRs |
 | `src/app/projects/[id]/page.tsx` | `/projects/<id>`: case-study pages generated at build time |
-| `src/app/experience/page.tsx` | `/experience`: timeline, education, certifications |
+| `src/app/research/page.tsx` | `/research`: working paper, Zenodo replication links, and BibTeX citation |
+| `src/app/experience/page.tsx` | `/experience`: timeline, education, certifications, and upstream PRs |
 | `src/app/contact/page.tsx` | `/contact`: contact form and direct channels |
 | `src/components/site/` | Custom site UI components |
 | `src/components/ui/` | Shared shadcn/ui primitives (badge, button, separator) |
 | `src/app/not-found.tsx` | Custom 404 page (ships as `out/404.html`) |
 | `functions/api/contact.ts` | Cloudflare Pages Function for validated contact submissions |
+| `scripts/audit.mjs` | Static export SEO/metadata audit (`--online` adds live HTTP checks) |
 | `scripts/optimize-scripts.mjs` | Post-build static output script run by `npm run build` |
+| `tools/` | Resume generator (`make_resume.py`), favicon builder, and ROC data export scripts |
 | `tests/` | Vitest suites covering the contact API, portfolio content integrity, and SEO files |
 
 ## Build and security notes

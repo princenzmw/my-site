@@ -9,13 +9,13 @@ import { CONSULTING, CONTACT, SITE } from "@/lib/portfolio";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Hiring for a data, ML, or backend internship or part-time engineering role in Nairobi or remote? Email prince@nzamuwe.com or use the form.",
+    "Want to collaborate on a data, ML, backend, or analytics project, or talk about MeritVane? Email prince@nzamuwe.com or use the form.",
   alternates: { canonical: "/contact" },
   openGraph: {
     type: "website",
     title: "Contact | Prince Nzamuwe",
     description:
-      "Hiring for a data, ML, or backend internship or part-time engineering role in Nairobi or remote? Email prince@nzamuwe.com or use the form.",
+      "Want to collaborate on a data, ML, backend, or analytics project, or talk about MeritVane? Email prince@nzamuwe.com or use the form.",
     url: "/contact",
     images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: "Contact | Prince Nzamuwe" }],
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Contact | Prince Nzamuwe",
     description:
-      "Hiring for a data, ML, or backend internship or part-time role? Email prince@nzamuwe.com or use the form. I reply within a day.",
+      "Collaborate on a product, data pipeline, or research project. Email prince@nzamuwe.com or use the form.",
     images: [SITE.ogImage],
   },
 };
