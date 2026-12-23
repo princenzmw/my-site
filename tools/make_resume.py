@@ -141,10 +141,10 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, merged)",
-        detail="Typing fixes & dead arg removal",
-        display_url="github.com/apache/iceberg-python/pull/4937",
-        href="https://github.com/apache/iceberg-python/pull/4937",
+        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, merged)",
+        detail="Typing fixes, dead arg removal & ruff rules",
+        display_url="github.com/apache/iceberg-python/pull/4984",
+        href="https://github.com/apache/iceberg-python/pull/4984",
     ),
     OpenSourceItem(
         repo="cognizant-ai-labs/agentic-web (#282, merged)",
@@ -165,7 +165,7 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         href="https://github.com/arnaudmiribel/streamlit-extras/pull/422",
     ),
     OpenSourceItem(
-        repo="py-pdf/pypdf (#4640, open)",
+        repo="py-pdf/pypdf (#4640, merged)",
         detail="Strict mypy typing for actions, annotations & protocols tests",
         display_url="github.com/py-pdf/pypdf/pull/4640",
         href="https://github.com/py-pdf/pypdf/pull/4640",

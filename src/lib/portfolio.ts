@@ -537,6 +537,24 @@ export type OpenSourcePR = {
 
 export const OPEN_SOURCE: OpenSourcePR[] = [
   {
+    repo: "py-pdf/pypdf",
+    prNumber: 4640,
+    title: "TST: Enable type checking for actions, annotations, and protocols tests",
+    status: "merged",
+    checks: "Merged Dec 23, 2026 · +197 / -103",
+    summary: "Enabled strict mypy type checking across actions, annotations, and protocols test suites (4 files).",
+    href: "https://github.com/py-pdf/pypdf/pull/4640",
+  },
+  {
+    repo: "apache/iceberg-python",
+    prNumber: 4984,
+    title: "Build: Enable ruff RSE and FLY rules",
+    status: "merged",
+    checks: "Merged Dec 23, 2026 · +9 / -7",
+    summary: "Enabled ruff RSE and FLY lint rules in pyproject.toml and cleaned up 5 RSE102 and 2 FLY002 violations across 6 files.",
+    href: "https://github.com/apache/iceberg-python/pull/4984",
+  },
+  {
     repo: "apache/iceberg-python",
     prNumber: 4931,
     title: "Build: Use builtins.list where class methods shadow list",
@@ -626,16 +644,6 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     checks: "13/13 checks passing · re-review pending · +84 / -4",
     summary: "Rejects non-2-element sequences early and separates continuous endpoints from categorical selections in docs, docstring, and error text.",
     href: "https://github.com/vega/altair/pull/4202",
-  },
-  {
-    repo: "py-pdf/pypdf",
-    prNumber: 4640,
-    title: "TST: Enable type checking for actions, annotations, and protocols tests",
-    status: "open",
-    ciStatus: "review",
-    checks: "20/21 checks passing (codecov -0.02%) · +197 / -103",
-    summary: "Enables strict mypy type checking across actions, annotations, and protocols test suites.",
-    href: "https://github.com/py-pdf/pypdf/pull/4640",
   },
   {
     repo: "narwhals-dev/narwhals",
@@ -835,7 +843,7 @@ export const EXPERIENCE = [
     period: "2024 to present",
     points: [
       "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
-      "Shipped 9 merged PRs to apache/iceberg-python (#4888, #4931, #4932, #4937), cognizant-ai-labs/agentic-web (#282), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to vega/altair (#4202), py-pdf/pypdf (#4640), narwhals (#4212), and streamlit-extras (#421).",
+      "Shipped 11 merged PRs to apache/iceberg-python (#4888, #4931, #4932, #4937, #4984), py-pdf/pypdf (#4640), cognizant-ai-labs/agentic-web (#282), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to vega/altair (#4202), narwhals (#4212), and streamlit-extras (#421).",
       "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), SokoRelay, NuktaQR (qr.nzamuwe.com), and grid-ops-search alongside USIU-Africa coursework.",
     ],
   },

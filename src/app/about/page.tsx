@@ -65,7 +65,7 @@ export default function AboutPage() {
                   Building MeritVane
                 </Badge>
                 <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                  9 merged OSS PRs
+                  11 merged OSS PRs
                 </Badge>
                 <a
                   href={SITE.orcid}
