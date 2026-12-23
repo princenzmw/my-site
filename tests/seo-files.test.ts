@@ -17,7 +17,9 @@ describe("robots.txt", () => {
     expect(robots).toMatch(/User-agent: \*\s*\nAllow: \//);
     expect(robots).not.toMatch(/Disallow: \/$/m);
     const disallows = [...robots.matchAll(/Disallow: (\S+)/g)].map((m) => m[1]);
-    for (const d of disallows) expect(d.startsWith("/auth")).toBe(true); // only the intentional block
+    for (const d of disallows) {
+      expect(d.startsWith("/auth") || d === "/cdn-cgi/").toBe(true); // intentional blocks only
+    }
   });
 });
 

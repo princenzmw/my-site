@@ -4,6 +4,7 @@ Allow: /
 # Must live INSIDE the * group — a Disallow after the last User-agent block
 # attaches to that group only (was ClaudeBot-only; Google/GPTBot saw no block).
 Disallow: /auth
+Disallow: /cdn-cgi/
 
 # AI answer engines
 User-agent: GPTBot
