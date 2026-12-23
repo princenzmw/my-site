@@ -10,6 +10,10 @@
 /_next/static/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Ward atlas GeoJSON dataset cache
+/kenya-wards/*.geojson
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 # Global security headers
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload

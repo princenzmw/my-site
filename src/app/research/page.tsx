@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ExternalLink, ShieldCheck } from "lucide-react";
+import { ExternalLink, MapPin, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
@@ -83,6 +83,26 @@ export default function ResearchPage() {
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
                 </article>
               ))}
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-primary/25 bg-card p-6 shadow-xs">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="space-y-1.5">
+                <Badge variant="secondary" className="font-mono text-[11px]">
+                  Interactive dataset, CC BY 4.0
+                </Badge>
+                <h2 className="text-xl font-bold tracking-tight">Kenya 1,450-Ward Population & Voter Atlas</h2>
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">
+                  All 1,450 County Assembly Wards across 47 counties calibrated to 2019 KNBS Census totals (47,564,316), paired with 2022 IEBC registered voters (22,102,532), EPSG:6933 land areas, and DHIS2 UIDs.
+                </p>
+              </div>
+              <Button asChild size="sm" className="min-h-10 shrink-0">
+                <a href="/kenya-wards/" data-pla="kenya-wards-atlas">
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  Launch atlas
+                </a>
+              </Button>
             </div>
           </div>
 

@@ -1,0 +1,3992 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kenya 1,450-Ward Atlas | Interactive Population & Voter Explorer</title>
+  <meta name="description" content="Interactive geospatial explorer for all 1,450 Kenyan County Assembly Wards across 47 counties: 2019 KNBS calibrated population, EPSG:6933 density, 2022 IEBC voters, and DHIS2 UIDs." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nzamuwe.com/kenya-wards/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nzamuwe.com/kenya-wards/" />
+  <meta property="og:title" content="Kenya 1,450-Ward Atlas | Prince Nzamuwe" />
+  <meta property="og:description" content="Explore all 1,450 Kenyan wards across 47 counties with calibrated 2019 KNBS population, 2022 IEBC voters, anomaly beacons, bivariate analytics, and CSV/GeoJSON export." />
+  <meta property="og:image" content="https://nzamuwe.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kenya 1,450-Ward Atlas | Prince Nzamuwe" />
+  <meta name="twitter:description" content="Zero-dependency geospatial explorer for 1,450 Kenyan County Assembly Wards, built by Prince Nzamuwe." />
+  <meta name="twitter:image" content="https://nzamuwe.com/og-image.png" />
+  <meta name="theme-color" content="#040914" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Calibrated 2019 Population Denominators, 2022 IEBC Voter Benchmarks, and DHIS2 Identifiers for All 1,450 County Assembly Wards Across Kenya's 47 Counties",
+    "description": "Dasymetric 100m WorldPop population counts raked within each of Kenya's 47 counties to exact 2019 KNBS Census totals (47,564,316), paired with 2022 IEBC registered voters (22,102,532), EPSG:6933 land areas (580,895.72 km2), and DHIS2 ward identifiers.",
+    "url": "https://nzamuwe.com/kenya-wards/",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "creator": {
+      "@type": "Person",
+      "name": "Prince Nzamuwe",
+      "url": "https://nzamuwe.com/",
+      "sameAs": "https://orcid.org/0009-0003-0946-0097"
+    },
+    "spatialCoverage": "Kenya",
+    "distribution": {
+      "@type": "DataDownload",
+      "encodingFormat": "application/geo+json",
+      "contentUrl": "https://nzamuwe.com/kenya-wards/kenya_1450_wards_simplified.geojson"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --font-sans: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+      --void: #040914;
+      --void-deep: #02060f;
+      --glass: rgba(8, 17, 34, 0.78);
+      --glass-strong: rgba(7, 15, 31, 0.92);
+      --glass-soft: rgba(14, 28, 54, 0.56);
+      --line: rgba(105, 175, 255, 0.16);
+      --line-strong: rgba(105, 175, 255, 0.34);
+      --ink: #eaf2ff;
+      --ink-dim: #9db2cf;
+      --ink-mute: #6d85a6;
+      --signal: #22d3ee;
+      --signal-soft: rgba(34, 211, 238, 0.14);
+      --accent: #3b82f6;
+      --ok: #34d399;
+      --ok-bg: rgba(16, 185, 129, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --high: #fb7185;
+      --high-bg: rgba(244, 63, 94, 0.16);
+      --zero: #a78bfa;
+      --zero-bg: rgba(139, 92, 246, 0.16);
+      --shadow-hud: 0 18px 48px rgba(0, 4, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --top-h: 56px;
+      --left-w: 286px;
+      --right-w: 332px;
+    }
+
+    html[data-theme="light"] {
+      --void: #eef3f9;
+      --void-deep: #e2eaf4;
+      --glass: rgba(255, 255, 255, 0.84);
+      --glass-strong: rgba(255, 255, 255, 0.96);
+      --glass-soft: rgba(235, 242, 251, 0.78);
+      --line: rgba(15, 42, 85, 0.12);
+      --line-strong: rgba(15, 65, 145, 0.28);
+      --ink: #0f1b33;
+      --ink-dim: #3d5170;
+      --ink-mute: #647896;
+      --signal: #0284c7;
+      --signal-soft: rgba(2, 132, 199, 0.12);
+      --accent: #1d4ed8;
+      --ok: #047857;
+      --ok-bg: rgba(16, 185, 129, 0.13);
+      --warn: #b45309;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --high: #be123c;
+      --high-bg: rgba(244, 63, 94, 0.12);
+      --zero: #6d28d9;
+      --zero-bg: rgba(139, 92, 246, 0.13);
+      --shadow-hud: 0 14px 36px rgba(15, 27, 51, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; padding: 0; }
+    a { color: var(--signal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); }
+    .num { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+    /* Full-bleed viewport stage */
+    #stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 760px at 52% 48%, rgba(14, 58, 118, 0.24), transparent 68%),
+        radial-gradient(620px 420px at 88% 12%, rgba(34, 211, 238, 0.08), transparent 70%),
+        var(--void);
+    }
+    html[data-theme="light"] #stage {
+      background:
+        radial-gradient(1100px 740px at 50% 46%, rgba(190, 218, 250, 0.42), transparent 68%),
+        var(--void);
+    }
+
+    #mapCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+      cursor: grab;
+    }
+    #mapCanvas.dragging { cursor: grabbing; }
+    #mapCanvas.pointer { cursor: pointer; }
+
+    /* Drag-drop overlay for custom GeoJSON */
+    #dropOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 9, 20, 0.82);
+      backdrop-filter: blur(12px);
+      border: 2px dashed var(--signal);
+      pointer-events: none;
+    }
+    #dropOverlay.visible { display: flex; }
+    .drop-card {
+      padding: 28px 36px;
+      border-radius: 18px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      text-align: center;
+      box-shadow: var(--shadow-hud);
+    }
+    .drop-card h2 { margin: 0 0 6px; font-size: 18px; }
+    .drop-card p { margin: 0; font-size: 13px; color: var(--ink-dim); }
+
+    /* Frosted glass surface base */
+    .hud-glass {
+      background: var(--glass);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-hud);
+    }
+
+    /* Top floating command HUD */
+    #topHud {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 30;
+      height: var(--top-h);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 10px 0 12px;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #0ea5e9, #22d3ee);
+      color: #031120;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: -0.04em;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-mark:hover { text-decoration: none; filter: brightness(1.08); }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 99px;
+      background: var(--ok);
+      box-shadow: 0 0 10px var(--ok);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .live-dot.loading { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
+    .live-dot.error { background: var(--high); box-shadow: 0 0 10px var(--high); }
+
+    /* Center metric pills */
+    .metric-strip {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--glass-soft);
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .metric-strip::-webkit-scrollbar { display: none; }
+    .metric-btn {
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      transition: background 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .metric-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+    html[data-theme="light"] .metric-btn:hover { background: rgba(15, 27, 51, 0.05); }
+    .metric-btn[aria-pressed="true"] {
+      background: var(--signal-soft);
+      color: var(--signal);
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Search & action tools */
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .search-wrap {
+      position: relative;
+      width: 224px;
+    }
+    .search-input {
+      width: 100%;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      padding: 0 36px 0 32px;
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+    }
+    .search-input::placeholder { color: var(--ink-mute); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--signal);
+      box-shadow: 0 0 0 3px var(--signal-soft);
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--ink-mute);
+      pointer-events: none;
+    }
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      color: var(--ink-mute);
+      border: 1px solid var(--line);
+      pointer-events: none;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: -60px;
+      max-height: 320px;
+      overflow-y: auto;
+      border-radius: 12px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-hud);
+      z-index: 60;
+      padding: 5px;
+      display: none;
+    }
+    .search-results.open { display: block; }
+    .sr-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-align: left;
+      transition: background 0.12s;
+    }
+    .sr-item:hover, .sr-item.active { background: var(--signal-soft); }
+    .sr-main { min-width: 0; }
+    .sr-name { font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-meta { font-size: 11px; color: var(--ink-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-val { font-size: 11px; font-family: var(--font-mono); color: var(--signal); flex-shrink: 0; }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      color: var(--ink-dim);
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+    .icon-btn:hover { color: var(--ink); border-color: var(--line-strong); background: var(--signal-soft); }
+    .icon-btn[aria-pressed="true"] { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); }
+    .icon-btn svg { width: 15px; height: 15px; }
+
+    .file-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .file-btn:hover { border-color: var(--signal); background: var(--signal-soft); }
+    .file-btn svg { width: 14px; height: 14px; color: var(--signal); }
+
+    /* Left floating telemetry rail */
+    #leftRail {
+      position: absolute;
+      top: calc(var(--top-h) + 22px);
+      left: 12px;
+      bottom: 66px;
+      width: var(--left-w);
+      z-index: 25;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease), opacity 0.22s var(--ease);
+    }
+    #leftRail.collapsed {
+      transform: translateX(calc(-100% - 20px));
+      opacity: 0;
+      pointer-events: none;
+    }
+    .rail-scroll {
+      overflow-y: auto;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    .rail-scroll::-webkit-scrollbar { width: 5px; }
+    .rail-scroll::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+    }
+
+    /* Compact KPI strip without card-box overload */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--line);
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+    .kpi-cell {
+      background: var(--glass-soft);
+      padding: 8px 10px;
+    }
+    .kpi-lbl {
+      font-size: 10px;
+      color: var(--ink-mute);
+      margin-bottom: 2px;
+    }
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+    .kpi-val.accent { color: var(--signal); }
+    .kpi-sub {
+      font-size: 9.5px;
+      color: var(--ink-mute);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ctrl-group { display: flex; flex-direction: column; gap: 5px; flex-shrink: 0; }
+    .ctrl-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-dim);
+    }
+    .ctrl-reset {
+      font-size: 10.5px;
+      color: var(--signal);
+      font-weight: 500;
+    }
+    .ctrl-reset:hover { text-decoration: underline; }
+
+    select.ctrl-select {
+      width: 100%;
+      height: 34px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      color: var(--ink);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    select.ctrl-select option {
+      background: #0a1428;
+      color: #eaf2ff;
+    }
+    html[data-theme="light"] select.ctrl-select option {
+      background: #ffffff;
+      color: #0f1b33;
+    }
+
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      height: 26px;
+      padding: 0 9px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s var(--ease);
+    }
+    .chip:hover { color: var(--ink); border-color: var(--line-strong); }
+    .chip[aria-pressed="true"] {
+      color: var(--ink);
+      background: var(--signal-soft);
+      border-color: var(--signal);
+    }
+    .chip .dot { width: 6px; height: 6px; border-radius: 99px; flex-shrink: 0; }
+    .chip .cnt { font-family: var(--font-mono); font-size: 10px; color: var(--ink-mute); }
+    .chip[aria-pressed="true"] .cnt { color: var(--signal); }
+
+    .seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+    }
+    .seg-btn {
+      height: 26px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      transition: background 0.14s, color 0.14s;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--signal-soft);
+      color: var(--signal);
+    }
+
+    .ramp-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 5px;
+    }
+    .ramp-btn {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-dim);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ramp-btn[aria-pressed="true"] {
+      border-color: var(--signal);
+      color: var(--ink);
+      background: var(--signal-soft);
+    }
+    .ramp-swatch {
+      width: 24px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+
+    .toggle-list { display: flex; flex-direction: column; gap: 4px; }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-dim);
+      cursor: pointer;
+    }
+    .toggle-row:hover { color: var(--ink); }
+    .switch {
+      width: 32px;
+      height: 18px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid var(--line);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 99px;
+      background: var(--ink-dim);
+      transition: transform 0.18s var(--ease), background 0.16s;
+    }
+    .toggle-row[aria-checked="true"] .switch {
+      background: var(--signal-soft);
+      border-color: var(--signal);
+    }
+    .toggle-row[aria-checked="true"] .switch::after {
+      transform: translateX(14px);
+      background: var(--signal);
+    }
+
+    /* Right floating inspector / analytics drawer */
+    #rightDrawer {
+      position: absolute;
+      top: calc(var(--top-h) + 22px);
+      right: 12px;
+      bottom: 158px;
+      width: var(--right-w);
+      z-index: 25;
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease), opacity 0.22s var(--ease);
+    }
+    #rightDrawer.collapsed {
+      transform: translateX(calc(100% + 20px));
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+      flex-shrink: 0;
+      background: var(--glass-soft);
+    }
+    .tab-btn {
+      height: 40px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-mute);
+      position: relative;
+      transition: color 0.14s;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn[aria-selected="true"] { color: var(--signal); }
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: var(--signal);
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 13px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--line-strong) transparent;
+    }
+    .drawer-body::-webkit-scrollbar { width: 5px; }
+    .drawer-body::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
+
+    /* Inspector detail styles */
+    .empty-state {
+      text-align: left;
+      padding: 10px 4px;
+      color: var(--ink-dim);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .empty-state h3 { margin: 0 0 6px; font-size: 14px; color: var(--ink); }
+    .empty-tips { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 11.5px; color: var(--ink-mute); }
+    .empty-tips strong { color: var(--ink-dim); }
+
+    .ward-header { margin-bottom: 12px; }
+    .ward-kicker {
+      font-size: 11px;
+      color: var(--signal);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .ward-title {
+      margin: 4px 0 2px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+    .ward-sub {
+      font-size: 12px;
+      color: var(--ink-dim);
+    }
+    .flag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 8px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .flag-pill.ok { background: var(--ok-bg); color: var(--ok); }
+    .flag-pill.low_voter_ratio_lt15 { background: var(--warn-bg); color: var(--warn); }
+    .flag-pill.high_voter_ratio_gt100 { background: var(--high-bg); color: var(--high); }
+    .flag-pill.worldpop_zero_footprint_border { background: var(--zero-bg); color: var(--zero); }
+
+    .flag-note {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-dim);
+      background: var(--glass-soft);
+      border: 1px solid var(--line);
+    }
+
+    .stat-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .stat-item { display: flex; flex-direction: column; gap: 4px; }
+    .stat-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
+    .stat-name { color: var(--ink-dim); }
+    .stat-num { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 13px; }
+    .stat-bar-bg { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .stat-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--signal)); transition: width 0.3s var(--ease); }
+    .stat-rank { font-size: 10.5px; color: var(--ink-mute); font-variant-numeric: tabular-nums; }
+
+    .id-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .id-box {
+      padding: 8px 9px;
+      border-radius: 8px;
+      background: var(--glass-soft);
+      border: 1px solid var(--line);
+      text-align: left;
+      transition: border-color 0.14s;
+    }
+    .id-box:hover { border-color: var(--signal); }
+    .id-lbl { font-size: 10px; color: var(--ink-mute); margin-bottom: 2px; }
+    .id-val { font-size: 11.5px; font-family: var(--font-mono); color: var(--ink); word-break: break-all; }
+
+    .action-row {
+      margin-top: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--glass-soft);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s, background 0.14s, color 0.14s;
+    }
+    .btn-sm:hover { border-color: var(--signal); background: var(--signal-soft); color: var(--signal); }
+    .btn-sm.primary { background: var(--signal-soft); border-color: rgba(34, 211, 238, 0.45); color: var(--signal); }
+
+    /* Compare table */
+    .compare-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .cmp-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+    .cmp-table th { text-align: left; color: var(--ink-mute); font-weight: 600; padding: 4px 2px; border-bottom: 1px solid var(--line); }
+    .cmp-table th.r, .cmp-table td.r { text-align: right; font-variant-numeric: tabular-nums; }
+    .cmp-table td { padding: 5px 2px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); color: var(--ink-dim); }
+    .cmp-table td.metric { color: var(--ink); font-weight: 500; }
+
+    /* Rankings list */
+    .rank-controls { display: flex; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .rank-list { display: flex; flex-direction: column; gap: 3px; }
+    .rank-row {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      transition: background 0.12s;
+    }
+    .rank-row:hover { background: var(--signal-soft); }
+    .rank-row.selected { background: var(--signal-soft); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35); }
+    .rank-idx { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-mute); }
+    .rank-name { font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-county { font-size: 10.5px; color: var(--ink-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-metric { font-family: var(--font-mono); font-size: 11.5px; color: var(--signal); font-variant-numeric: tabular-nums; }
+    .rank-bar { grid-column: 2 / 4; height: 3px; border-radius: 99px; background: rgba(148, 163, 184, 0.14); overflow: hidden; margin-top: 2px; }
+    .rank-bar > i { display: block; height: 100%; border-radius: 99px; }
+
+    /* Analytics scatter + county bars */
+    .scatter-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-dim); }
+    #scatterWrap { position: relative; border-radius: 10px; border: 1px solid var(--line); background: var(--glass-soft); overflow: hidden; }
+    #scatterCanvas { width: 100%; height: 224px; display: block; cursor: crosshair; }
+    .scatter-note { font-size: 10.5px; color: var(--ink-mute); margin: 6px 0 14px; line-height: 1.45; }
+    .county-bars { display: flex; flex-direction: column; gap: 6px; }
+    .cb-row { width: 100%; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 3px 4px; border-radius: 6px; }
+    .cb-row:hover { background: var(--signal-soft); }
+    .cb-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-dim); }
+    .cb-top b { color: var(--ink); font-weight: 600; }
+    .cb-track { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+    .cb-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--signal)); }
+
+    /* Method & Audit tab */
+    .audit-block { margin-bottom: 14px; font-size: 12px; line-height: 1.55; color: var(--ink-dim); }
+    .audit-block h4 { margin: 0 0 6px; font-size: 12px; color: var(--ink); }
+    .audit-kv { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; font-size: 11.5px; }
+    .audit-kv dt { color: var(--ink-mute); }
+    .audit-kv dd { margin: 0; font-family: var(--font-mono); color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
+    .export-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+
+    /* Bottom-left metro presets & telemetry bar */
+    #bottomLeftBar {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 26;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 380px);
+    }
+    .preset-strip {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border-radius: 11px;
+    }
+    .preset-btn {
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-dim);
+      white-space: nowrap;
+      transition: background 0.14s, color 0.14s;
+    }
+    .preset-btn:hover { color: var(--ink); background: rgba(255, 255, 255, 0.06); }
+    .preset-btn.active { color: var(--signal); background: var(--signal-soft); }
+
+    .telemetry-bar {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .scale-bar { display: inline-flex; align-items: center; gap: 6px; }
+    .scale-line {
+      height: 6px;
+      border: 1.5px solid var(--signal);
+      border-top: none;
+      width: 60px;
+      transition: width 0.12s;
+    }
+
+    /* Bottom-right interactive histogram legend */
+    #legendCard {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: var(--right-w);
+      z-index: 26;
+      border-radius: var(--radius);
+      padding: 11px 13px;
+    }
+    .legend-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .legend-title { font-size: 11.5px; font-weight: 700; color: var(--ink); }
+    .legend-sub { font-size: 10px; color: var(--ink-mute); }
+    .hist-bins {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      align-items: end;
+      height: 44px;
+    }
+    .hist-bin {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 3px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .hist-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 3px 3px 1px 1px;
+      transition: opacity 0.14s, transform 0.14s;
+    }
+    .hist-bin:hover .hist-bar, .hist-bin.active .hist-bar {
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+    }
+    .hist-bin.dim .hist-bar { opacity: 0.25; }
+    .hist-swatch { height: 7px; border-radius: 2px; width: 100%; }
+    .hist-labels {
+      margin-top: 5px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--ink-mute);
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .legend-continuous {
+      height: 10px;
+      border-radius: 4px;
+      margin: 6px 0 4px;
+    }
+    .legend-cont-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-dim);
+      font-variant-numeric: tabular-nums;
+    }
+    .legend-note {
+      margin-top: 5px;
+      font-size: 10px;
+      color: var(--ink-mute);
+      min-height: 13px;
+    }
+
+    /* Floating map zoom stack */
+    #mapControls {
+      position: absolute;
+      right: calc(var(--right-w) + 24px);
+      bottom: 12px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: right 0.28s var(--ease);
+    }
+    body.right-collapsed #mapControls { right: 12px; }
+    body.right-collapsed #legendCard { right: 60px; }
+
+    /* Hover tooltip */
+    #tooltip {
+      position: fixed;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+      min-width: 196px;
+      max-width: 260px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-hud);
+      font-size: 11.5px;
+    }
+    #tooltip.visible { display: block; }
+    .tt-title { font-weight: 700; font-size: 13px; color: var(--ink); line-height: 1.2; }
+    .tt-meta { color: var(--ink-mute); font-size: 10.5px; margin-top: 2px; }
+    .tt-val { margin-top: 6px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-variant-numeric: tabular-nums; }
+    .tt-val span { color: var(--ink-dim); font-size: 10.5px; }
+    .tt-val strong { color: var(--signal); font-family: var(--font-mono); font-size: 12.5px; }
+
+    /* Loading overlay */
+    #loader {
+      position: absolute;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(4, 9, 20, 0.72);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.35s var(--ease);
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    .loader-box {
+      width: min(380px, 90vw);
+      padding: 24px 26px;
+      border-radius: 16px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-hud);
+    }
+    .loader-title { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .loader-sub { font-size: 12px; color: var(--ink-dim); margin: 5px 0 14px; }
+    .loader-track { height: 5px; border-radius: 99px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .loader-bar { height: 100%; width: 12%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--signal)); transition: width 0.2s; }
+    .loader-err { margin-top: 12px; display: none; font-size: 12px; color: var(--warn); line-height: 1.5; }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      top: calc(var(--top-h) + 22px);
+      left: 50%;
+      transform: translate(-50%, -12px);
+      z-index: 80;
+      padding: 8px 14px;
+      border-radius: 99px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-hud);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.22s var(--ease);
+    }
+    #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* Keyboard shortcuts modal */
+    #kbdModal {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(8px);
+      padding: 16px;
+    }
+    #kbdModal.open { display: flex; }
+    .modal-card {
+      width: min(420px, 94vw);
+      border-radius: 16px;
+      padding: 20px 22px;
+      background: var(--glass-strong);
+      border: 1px solid var(--line-strong);
+      box-shadow: var(--shadow-hud);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-head h3 { margin: 0; font-size: 15px; }
+    .kbd-grid { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; font-size: 12px; align-items: center; }
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: var(--glass-soft);
+      border: 1px solid var(--line-strong);
+      color: var(--signal);
+      text-align: center;
+    }
+
+    /* Mobile panel toggle & responsive layout */
+    .mobile-sheet-bar { display: none; }
+
+    @media (max-width: 1180px) {
+      .brand-sub { display: none; }
+      .search-wrap { width: 170px; }
+      :root { --left-w: 256px; --right-w: 300px; }
+      .telemetry-bar { display: none; }
+    }
+
+    @media (max-width: 880px) {
+      :root { --top-h: 52px; }
+      #topHud {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 0 8px;
+        gap: 6px;
+      }
+      .metric-strip {
+        position: fixed;
+        top: 66px;
+        left: 8px;
+        right: 8px;
+        z-index: 28;
+        justify-content: flex-start;
+      }
+      .brand-text { display: none; }
+      .search-wrap { flex: 1; width: auto; min-width: 0; }
+      .search-kbd { display: none; }
+      .search-results { right: -40px; }
+      .file-btn span { display: none; }
+      .file-btn { padding: 0 9px; }
+
+      #leftRail {
+        top: 110px;
+        left: 8px;
+        right: 8px;
+        bottom: 62px;
+        width: auto;
+        z-index: 40;
+      }
+      #rightDrawer {
+        top: auto;
+        left: 8px;
+        right: 8px;
+        bottom: 62px;
+        width: auto;
+        max-height: 58dvh;
+        z-index: 42;
+      }
+      #rightDrawer.collapsed, #leftRail.collapsed {
+        transform: translateY(115%);
+      }
+      #bottomLeftBar {
+        left: 8px;
+        bottom: 64px;
+        max-width: calc(100vw - 74px);
+      }
+      .preset-strip { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+      .preset-strip::-webkit-scrollbar { display: none; }
+      #legendCard {
+        display: none;
+      }
+      #mapControls {
+        right: 8px !important;
+        bottom: 64px;
+      }
+      .mobile-sheet-bar {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        position: fixed;
+        left: 8px;
+        right: 8px;
+        bottom: 8px;
+        height: 46px;
+        padding: 4px;
+        border-radius: 13px;
+        z-index: 45;
+      }
+      .ms-btn {
+        border-radius: 9px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+      .ms-btn[aria-pressed="true"] {
+        background: var(--signal-soft);
+        color: var(--signal);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="mapCanvas" aria-label="Interactive map of Kenya's 1,450 County Assembly Wards across 47 counties"></canvas>
+
+    <!-- Top HUD -->
+    <header id="topHud" class="hud-glass">
+      <div class="brand-cluster">
+        <a class="brand-mark" href="/" title="Back to nzamuwe.com portfolio" aria-label="Back to nzamuwe.com">PN</a>
+        <div class="brand-text">
+          <div class="brand-title">
+            <span id="statusDot" class="live-dot loading" aria-hidden="true"></span>
+            <span>Kenya 1,450-Ward Atlas</span>
+          </div>
+          <div id="statusText" class="brand-sub">Initializing orbital canvas...</div>
+        </div>
+      </div>
+
+      <div class="metric-strip" role="group" aria-label="Map metric">
+        <button class="metric-btn" data-metric="KNBS_2019_Calibrated_Pop_Int" aria-pressed="true">Population</button>
+        <button class="metric-btn" data-metric="Density_Per_km2" aria-pressed="false">Density</button>
+        <button class="metric-btn" data-metric="IEBC_Registered_Voters_2022" aria-pressed="false">Voters</button>
+        <button class="metric-btn" data-metric="Voters_Per_100_Residents" aria-pressed="false">Voter Ratio</button>
+      </div>
+
+      <div class="top-tools">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Search ward, county, UID..." autocomplete="off" aria-label="Search ward, constituency, county, code, or DHIS2 UID" />
+          <span class="search-kbd" aria-hidden="true">/</span>
+          <div id="searchResults" class="search-results" role="listbox" aria-label="Search matches"></div>
+        </div>
+
+        <button id="toggleLeftBtn" class="icon-btn" title="Toggle filters panel" aria-label="Toggle filters panel" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path>
+          </svg>
+        </button>
+
+        <button id="toggleRightBtn" class="icon-btn" title="Toggle inspector panel" aria-label="Toggle inspector panel" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path>
+          </svg>
+        </button>
+
+        <button id="themeBtn" class="icon-btn" title="Switch dark or light atlas (L)" aria-label="Toggle color theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button id="kbdBtn" class="icon-btn" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"></path><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle>
+          </svg>
+        </button>
+
+        <label class="file-btn" title="Load a compatible local GeoJSON file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>Load</span>
+          <input id="fileInput" type="file" accept=".geojson,.json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- Left Telemetry & Controls Rail -->
+    <aside id="leftRail" class="hud-glass" aria-label="Filters and map controls">
+      <div class="rail-head">
+        <span>Active slice</span>
+        <button id="resetAllBtn" class="ctrl-reset" type="button">Reset filters</button>
+      </div>
+      <div class="rail-scroll">
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Wards shown</div>
+            <div id="kWards" class="kpi-val accent">0</div>
+            <div id="kCounties" class="kpi-sub">0 counties</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">2019 KNBS pop</div>
+            <div id="kPop" class="kpi-val">0</div>
+            <div id="kDensity" class="kpi-sub">0 / km²</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">2022 IEBC voters</div>
+            <div id="kVoters" class="kpi-val">0</div>
+            <div id="kRatio" class="kpi-sub">0 / 100 res</div>
+          </div>
+          <div class="kpi-cell">
+            <div class="kpi-lbl">Area (EPSG:6933)</div>
+            <div id="kArea" class="kpi-val">0</div>
+            <div id="kShare" class="kpi-sub">km²</div>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="countySelect">
+            <span>County</span>
+            <span id="countyCountLbl" class="mono" style="font-size:10px;color:var(--ink-mute);">47 total</span>
+          </label>
+          <select id="countySelect" class="ctrl-select">
+            <option value="ALL">All 47 counties</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label class="ctrl-label" for="constSelect">
+            <span>Constituency</span>
+            <span id="constCountLbl" class="mono" style="font-size:10px;color:var(--ink-mute);">289 total</span>
+          </label>
+          <select id="constSelect" class="ctrl-select">
+            <option value="ALL">All constituencies</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Quality flags</span></div>
+          <div id="flagChips" class="chip-grid" role="group" aria-label="Filter by quality flag"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Classification scale</span></div>
+          <div class="seg-row" role="group" aria-label="Classification scale">
+            <button class="seg-btn" data-scale="domain" aria-pressed="true">Domain</button>
+            <button class="seg-btn" data-scale="quantile" aria-pressed="false">Quantile</button>
+            <button class="seg-btn" data-scale="log" aria-pressed="false">Log</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Color ramp</span></div>
+          <div id="rampRow" class="ramp-row" role="group" aria-label="Color ramp"></div>
+        </div>
+
+        <div class="ctrl-group">
+          <div class="ctrl-label"><span>Map layers</span></div>
+          <div class="toggle-list">
+            <button type="button" class="toggle-row" id="togAnomalies" role="switch" aria-checked="true">
+              <span>Anomaly beacons</span><span class="switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle-row" id="togLabels" role="switch" aria-checked="true">
+              <span>County &amp; ward labels</span><span class="switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle-row" id="togGrid" role="switch" aria-checked="true">
+              <span>Lat / lon graticule</span><span class="switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle-row" id="togBorders" role="switch" aria-checked="true">
+              <span>Ward hairline borders</span><span class="switch" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="toggle-row" id="togGlow" role="switch" aria-checked="true">
+              <span>National orbital rim</span><span class="switch" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-group" style="padding-top:6px;border-top:1px solid var(--line);font-size:10.5px;line-height:1.45;color:var(--ink-mute);">
+          <div>Built by <a href="https://nzamuwe.com/">Prince Nzamuwe</a> (CC BY 4.0). Zero county raking error.</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Inspector / Rankings / Analytics / Audit Drawer -->
+    <aside id="rightDrawer" class="hud-glass" aria-label="Inspector and analytics">
+      <div class="drawer-tabs" role="tablist">
+        <button class="tab-btn" role="tab" data-tab="inspect" aria-selected="true">Inspect</button>
+        <button class="tab-btn" role="tab" data-tab="rankings" aria-selected="false">Rankings</button>
+        <button class="tab-btn" role="tab" data-tab="analytics" aria-selected="false">Analytics</button>
+        <button class="tab-btn" role="tab" data-tab="audit" aria-selected="false">Method</button>
+      </div>
+      <div id="drawerBody" class="drawer-body" role="tabpanel"></div>
+    </aside>
+
+    <!-- Floating Map Controls -->
+    <div id="mapControls">
+      <button id="zoomInBtn" class="icon-btn hud-glass" title="Zoom in (+)" aria-label="Zoom in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"></path></svg>
+      </button>
+      <button id="zoomOutBtn" class="icon-btn hud-glass" title="Zoom out (-)" aria-label="Zoom out">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"></path></svg>
+      </button>
+      <button id="fitBtn" class="icon-btn hud-glass" title="Fit view (R)" aria-label="Fit map view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>
+      </button>
+      <button id="pngBtn" class="icon-btn hud-glass" title="Save map snapshot PNG" aria-label="Save map PNG snapshot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      </button>
+    </div>
+
+    <!-- Bottom-left Focus Presets & Live Telemetry -->
+    <div id="bottomLeftBar">
+      <div class="preset-strip hud-glass" role="group" aria-label="Focus presets">
+        <button class="preset-btn active" data-preset="kenya">Kenya</button>
+        <button class="preset-btn" data-preset="nairobi">Nairobi</button>
+        <button class="preset-btn" data-preset="mombasa">Mombasa</button>
+        <button class="preset-btn" data-preset="kisumu">Kisumu</button>
+        <button class="preset-btn" data-preset="nakuru">Nakuru</button>
+        <button class="preset-btn" data-preset="kibish">Kibish</button>
+        <button class="preset-btn" data-preset="dadaab">Dadaab</button>
+      </div>
+      <div class="telemetry-bar hud-glass" aria-live="off">
+        <span id="coordReadout">0.3500N, 37.9000E</span>
+        <span class="scale-bar"><span id="scaleLine" class="scale-line"></span><span id="scaleLabel">100 km</span></span>
+        <span id="zoomReadout">1.0x</span>
+      </div>
+    </div>
+
+    <!-- Bottom-right Interactive Histogram Legend -->
+    <div id="legendCard" class="hud-glass" aria-label="Choropleth legend">
+      <div class="legend-head">
+        <span id="legendTitle" class="legend-title">2019 Calibrated Population</span>
+        <span id="legendMode" class="legend-sub">Domain breaks</span>
+      </div>
+      <div id="legendBody"></div>
+      <div id="legendNote" class="legend-note">Hover a bar to spotlight wards in that range</div>
+    </div>
+
+    <!-- Mobile Bottom Sheet Switcher -->
+    <nav class="mobile-sheet-bar hud-glass" aria-label="Mobile view switcher">
+      <button class="ms-btn" data-ms="map" aria-pressed="true">Map</button>
+      <button class="ms-btn" data-ms="filters" aria-pressed="false">Filters</button>
+      <button class="ms-btn" data-ms="drawer" aria-pressed="false">Inspect</button>
+    </nav>
+
+    <!-- Tooltip -->
+    <div id="tooltip" role="tooltip"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loader">
+      <div class="loader-box">
+        <div class="loader-title">Loading Kenya 1,450-Ward Atlas</div>
+        <div id="loaderSub" class="loader-sub">Fetching kenya_1450_wards_simplified.geojson...</div>
+        <div class="loader-track"><div id="loaderBar" class="loader-bar"></div></div>
+        <div id="loaderErr" class="loader-err"></div>
+      </div>
+    </div>
+
+    <!-- Drag & Drop Overlay -->
+    <div id="dropOverlay">
+      <div class="drop-card">
+        <h2>Drop GeoJSON to inspect</h2>
+        <p>Loads locally in your browser. Zero bytes leave your device.</p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="kbdModal" role="dialog" aria-modal="true" aria-labelledby="kbdTitle">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h3 id="kbdTitle">Keyboard shortcuts</h3>
+          <button id="kbdClose" class="icon-btn" aria-label="Close shortcuts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+          </button>
+        </div>
+        <div class="kbd-grid">
+          <kbd>/</kbd><span>Focus search box</span>
+          <kbd>1 - 4</kbd><span>Switch metric (Pop, Density, Voters, Ratio)</span>
+          <kbd>R</kbd><span>Reset camera to current filter bounds</span>
+          <kbd>A</kbd><span>Toggle anomaly beacons</span>
+          <kbd>B</kbd><span>Toggle ward hairline borders</span>
+          <kbd>G</kbd><span>Toggle lat / lon graticule</span>
+          <kbd>L</kbd><span>Toggle dark / light atlas theme</span>
+          <kbd>Shift+Click</kbd><span>Pin second ward to compare</span>
+          <kbd>Esc</kbd><span>Clear search, modal, or ward selection</span>
+          <kbd>?</kbd><span>Show or hide this shortcuts guide</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // ---------- Constants ----------
+    const WORLD_SCALE = 100;
+    const DEG2RAD = Math.PI / 180;
+    const RAD2DEG = 180 / Math.PI;
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const METRICS = {
+      KNBS_2019_Calibrated_Pop_Int: {
+        short: "Population",
+        label: "2019 Calibrated Population",
+        unit: "residents",
+        dec: 0,
+        breaks: [15000, 25000, 32000, 42000, 55000],
+        defaultRamp: "orbital",
+        key: "pop",
+      },
+      Density_Per_km2: {
+        short: "Density",
+        label: "Population Density",
+        unit: "people/km²",
+        dec: 1,
+        breaks: [50, 150, 400, 1000, 5000],
+        defaultRamp: "thermal",
+        key: "density",
+      },
+      IEBC_Registered_Voters_2022: {
+        short: "Voters",
+        label: "2022 IEBC Registered Voters",
+        unit: "voters",
+        dec: 0,
+        breaks: [8000, 12000, 15500, 20000, 30000],
+        defaultRamp: "lidar",
+        key: "voters",
+      },
+      Voters_Per_100_Residents: {
+        short: "Voter Ratio",
+        label: "Voters per 100 Residents",
+        unit: "per 100",
+        dec: 2,
+        breaks: [15, 35, 45, 55, 100],
+        defaultRamp: "diverging",
+        key: "ratio",
+      },
+    };
+
+    const RAMPS = {
+      orbital: {
+        label: "Orbital",
+        colors: ["#0b2247", "#0c4a6e", "#0284c7", "#06b6d4", "#67e8f9", "#fef08a"],
+      },
+      thermal: {
+        label: "Thermal",
+        colors: ["#1c1347", "#4c1d95", "#9d174d", "#ea580c", "#facc15", "#fef9c3"],
+      },
+      lidar: {
+        label: "Lidar",
+        colors: ["#062e2c", "#065f46", "#059669", "#10b981", "#6ee7b7", "#ecfdf5"],
+      },
+      diverging: {
+        label: "Diverging",
+        colors: ["#d97706", "#78350f", "#1e3a5f", "#0284c7", "#38bdf8", "#fb7185"],
+      },
+    };
+
+    const FLAG_META = {
+      ALL: { label: "All", color: "#22d3ee", note: "" },
+      ok: {
+        label: "Verified ok",
+        color: "#34d399",
+        note: "Voter-to-resident ratio sits between 15 and 100 per 100 residents with positive WorldPop constrained population.",
+      },
+      high_voter_ratio_gt100: {
+        label: ">100 / 100",
+        color: "#fb7185",
+        note: "More registered voters (2022) than raked census residents (2019). Common in CBD, industrial, and market wards where daytime commuters register where they work.",
+      },
+      low_voter_ratio_lt15: {
+        label: "<15 / 100",
+        color: "#fbbf24",
+        note: "Fewer than 15 registered voters per 100 residents. Primarily refugee-hosting or pastoralist border wards where non-citizen, mobile, or younger populations dominate census and satellite counts.",
+      },
+      worldpop_zero_footprint_border: {
+        label: "Zero-pop border",
+        color: "#a78bfa",
+        note: "WorldPop 100m building-constrained raster assigns 0 residents near the Ilemi Triangle border despite 3,684 IEBC registered voters. Ratio is intentionally blank (N/A).",
+      },
+    };
+
+    const COUNTY_DISPLAY_MAP = {
+      "muranga": "Murang'a",
+      "elgeyo-marakwet": "Elgeyo-Marakwet",
+      "tharaka-nithi": "Tharaka-Nithi",
+      "taita taveta": "Taita Taveta",
+      "trans nzoia": "Trans Nzoia",
+      "tana river": "Tana River",
+      "west pokot": "West Pokot",
+      "homa bay": "Homa Bay",
+      "uasin gishu": "Uasin Gishu",
+    };
+
+    // ---------- DOM Helper (XSS-safe) ----------
+    function el(tag, attrs, ...children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === null || v === undefined || v === false) continue;
+          if (k === "class") node.className = v;
+          else if (k === "style" && typeof v === "object") Object.assign(node.style, v);
+          else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+          else if (v === true) node.setAttribute(k, "");
+          else node.setAttribute(k, String(v));
+        }
+      }
+      for (const c of children) {
+        if (c === null || c === undefined || c === false) continue;
+        node.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+      }
+      return node;
+    }
+
+    function clear(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
+    }
+
+    function fmt(n, dec = 0) {
+      if (n === null || n === undefined || !Number.isFinite(Number(n))) return "N/A";
+      return Number(n).toLocaleString(undefined, { maximumFractionDigits: dec, minimumFractionDigits: dec });
+    }
+
+    function fmtCompact(n) {
+      if (n === null || n === undefined || !Number.isFinite(Number(n))) return "N/A";
+      const a = Math.abs(n);
+      if (a >= 1e6) return (n / 1e6).toFixed(2) + "M";
+      if (a >= 1e3) return (n / 1e3).toFixed(a >= 1e4 ? 0 : 1) + "k";
+      return Math.round(n).toString();
+    }
+
+    function titleCase(str) {
+      if (!str) return "";
+      return String(str)
+        .toLowerCase()
+        .replace(/(^|[\s\-/'(])([a-z])/g, (_, sep, ch) => sep + ch.toUpperCase());
+    }
+
+    function normalizeCounty(raw) {
+      const s = String(raw || "Unknown").trim();
+      const lower = s.toLowerCase();
+      return COUNTY_DISPLAY_MAP[lower] || titleCase(s);
+    }
+
+    function normalizeWard(raw) {
+      const s = String(raw || "Unnamed Ward").trim();
+      return titleCase(s.replace(/\s+/g, " "));
+    }
+
+    function hexToRgb(hex) {
+      const h = hex.replace("#", "");
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function lerpColor(c1, c2, t) {
+      const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
+      const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
+      const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
+      return `rgb(${r},${g},${b})`;
+    }
+
+    function sampleRamp(rampKey, t) {
+      const arr = RAMPS[rampKey].colors;
+      const u = Math.max(0, Math.min(1, t)) * (arr.length - 1);
+      const i = Math.min(arr.length - 2, Math.floor(u));
+      return lerpColor(hexToRgb(arr[i]), hexToRgb(arr[i + 1]), u - i);
+    }
+
+    // ---------- Projection ----------
+    function mercX(lon) { return lon * WORLD_SCALE; }
+    function mercY(lat) {
+      const clamped = Math.max(-85, Math.min(85, lat));
+      return Math.log(Math.tan(Math.PI / 4 + clamped * DEG2RAD / 2)) * RAD2DEG * WORLD_SCALE;
+    }
+    function invMercX(wx) { return wx / WORLD_SCALE; }
+    function invMercY(wy) {
+      return (2 * Math.atan(Math.exp((wy / WORLD_SCALE) * DEG2RAD)) - Math.PI / 2) * RAD2DEG;
+    }
+
+    // ---------- State ----------
+    const state = {
+      features: [],         // processed feature records
+      counties: [],         // sorted normalized county descriptors
+      constituencies: [],   // sorted normalized constituency names
+      nationalStats: null,
+      flagCounts: {},
+      missingUids: [],
+      worldBbox: [3390, -470, 4195, 550],
+
+      filtered: [],
+      filteredSet: new Set(),
+      metric: "KNBS_2019_Calibrated_Pop_Int",
+      scaleMode: "domain",  // domain | quantile | log
+      ramp: "orbital",
+      county: "ALL",
+      constituency: "ALL",
+      flag: "ALL",
+      hoveredId: -1,
+      selectedId: -1,
+      compareId: -1,
+      hoveredBin: -1,
+      activeTab: "inspect",
+      rankDir: "desc",
+      rankMetric: "ACTIVE",
+      scatterLog: true,
+      scatterHoverId: -1,
+      theme: "dark",
+      preset: "kenya",
+
+      layers: {
+        anomalies: true,
+        labels: true,
+        grid: true,
+        borders: true,
+        glow: true,
+      },
+
+      // Computed palette breaks/stats for current slice
+      activeBreaks: [],
+      binCounts: [0, 0, 0, 0, 0, 0],
+      logMin: 0,
+      logMax: 1,
+      ranks: {},            // precomputed national and county ranks
+
+      // Camera in world Mercator coords
+      cam: { x: 3790, y: 40, s: 0.72 },
+      anim: null,
+      vel: { x: 0, y: 0 },
+      pointer: { down: false, dragged: false, sx: 0, sy: 0, lx: 0, ly: 0, cx: 0, cy: 0, pinches: null },
+      width: 1280,
+      height: 720,
+      dpr: 1,
+      baseScale: 0.72,
+      dirty: true,
+      searchIdx: -1,
+      searchMatches: [],
+    };
+
+    // Offscreen caches for locked 60fps rendering (static map layer + single-pass silhouette glow)
+    const mapLayerCanvas = document.createElement("canvas");
+    const mlCtx = mapLayerCanvas.getContext("2d");
+    const silCanvas = document.createElement("canvas");
+    const silCtx = silCanvas.getContext("2d");
+
+    // ---------- Canvas & DOM refs ----------
+    const canvas = document.getElementById("mapCanvas");
+    const ctx = canvas.getContext("2d");
+    const tooltip = document.getElementById("tooltip");
+    const toastEl = document.getElementById("toast");
+    const searchInput = document.getElementById("searchInput");
+    const searchResults = document.getElementById("searchResults");
+    const countySelect = document.getElementById("countySelect");
+    const constSelect = document.getElementById("constSelect");
+    const drawerBody = document.getElementById("drawerBody");
+    const leftRail = document.getElementById("leftRail");
+    const rightDrawer = document.getElementById("rightDrawer");
+    const legendCard = document.getElementById("legendCard");
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // ---------- Geometry Processing ----------
+    function ringArea(ring) {
+      let a = 0;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        a += ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+      }
+      return a / 2;
+    }
+
+    function ringCentroid(ring) {
+      let a = 0, cx = 0, cy = 0;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const cross = ring[j][0] * ring[i][1] - ring[i][0] * ring[j][1];
+        a += cross;
+        cx += (ring[j][0] + ring[i][0]) * cross;
+        cy += (ring[j][1] + ring[i][1]) * cross;
+      }
+      if (Math.abs(a) < 1e-9) {
+        let sx = 0, sy = 0;
+        for (let i = 0; i < ring.length; i++) { sx += ring[i][0]; sy += ring[i][1]; }
+        return [sx / ring.length, sy / ring.length];
+      }
+      return [cx / (3 * a), cy / (3 * a)];
+    }
+
+    function pointInRing(x, y, ring) {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], yi = ring[i][1];
+        const xj = ring[j][0], yj = ring[j][1];
+        if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi + 1e-18) + xi) {
+          inside = !inside;
+        }
+      }
+      return inside;
+    }
+
+    function hitTestFeature(feat, wx, wy) {
+      const b = feat.bbox;
+      if (wx < b[0] || wx > b[2] || wy < b[1] || wy > b[3]) return false;
+      for (let p = 0; p < feat.polys.length; p++) {
+        const rings = feat.polys[p];
+        let inPoly = false;
+        for (let r = 0; r < rings.length; r++) {
+          if (pointInRing(wx, wy, rings[r])) inPoly = !inPoly;
+        }
+        if (inPoly) return true;
+      }
+      return false;
+    }
+
+    function pickWardAt(sx, sy) {
+      const wx = (sx - state.width / 2) / state.cam.s + state.cam.x;
+      const wy = -((sy - state.height / 2) / state.cam.s) + state.cam.y;
+      let best = -1;
+      let bestArea = Infinity;
+      const pool = state.filtered.length ? state.filtered : state.features;
+      for (let i = 0; i < pool.length; i++) {
+        const f = pool[i];
+        if (f.mercArea < bestArea && hitTestFeature(f, wx, wy)) {
+          best = f.id;
+          bestArea = f.mercArea;
+        }
+      }
+      if (best === -1 && state.filtered.length < state.features.length) {
+        for (let i = 0; i < state.features.length; i++) {
+          const f = state.features[i];
+          if (f.mercArea < bestArea && hitTestFeature(f, wx, wy)) {
+            best = f.id;
+            bestArea = f.mercArea;
+          }
+        }
+      }
+      return best;
+    }
+
+    function buildFeatures(geojson) {
+      const rawFeatures = geojson && Array.isArray(geojson.features) ? geojson.features : null;
+      if (!rawFeatures || rawFeatures.length === 0) {
+        throw new Error("GeoJSON must be a FeatureCollection with at least one polygon feature.");
+      }
+
+      const processed = [];
+      let wMinX = Infinity, wMinY = Infinity, wMaxX = -Infinity, wMaxY = -Infinity;
+      const countyMap = new Map();
+      const constSet = new Set();
+      const flagCounts = { ok: 0, high_voter_ratio_gt100: 0, low_voter_ratio_lt15: 0, worldpop_zero_footprint_border: 0 };
+      const missingUids = [];
+      let totPop = 0, totVot = 0, totArea = 0;
+
+      for (let i = 0; i < rawFeatures.length; i++) {
+        const rf = rawFeatures[i];
+        if (!rf || !rf.geometry || !rf.geometry.coordinates) continue;
+        const g = rf.geometry;
+        const p = rf.properties || {};
+        const rawPolys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : null;
+        if (!rawPolys) continue;
+
+        const path = new Path2D();
+        const polys = [];
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        let totalMercArea = 0;
+        let bestRing = null, bestRingAbs = -1;
+
+        for (let pi = 0; pi < rawPolys.length; pi++) {
+          const rawRings = rawPolys[pi];
+          const projRings = [];
+          for (let ri = 0; ri < rawRings.length; ri++) {
+            const rawRing = rawRings[ri];
+            if (!rawRing || rawRing.length < 3) continue;
+            const ring = new Array(rawRing.length);
+            for (let k = 0; k < rawRing.length; k++) {
+              const x = mercX(rawRing[k][0]);
+              const y = mercY(rawRing[k][1]);
+              ring[k] = [x, y];
+              if (x < minX) minX = x;
+              if (x > maxX) maxX = x;
+              if (y < minY) minY = y;
+              if (y > maxY) maxY = y;
+              if (k === 0) path.moveTo(x, y);
+              else path.lineTo(x, y);
+            }
+            path.closePath();
+            projRings.push(ring);
+            const ra = Math.abs(ringArea(ring));
+            if (ri === 0) {
+              totalMercArea += ra;
+              if (ra > bestRingAbs) { bestRingAbs = ra; bestRing = ring; }
+            }
+          }
+          if (projRings.length) polys.push(projRings);
+        }
+
+        if (!polys.length) continue;
+        if (minX < wMinX) wMinX = minX;
+        if (minY < wMinY) wMinY = minY;
+        if (maxX > wMaxX) wMaxX = maxX;
+        if (maxY > wMaxY) wMaxY = maxY;
+
+        const centroid = bestRing ? ringCentroid(bestRing) : [(minX + maxX) / 2, (minY + maxY) / 2];
+        const rawCounty = String(p.county || p.County_Shapefile || "Unknown").trim();
+        const countyLabel = normalizeCounty(rawCounty);
+        const wardRaw = String(p.IEBC_Ward_Name || p.ward || `Ward ${i + 1}`).trim();
+        const wardLabel = normalizeWard(wardRaw);
+        const constituency = titleCase(String(p.IEBC_Constituency || "Unknown").trim());
+        const flag = String(p.Quality_Flag || "ok");
+        const pop = p.KNBS_2019_Calibrated_Pop_Int !== null && p.KNBS_2019_Calibrated_Pop_Int !== undefined ? Number(p.KNBS_2019_Calibrated_Pop_Int) : null;
+        const density = p.Density_Per_km2 !== null && p.Density_Per_km2 !== undefined ? Number(p.Density_Per_km2) : null;
+        const voters = p.IEBC_Registered_Voters_2022 !== null && p.IEBC_Registered_Voters_2022 !== undefined ? Number(p.IEBC_Registered_Voters_2022) : null;
+        const ratio = p.Voters_Per_100_Residents !== null && p.Voters_Per_100_Residents !== undefined && Number.isFinite(Number(p.Voters_Per_100_Residents)) ? Number(p.Voters_Per_100_Residents) : null;
+        const area = p.Area_km2_EPSG6933 !== null && p.Area_km2_EPSG6933 !== undefined ? Number(p.Area_km2_EPSG6933) : null;
+        const uid = p.uid ? String(p.uid) : null;
+        const code = p.IEBC_Ward_Code !== null && p.IEBC_Ward_Code !== undefined ? String(p.IEBC_Ward_Code) : null;
+
+        flagCounts[flag] = (flagCounts[flag] || 0) + 1;
+        if (!uid) missingUids.push({ ward: wardLabel, county: countyLabel, code });
+        totPop += pop || 0;
+        totVot += voters || 0;
+        totArea += area || 0;
+        constSet.add(constituency);
+
+        const feat = {
+          id: processed.length,
+          raw: rf,
+          p,
+          path,
+          polys,
+          bbox: [minX, minY, maxX, maxY],
+          centroid,
+          mercArea: Math.max(totalMercArea, 1e-6),
+          rawCounty,
+          countyLabel,
+          wardRaw,
+          wardLabel,
+          constituency,
+          uid,
+          code,
+          flag,
+          pop,
+          density,
+          voters,
+          ratio,
+          area,
+          searchKey: `${wardLabel} ${wardRaw} ${p.ward || ""} ${countyLabel} ${constituency} ${code || ""} ${uid || ""}`.toLowerCase(),
+          color: "#1e3a5f",
+          bin: -1,
+        };
+        processed.push(feat);
+
+        let ce = countyMap.get(countyLabel);
+        if (!ce) {
+          ce = {
+            label: countyLabel,
+            wards: 0,
+            pop: 0,
+            voters: 0,
+            area: 0,
+            flags: 0,
+            cxSum: 0,
+            cySum: 0,
+            areaWeight: 0,
+            bbox: [minX, minY, maxX, maxY],
+          };
+          countyMap.set(countyLabel, ce);
+        }
+        ce.wards++;
+        ce.pop += pop || 0;
+        ce.voters += voters || 0;
+        ce.area += area || 0;
+        if (flag !== "ok") ce.flags++;
+        const w = Math.max(totalMercArea, 0.01);
+        ce.cxSum += centroid[0] * w;
+        ce.cySum += centroid[1] * w;
+        ce.areaWeight += w;
+        if (minX < ce.bbox[0]) ce.bbox[0] = minX;
+        if (minY < ce.bbox[1]) ce.bbox[1] = minY;
+        if (maxX > ce.bbox[2]) ce.bbox[2] = maxX;
+        if (maxY > ce.bbox[3]) ce.bbox[3] = maxY;
+      }
+
+      const counties = Array.from(countyMap.values())
+        .map((c) => ({
+          ...c,
+          density: c.area > 0 ? c.pop / c.area : 0,
+          ratio: c.pop > 0 ? (c.voters / c.pop) * 100 : 0,
+          cx: c.cxSum / c.areaWeight,
+          cy: c.cySum / c.areaWeight,
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label));
+
+      // Precompute national & county rankings per metric
+      const metricKeys = Object.keys(METRICS);
+      const natRanks = {};
+      const ctyRanks = {};
+      for (const mk of metricKeys) {
+        const sortedNat = processed
+          .filter((f) => getVal(f, mk) !== null)
+          .sort((a, b) => getVal(b, mk) - getVal(a, mk));
+        const rMap = new Int32Array(processed.length).fill(-1);
+        for (let idx = 0; idx < sortedNat.length; idx++) rMap[sortedNat[idx].id] = idx + 1;
+        natRanks[mk] = { map: rMap, total: sortedNat.length, max: sortedNat.length ? getVal(sortedNat[0], mk) : 1 };
+
+        const cMap = new Int32Array(processed.length).fill(-1);
+        const cTotals = {};
+        for (const c of counties) {
+          const list = processed
+            .filter((f) => f.countyLabel === c.label && getVal(f, mk) !== null)
+            .sort((a, b) => getVal(b, mk) - getVal(a, mk));
+          cTotals[c.label] = list.length;
+          for (let idx = 0; idx < list.length; idx++) cMap[list[idx].id] = idx + 1;
+        }
+        ctyRanks[mk] = { map: cMap, totals: cTotals };
+      }
+
+      state.features = processed;
+      state.counties = counties;
+      state.constituencies = Array.from(constSet).sort((a, b) => a.localeCompare(b));
+      state.flagCounts = flagCounts;
+      state.missingUids = missingUids;
+      state.worldBbox = [wMinX, wMinY, wMaxX, wMaxY];
+      state.ranks = { nat: natRanks, cty: ctyRanks };
+      state.nationalStats = {
+        wards: processed.length,
+        counties: counties.length,
+        constituencies: constSet.size,
+        pop: totPop,
+        voters: totVot,
+        area: totArea,
+        density: totArea > 0 ? totPop / totArea : 0,
+        ratio: totPop > 0 ? (totVot / totPop) * 100 : 0,
+      };
+    }
+
+    function getVal(feat, metric = state.metric) {
+      if (metric === "KNBS_2019_Calibrated_Pop_Int") return feat.pop;
+      if (metric === "Density_Per_km2") return feat.density;
+      if (metric === "IEBC_Registered_Voters_2022") return feat.voters;
+      if (metric === "Voters_Per_100_Residents") return feat.ratio;
+      return null;
+    }
+
+    // ---------- Classification & Coloring ----------
+    function recomputeColors() {
+      const m = state.metric;
+      const rampColors = RAMPS[state.ramp].colors;
+      const pool = state.filtered.length ? state.filtered : state.features;
+      const vals = pool
+        .map((f) => getVal(f, m))
+        .filter((v) => v !== null && Number.isFinite(v))
+        .sort((a, b) => a - b);
+
+      let breaks = METRICS[m].breaks.slice();
+      if (state.scaleMode === "quantile" && vals.length >= 6) {
+        breaks = [];
+        for (let k = 1; k <= 5; k++) {
+          breaks.push(vals[Math.min(vals.length - 1, Math.floor((k / 6) * vals.length))]);
+        }
+      }
+      state.activeBreaks = breaks;
+
+      const posVals = vals.filter((v) => v > 0);
+      const lMin = posVals.length ? Math.log10(posVals[0]) : 0;
+      const lMax = posVals.length ? Math.log10(posVals[posVals.length - 1]) : 1;
+      state.logMin = lMin;
+      state.logMax = Math.max(lMax, lMin + 0.001);
+
+      const binCounts = [0, 0, 0, 0, 0, 0];
+      const nullCol = state.theme === "light" ? "#cbd5e1" : "#334155";
+
+      for (let i = 0; i < state.features.length; i++) {
+        const f = state.features[i];
+        const v = getVal(f, m);
+        if (v === null || !Number.isFinite(v)) {
+          f.color = nullCol;
+          f.bin = -1;
+          continue;
+        }
+        let bin = 5;
+        for (let b = 0; b < breaks.length; b++) {
+          if (v <= breaks[b]) { bin = b; break; }
+        }
+        f.bin = bin;
+        if (state.filteredSet.has(f.id)) binCounts[bin]++;
+
+        if (state.scaleMode === "log") {
+          const t = v <= 0 ? 0 : (Math.log10(v) - state.logMin) / (state.logMax - state.logMin);
+          f.color = sampleRamp(state.ramp, t);
+        } else {
+          f.color = rampColors[bin];
+        }
+      }
+      state.binCounts = binCounts;
+      renderLegend();
+    }
+
+    // ---------- Filtering ----------
+    function applyFilters(fit = false) {
+      const filtered = [];
+      const fSet = new Set();
+      for (let i = 0; i < state.features.length; i++) {
+        const f = state.features[i];
+        if (state.county !== "ALL" && f.countyLabel !== state.county) continue;
+        if (state.constituency !== "ALL" && f.constituency !== state.constituency) continue;
+        if (state.flag !== "ALL" && f.flag !== state.flag) continue;
+        filtered.push(f);
+        fSet.add(f.id);
+      }
+      state.filtered = filtered;
+      state.filteredSet = fSet;
+
+      recomputeColors();
+      updateKPIs();
+      updateConstituencyDropdown();
+      updateFlagChipActive();
+      renderDrawer();
+      if (fit && filtered.length) fitToFeatures(filtered);
+      syncURL();
+      state.dirty = true;
+    }
+
+    function updateKPIs() {
+      const list = state.filtered;
+      let pop = 0, voters = 0, area = 0;
+      const cSet = new Set();
+      for (const f of list) {
+        pop += f.pop || 0;
+        voters += f.voters || 0;
+        area += f.area || 0;
+        cSet.add(f.countyLabel);
+      }
+      const nat = state.nationalStats || { pop: 1, area: 1 };
+      document.getElementById("kWards").textContent = fmt(list.length);
+      document.getElementById("kCounties").textContent = `${cSet.size} ${cSet.size === 1 ? "county" : "counties"}`;
+      document.getElementById("kPop").textContent = fmtCompact(pop);
+      document.getElementById("kDensity").textContent = `${fmt(area > 0 ? pop / area : 0, 1)} / km²`;
+      document.getElementById("kVoters").textContent = fmtCompact(voters);
+      document.getElementById("kRatio").textContent = `${fmt(pop > 0 ? (voters / pop) * 100 : 0, 1)} / 100 res`;
+      document.getElementById("kArea").textContent = fmt(area, area >= 1000 ? 0 : 1);
+      const pctPop = nat.pop > 0 ? (pop / nat.pop) * 100 : 0;
+      document.getElementById("kShare").textContent = `km² (${fmt(pctPop, 1)}% pop)`;
+    }
+
+    function populateCountyDropdown() {
+      clear(countySelect);
+      countySelect.appendChild(el("option", { value: "ALL" }, `All ${state.counties.length} counties (${fmt(state.features.length)} wards)`));
+      for (const c of state.counties) {
+        countySelect.appendChild(el("option", { value: c.label }, `${c.label} (${c.wards})`));
+      }
+      countySelect.value = state.county;
+      document.getElementById("countyCountLbl").textContent = `${state.counties.length} total`;
+    }
+
+    function updateConstituencyDropdown() {
+      const pool = state.county === "ALL"
+        ? state.constituencies
+        : Array.from(new Set(state.features.filter((f) => f.countyLabel === state.county).map((f) => f.constituency))).sort((a, b) => a.localeCompare(b));
+      clear(constSelect);
+      constSelect.appendChild(el("option", { value: "ALL" }, `All constituencies (${pool.length})`));
+      for (const cs of pool) {
+        constSelect.appendChild(el("option", { value: cs }, cs));
+      }
+      if (!pool.includes(state.constituency)) state.constituency = "ALL";
+      constSelect.value = state.constituency;
+      document.getElementById("constCountLbl").textContent = `${pool.length} shown`;
+    }
+
+    function buildFlagChips() {
+      const wrap = document.getElementById("flagChips");
+      clear(wrap);
+      const order = ["ALL", "ok", "high_voter_ratio_gt100", "low_voter_ratio_lt15", "worldpop_zero_footprint_border"];
+      for (const key of order) {
+        const cnt = key === "ALL" ? state.features.length : (state.flagCounts[key] || 0);
+        if (key !== "ALL" && cnt === 0) continue;
+        const meta = FLAG_META[key] || { label: key, color: "#94a3b8" };
+        const btn = el("button", {
+          type: "button",
+          class: "chip",
+          "data-flag": key,
+          "aria-pressed": state.flag === key ? "true" : "false",
+          onclick: () => {
+            state.flag = state.flag === key && key !== "ALL" ? "ALL" : key;
+            applyFilters(state.flag !== "ALL");
+          },
+        },
+          key !== "ALL" ? el("span", { class: "dot", style: { background: meta.color } }) : null,
+          el("span", null, meta.label),
+          el("span", { class: "cnt" }, fmt(cnt))
+        );
+        wrap.appendChild(btn);
+      }
+    }
+
+    function updateFlagChipActive() {
+      document.querySelectorAll("#flagChips .chip").forEach((b) => {
+        b.setAttribute("aria-pressed", b.getAttribute("data-flag") === state.flag ? "true" : "false");
+      });
+    }
+
+    function buildRampButtons() {
+      const wrap = document.getElementById("rampRow");
+      clear(wrap);
+      for (const [k, r] of Object.entries(RAMPS)) {
+        const grad = `linear-gradient(90deg, ${r.colors.join(",")})`;
+        const btn = el("button", {
+          type: "button",
+          class: "ramp-btn",
+          "data-ramp": k,
+          "aria-pressed": state.ramp === k ? "true" : "false",
+          onclick: () => {
+            state.ramp = k;
+            updateRampButtons();
+            recomputeColors();
+            state.dirty = true;
+            syncURL();
+          },
+        }, el("span", { class: "ramp-swatch", style: { background: grad } }), el("span", null, r.label));
+        wrap.appendChild(btn);
+      }
+    }
+
+    function updateRampButtons() {
+      document.querySelectorAll("#rampRow .ramp-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", b.getAttribute("data-ramp") === state.ramp ? "true" : "false");
+      });
+    }
+
+    // ---------- Legend ----------
+    function renderLegend() {
+      const mInfo = METRICS[state.metric];
+      document.getElementById("legendTitle").textContent = mInfo.label;
+      document.getElementById("legendMode").textContent =
+        state.scaleMode === "domain" ? "Domain breaks" : state.scaleMode === "quantile" ? "Quantile (6-bin)" : "Log continuous";
+      const body = document.getElementById("legendBody");
+      const note = document.getElementById("legendNote");
+      clear(body);
+
+      const colors = RAMPS[state.ramp].colors;
+      if (state.scaleMode === "log") {
+        const grad = `linear-gradient(90deg, ${colors.join(",")})`;
+        body.appendChild(el("div", { class: "legend-continuous", style: { background: grad } }));
+        const minV = Math.pow(10, state.logMin);
+        const maxV = Math.pow(10, state.logMax);
+        const midV = Math.pow(10, (state.logMin + state.logMax) / 2);
+        body.appendChild(el("div", { class: "legend-cont-labels" },
+          el("span", null, fmtCompact(minV)),
+          el("span", null, fmtCompact(midV)),
+          el("span", null, fmtCompact(maxV))
+        ));
+        note.textContent = "Log10 scale reveals rural arid variation alongside urban cores";
+        return;
+      }
+
+      const maxCnt = Math.max(1, ...state.binCounts);
+      const b = state.activeBreaks;
+      const ranges = [
+        `≤${fmtCompact(b[0])}`,
+        `${fmtCompact(b[0])}+`,
+        `${fmtCompact(b[1])}+`,
+        `${fmtCompact(b[2])}+`,
+        `${fmtCompact(b[3])}+`,
+        `>${fmtCompact(b[4])}`,
+      ];
+      const fullRanges = [
+        `≤ ${fmt(b[0], 0)}`,
+        `${fmt(b[0], 0)} to ${fmt(b[1], 0)}`,
+        `${fmt(b[1], 0)} to ${fmt(b[2], 0)}`,
+        `${fmt(b[2], 0)} to ${fmt(b[3], 0)}`,
+        `${fmt(b[3], 0)} to ${fmt(b[4], 0)}`,
+        `> ${fmt(b[4], 0)}`,
+      ];
+
+      const hist = el("div", { class: "hist-bins" });
+      for (let i = 0; i < 6; i++) {
+        const pct = Math.max(8, Math.round((state.binCounts[i] / maxCnt) * 100));
+        const binEl = el("div", {
+          class: `hist-bin${state.hoveredBin === i ? " active" : state.hoveredBin !== -1 ? " dim" : ""}`,
+          title: `${fullRanges[i]} (${state.binCounts[i]} wards)`,
+          onmouseenter: () => {
+            state.hoveredBin = i;
+            note.textContent = `${fullRanges[i]} ${mInfo.unit}: ${fmt(state.binCounts[i])} wards`;
+            updateHistActive();
+            state.dirty = true;
+          },
+          onmouseleave: () => {
+            state.hoveredBin = -1;
+            note.textContent = "Hover a bar to spotlight wards in that range";
+            updateHistActive();
+            state.dirty = true;
+          },
+        },
+          el("div", { class: "hist-bar", style: { height: `${pct}%`, background: colors[i] } }),
+          el("div", { class: "hist-swatch", style: { background: colors[i] } })
+        );
+        hist.appendChild(binEl);
+      }
+      body.appendChild(hist);
+
+      const lbls = el("div", { class: "hist-labels" });
+      for (let i = 0; i < 6; i++) lbls.appendChild(el("span", null, ranges[i]));
+      body.appendChild(lbls);
+      note.textContent = "Hover a bar to spotlight wards in that range";
+    }
+
+    function updateHistActive() {
+      const bins = document.querySelectorAll("#legendBody .hist-bin");
+      bins.forEach((b, idx) => {
+        b.classList.toggle("active", state.hoveredBin === idx);
+        b.classList.toggle("dim", state.hoveredBin !== -1 && state.hoveredBin !== idx);
+      });
+    }
+
+    // ---------- Camera & Insets ----------
+    function getSafeViewportInsets() {
+      const mobile = window.innerWidth <= 880;
+      if (mobile) return { left: 20, right: 20, top: 120, bottom: 84 };
+      const left = leftRail.classList.contains("collapsed") ? 28 : parseInt(getComputedStyle(document.documentElement).getPropertyValue("--left-w"), 10) + 34;
+      const right = rightDrawer.classList.contains("collapsed") ? 28 : parseInt(getComputedStyle(document.documentElement).getPropertyValue("--right-w"), 10) + 34;
+      return { left, right, top: 82, bottom: 72 };
+    }
+
+    function computeFitCam(bbox, padFactor = 0.88) {
+      const ins = getSafeViewportInsets();
+      const availW = Math.max(180, state.width - ins.left - ins.right);
+      const availH = Math.max(180, state.height - ins.top - ins.bottom);
+      const bw = Math.max(bbox[2] - bbox[0], 1);
+      const bh = Math.max(bbox[3] - bbox[1], 1);
+      const s = Math.min(availW / bw, availH / bh) * padFactor;
+      const bx = (bbox[0] + bbox[2]) / 2;
+      const by = (bbox[1] + bbox[3]) / 2;
+      // Offset center so bbox centers inside the unobstructed viewport area
+      const cxOffset = (ins.left - ins.right) / 2;
+      const cyOffset = (ins.top - ins.bottom) / 2;
+      return {
+        x: bx - cxOffset / s,
+        y: by + cyOffset / s,
+        s: Math.max(0.12, Math.min(60, s)),
+      };
+    }
+
+    function flyTo(target, duration = 680) {
+      if (reducedMotion || duration <= 0) {
+        state.cam = { ...target };
+        state.anim = null;
+        state.dirty = true;
+        updateTelemetry();
+        return;
+      }
+      state.anim = {
+        from: { ...state.cam },
+        to: { ...target },
+        start: performance.now(),
+        dur: duration,
+      };
+      state.vel.x = 0;
+      state.vel.y = 0;
+      state.dirty = true;
+    }
+
+    function fitToFeatures(list, duration = 620) {
+      if (!list || !list.length) return;
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const f of list) {
+        if (f.bbox[0] < minX) minX = f.bbox[0];
+        if (f.bbox[1] < minY) minY = f.bbox[1];
+        if (f.bbox[2] > maxX) maxX = f.bbox[2];
+        if (f.bbox[3] > maxY) maxY = f.bbox[3];
+      }
+      flyTo(computeFitCam([minX, minY, maxX, maxY], list.length === 1 ? 0.56 : 0.88), duration);
+    }
+
+    function activatePreset(key) {
+      state.preset = key;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-preset") === key));
+      if (key === "kenya") {
+        state.county = "ALL";
+        state.constituency = "ALL";
+        state.flag = "ALL";
+        countySelect.value = "ALL";
+        applyFilters(true);
+        return;
+      }
+      if (key === "kibish") {
+        const w = state.features.find((f) => f.flag === "worldpop_zero_footprint_border" || f.wardRaw.toUpperCase() === "KIBISH");
+        if (w) {
+          state.county = "ALL";
+          state.flag = "ALL";
+          countySelect.value = "ALL";
+          applyFilters(false);
+          selectWard(w.id, true);
+        }
+        return;
+      }
+      if (key === "dadaab") {
+        const w = state.features.find((f) => f.wardRaw.toUpperCase().includes("DADAAB"));
+        if (w) {
+          state.county = "Garissa";
+          countySelect.value = "Garissa";
+          applyFilters(false);
+          selectWard(w.id, true);
+        }
+        return;
+      }
+      const cName = normalizeCounty(key);
+      if (state.counties.some((c) => c.label === cName)) {
+        state.county = cName;
+        state.constituency = "ALL";
+        state.flag = "ALL";
+        countySelect.value = cName;
+        applyFilters(true);
+      }
+    }
+
+    // ---------- Canvas Rendering ----------
+    function resizeCanvas() {
+      state.width = window.innerWidth;
+      state.height = window.innerHeight;
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(state.width * state.dpr);
+      canvas.height = Math.round(state.height * state.dpr);
+      canvas.style.width = `${state.width}px`;
+      canvas.style.height = `${state.height}px`;
+      mapLayerCanvas.width = canvas.width;
+      mapLayerCanvas.height = canvas.height;
+      silCanvas.width = canvas.width;
+      silCanvas.height = canvas.height;
+      state.dirty = true;
+    }
+
+    function drawGraticule(targetCtx) {
+      if (!state.layers.grid) return;
+      const isLight = state.theme === "light";
+      const minLon = invMercX(-state.width / 2 / state.cam.s + state.cam.x);
+      const maxLon = invMercX(state.width / 2 / state.cam.s + state.cam.x);
+      const minLat = invMercY(-state.height / 2 / state.cam.s + state.cam.y);
+      const maxLat = invMercY(state.height / 2 / state.cam.s + state.cam.y);
+      const span = Math.max(maxLon - minLon, maxLat - minLat);
+      let step = 2;
+      if (span < 0.35) step = 0.05;
+      else if (span < 0.8) step = 0.1;
+      else if (span < 1.8) step = 0.25;
+      else if (span < 4) step = 0.5;
+      else if (span < 9) step = 1;
+
+      targetCtx.save();
+      targetCtx.strokeStyle = isLight ? "rgba(15, 42, 85, 0.08)" : "rgba(105, 175, 255, 0.07)";
+      targetCtx.lineWidth = 1;
+      targetCtx.font = `10px ${getComputedStyle(document.documentElement).getPropertyValue("--font-mono")}`;
+      targetCtx.fillStyle = isLight ? "rgba(15, 42, 85, 0.42)" : "rgba(125, 165, 215, 0.42)";
+
+      const startLon = Math.floor(minLon / step) * step;
+      for (let lon = startLon; lon <= maxLon + step; lon += step) {
+        const sx = (mercX(lon) - state.cam.x) * state.cam.s + state.width / 2;
+        if (sx < -2 || sx > state.width + 2) continue;
+        targetCtx.beginPath();
+        targetCtx.moveTo(sx, 0);
+        targetCtx.lineTo(sx, state.height);
+        targetCtx.stroke();
+        if (sx > 60 && sx < state.width - 80) {
+          const lbl = `${Math.abs(lon).toFixed(step < 0.5 ? 2 : 1)}${lon >= 0 ? "E" : "W"}`;
+          targetCtx.fillText(lbl, sx + 4, state.height - (window.innerWidth <= 880 ? 112 : 60));
+        }
+      }
+
+      const startLat = Math.floor(minLat / step) * step;
+      for (let lat = startLat; lat <= maxLat + step; lat += step) {
+        const sy = -(mercY(lat) - state.cam.y) * state.cam.s + state.height / 2;
+        if (sy < -2 || sy > state.height + 2) continue;
+        targetCtx.beginPath();
+        targetCtx.moveTo(0, sy);
+        targetCtx.lineTo(state.width, sy);
+        targetCtx.stroke();
+        if (Math.abs(lat) < 1e-6) {
+          targetCtx.save();
+          targetCtx.strokeStyle = isLight ? "rgba(2, 132, 199, 0.24)" : "rgba(34, 211, 238, 0.24)";
+          targetCtx.setLineDash([5, 6]);
+          targetCtx.beginPath();
+          targetCtx.moveTo(0, sy);
+          targetCtx.lineTo(state.width, sy);
+          targetCtx.stroke();
+          targetCtx.restore();
+        }
+        if (sy > 84 && sy < state.height - 90) {
+          const lbl = Math.abs(lat) < 1e-6 ? "0.0 EQ" : `${Math.abs(lat).toFixed(step < 0.5 ? 2 : 1)}${lat > 0 ? "N" : "S"}`;
+          targetCtx.fillText(lbl, leftRail.classList.contains("collapsed") || window.innerWidth <= 880 ? 12 : 310, sy - 4);
+        }
+      }
+      targetCtx.restore();
+    }
+
+    function rebuildMapLayer() {
+      const dpr = state.dpr;
+      const w = state.width;
+      const h = state.height;
+      const isLight = state.theme === "light";
+
+      mlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      mlCtx.clearRect(0, 0, w, h);
+
+      drawGraticule(mlCtx);
+      if (!state.features.length) return;
+
+      const s = state.cam.s;
+      const cx = state.cam.x;
+      const cy = state.cam.y;
+      const tx = w / 2 - cx * s;
+      const ty = h / 2 + cy * s;
+
+      // Pass 1: Single-pass National Orbital Silhouette Glow via offscreen silhouette canvas
+      if (state.layers.glow) {
+        silCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        silCtx.clearRect(0, 0, w, h);
+        silCtx.setTransform(dpr * s, 0, 0, -dpr * s, dpr * tx, dpr * ty);
+        silCtx.fillStyle = isLight ? "#dbe7f6" : "#061124";
+        for (let i = 0; i < state.features.length; i++) {
+          silCtx.fill(state.features[i].path, "evenodd");
+        }
+        mlCtx.save();
+        mlCtx.setTransform(1, 0, 0, 1, 0, 0);
+        mlCtx.shadowColor = isLight ? "rgba(2, 132, 199, 0.30)" : "rgba(34, 211, 238, 0.48)";
+        mlCtx.shadowBlur = isLight ? 24 : 36;
+        mlCtx.drawImage(silCanvas, 0, 0);
+        mlCtx.restore();
+      }
+
+      // World->screen transform on cached map layer
+      mlCtx.save();
+      mlCtx.setTransform(dpr * s, 0, 0, -dpr * s, dpr * tx, dpr * ty);
+
+      // Pass 2: Dimmed non-filtered wards (context silhouette)
+      const isFiltering = state.filtered.length < state.features.length;
+      if (isFiltering) {
+        mlCtx.fillStyle = isLight ? "rgba(180, 198, 220, 0.36)" : "rgba(19, 36, 64, 0.46)";
+        for (let i = 0; i < state.features.length; i++) {
+          const f = state.features[i];
+          if (!state.filteredSet.has(f.id)) mlCtx.fill(f.path, "evenodd");
+        }
+      }
+
+      // Pass 3: Active choropleth fills
+      const hasBinSpotlight = state.hoveredBin !== -1 && state.scaleMode !== "log";
+      for (let i = 0; i < state.filtered.length; i++) {
+        const f = state.filtered[i];
+        mlCtx.globalAlpha = hasBinSpotlight && f.bin !== state.hoveredBin ? 0.16 : 0.94;
+        mlCtx.fillStyle = f.color;
+        mlCtx.fill(f.path, "evenodd");
+      }
+      mlCtx.globalAlpha = 1;
+
+      // Pass 4: Crisp hairline ward borders
+      if (state.layers.borders) {
+        mlCtx.strokeStyle = isLight ? "rgba(255, 255, 255, 0.55)" : "rgba(4, 9, 20, 0.62)";
+        mlCtx.lineWidth = (s > 2.2 ? 0.95 : 0.52) / s;
+        for (let i = 0; i < state.filtered.length; i++) {
+          mlCtx.stroke(state.filtered[i].path);
+        }
+      }
+
+      // Pass 5: Highlight compare, selected, and hovered wards
+      const drawHighlight = (id, stroke, fillAlpha, lw, glowColor) => {
+        if (id < 0 || id >= state.features.length) return;
+        const f = state.features[id];
+        mlCtx.save();
+        if (glowColor) {
+          mlCtx.shadowColor = glowColor;
+          mlCtx.shadowBlur = 16;
+        }
+        if (fillAlpha > 0) {
+          mlCtx.fillStyle = stroke;
+          mlCtx.globalAlpha = fillAlpha;
+          mlCtx.fill(f.path, "evenodd");
+          mlCtx.globalAlpha = 1;
+        }
+        mlCtx.strokeStyle = stroke;
+        mlCtx.lineWidth = lw / s;
+        mlCtx.stroke(f.path);
+        mlCtx.restore();
+      };
+
+      drawHighlight(state.compareId, "#fbbf24", 0.18, 2.4, "rgba(251, 191, 36, 0.7)");
+      drawHighlight(state.selectedId, isLight ? "#0f172a" : "#ffffff", 0.14, 2.8, isLight ? "rgba(2,132,199,0.5)" : "rgba(34, 211, 238, 0.95)");
+      const hoverId = state.scatterHoverId !== -1 ? state.scatterHoverId : state.hoveredId;
+      if (hoverId !== state.selectedId) {
+        drawHighlight(hoverId, isLight ? "#0284c7" : "#22d3ee", 0.16, 2.2, "rgba(34, 211, 238, 0.8)");
+      }
+      mlCtx.restore();
+
+      // Static labels baked into cached layer
+      mlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (state.layers.labels) {
+        drawLabels(mlCtx, s, cx, cy, w, h, isLight);
+      }
+
+      // Selected ward reticle
+      if (state.selectedId >= 0) {
+        const f = state.features[state.selectedId];
+        const sx = (f.centroid[0] - cx) * s + w / 2;
+        const sy = -(f.centroid[1] - cy) * s + h / 2;
+        mlCtx.save();
+        mlCtx.strokeStyle = isLight ? "#0284c7" : "#22d3ee";
+        mlCtx.lineWidth = 1.5;
+        mlCtx.beginPath();
+        mlCtx.arc(sx, sy, 9, 0, Math.PI * 2);
+        mlCtx.stroke();
+        mlCtx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+        mlCtx.beginPath();
+        mlCtx.arc(sx, sy, 2.5, 0, Math.PI * 2);
+        mlCtx.fill();
+        mlCtx.restore();
+      }
+    }
+
+    function render(now = performance.now()) {
+      const dpr = state.dpr;
+      const w = state.width;
+      const h = state.height;
+
+      // Blit cached map layer in <0.3ms
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(mapLayerCanvas, 0, 0);
+
+      if (!state.features.length || !state.layers.anomalies) return;
+
+      const s = state.cam.s;
+      const cx = state.cam.x;
+      const cy = state.cam.y;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const pulse = reducedMotion ? 0.5 : (Math.sin(now * 0.0038) + 1) / 2;
+      const pool = state.filtered.length ? state.filtered : state.features;
+      for (let i = 0; i < pool.length; i++) {
+        const f = pool[i];
+        if (f.flag === "ok") continue;
+        const sx = (f.centroid[0] - cx) * s + w / 2;
+        const sy = -(f.centroid[1] - cy) * s + h / 2;
+        if (sx < -24 || sx > w + 24 || sy < -24 || sy > h + 24) continue;
+        const col = f.flag === "high_voter_ratio_gt100" ? "#fb7185" : f.flag === "worldpop_zero_footprint_border" ? "#a78bfa" : "#fbbf24";
+        const ringR = 5 + pulse * 7;
+        ctx.beginPath();
+        ctx.arc(sx, sy, ringR, 0, Math.PI * 2);
+        ctx.strokeStyle = col;
+        ctx.globalAlpha = 0.25 + (1 - pulse) * 0.45;
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        ctx.globalAlpha = 0.95;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.7, 0, Math.PI * 2);
+        ctx.fillStyle = col;
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function drawLabels(targetCtx, s, cx, cy, w, h, isLight) {
+      const ins = getSafeViewportInsets();
+      const minSX = ins.left + 14;
+      const maxSX = w - ins.right - 14;
+      const minSY = ins.top;
+      const maxSY = h - ins.bottom;
+      const placed = [];
+      const collides = (x, y, bw, bh) => {
+        for (let i = 0; i < placed.length; i++) {
+          const p = placed[i];
+          if (Math.abs(x - p[0]) < (bw + p[2]) / 2 + 8 && Math.abs(y - p[1]) < (bh + p[3]) / 2 + 6) return true;
+        }
+        return false;
+      };
+      targetCtx.save();
+      targetCtx.textAlign = "center";
+      targetCtx.textBaseline = "middle";
+
+      if (s >= 4.2) {
+        const sorted = state.filtered.slice().sort((a, b) => (b.pop || 0) - (a.pop || 0));
+        targetCtx.font = `600 10.5px ${getComputedStyle(document.documentElement).getPropertyValue("--font-sans")}`;
+        for (let i = 0; i < sorted.length && placed.length < 48; i++) {
+          const f = sorted[i];
+          const sx = (f.centroid[0] - cx) * s + w / 2;
+          const sy = -(f.centroid[1] - cy) * s + h / 2;
+          const tw = targetCtx.measureText(f.wardLabel).width;
+          if (sx - tw / 2 < minSX || sx + tw / 2 > maxSX || sy < minSY || sy > maxSY) continue;
+          if (collides(sx, sy, tw, 13)) continue;
+          placed.push([sx, sy, tw, 13]);
+          targetCtx.lineWidth = 3;
+          targetCtx.strokeStyle = isLight ? "rgba(255,255,255,0.88)" : "rgba(4,9,20,0.86)";
+          targetCtx.strokeText(f.wardLabel, sx, sy);
+          targetCtx.fillStyle = isLight ? "#0f172a" : "#eaf2ff";
+          targetCtx.fillText(f.wardLabel, sx, sy);
+        }
+      } else {
+        const byPop = state.counties.slice().sort((a, b) => b.pop - a.pop);
+        targetCtx.font = `600 ${s > 1.4 ? 11.5 : 10.5}px ${getComputedStyle(document.documentElement).getPropertyValue("--font-sans")}`;
+        for (let i = 0; i < byPop.length; i++) {
+          const c = byPop[i];
+          if (state.county !== "ALL" && c.label !== state.county) continue;
+          const sx = (c.cx - cx) * s + w / 2;
+          const sy = -(c.cy - cy) * s + h / 2;
+          const tw = targetCtx.measureText(c.label).width;
+          if (sx - tw / 2 < minSX || sx + tw / 2 > maxSX || sy < minSY || sy > maxSY) continue;
+          if (collides(sx, sy, tw, 14)) continue;
+          placed.push([sx, sy, tw, 14]);
+          targetCtx.lineWidth = 3.2;
+          targetCtx.strokeStyle = isLight ? "rgba(255,255,255,0.86)" : "rgba(4,9,20,0.82)";
+          targetCtx.strokeText(c.label, sx, sy);
+          targetCtx.fillStyle = isLight ? "rgba(15,27,51,0.88)" : "rgba(232,241,255,0.88)";
+          targetCtx.fillText(c.label, sx, sy);
+        }
+      }
+      targetCtx.restore();
+    }
+
+    function updateTelemetry(sx = state.width / 2, sy = state.height / 2) {
+      const wx = (sx - state.width / 2) / state.cam.s + state.cam.x;
+      const wy = -((sy - state.height / 2) / state.cam.s) + state.cam.y;
+      const lon = invMercX(wx);
+      const lat = invMercY(wy);
+      document.getElementById("coordReadout").textContent =
+        `${Math.abs(lat).toFixed(4)}${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(4)}${lon >= 0 ? "E" : "W"}`;
+
+      const centerLat = invMercY(state.cam.y);
+      const kmPerPx = (111.3195 * Math.cos(centerLat * DEG2RAD)) / (state.cam.s * WORLD_SCALE);
+      const targetKm = kmPerPx * 72;
+      const steps = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500];
+      let chosen = steps[steps.length - 1];
+      for (const st of steps) {
+        if (st >= targetKm * 0.65) { chosen = st; break; }
+      }
+      const pxW = Math.max(28, Math.min(110, chosen / kmPerPx));
+      document.getElementById("scaleLine").style.width = `${Math.round(pxW)}px`;
+      document.getElementById("scaleLabel").textContent = chosen < 1 ? `${Math.round(chosen * 1000)} m` : `${chosen} km`;
+      document.getElementById("zoomReadout").textContent = `${(state.cam.s / Math.max(0.05, state.baseScale)).toFixed(1)}x`;
+    }
+
+    function tick(now) {
+      if (state.anim) {
+        const t = Math.min(1, (now - state.anim.start) / state.anim.dur);
+        const e = 1 - Math.pow(1 - t, 3);
+        state.cam.x = state.anim.from.x + (state.anim.to.x - state.anim.from.x) * e;
+        state.cam.y = state.anim.from.y + (state.anim.to.y - state.anim.from.y) * e;
+        state.cam.s = Math.exp(Math.log(state.anim.from.s) + (Math.log(state.anim.to.s) - Math.log(state.anim.from.s)) * e);
+        state.dirty = true;
+        updateTelemetry(state.pointer.cx || state.width / 2, state.pointer.cy || state.height / 2);
+        if (t >= 1) state.anim = null;
+      } else if (!state.pointer.down && (Math.abs(state.vel.x) > 0.08 || Math.abs(state.vel.y) > 0.08)) {
+        state.cam.x -= state.vel.x / state.cam.s;
+        state.cam.y += state.vel.y / state.cam.s;
+        state.vel.x *= 0.88;
+        state.vel.y *= 0.88;
+        state.dirty = true;
+        updateTelemetry();
+      }
+
+      if (state.dirty) {
+        rebuildMapLayer();
+        render(now);
+        state.dirty = false;
+      } else if (state.layers.anomalies && !reducedMotion && state.features.length > 0) {
+        render(now);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // ---------- Tooltip ----------
+    function showTooltip(feat, cx, cy) {
+      if (!feat) { tooltip.classList.remove("visible"); return; }
+      clear(tooltip);
+      const mInfo = METRICS[state.metric];
+      const v = getVal(feat, state.metric);
+      tooltip.appendChild(el("div", { class: "tt-title" }, feat.wardLabel));
+      tooltip.appendChild(el("div", { class: "tt-meta" }, `${feat.countyLabel} County | ${feat.constituency}`));
+      tooltip.appendChild(el("div", { class: "tt-val" },
+        el("span", null, mInfo.short),
+        el("strong", null, v === null ? "N/A" : `${fmt(v, mInfo.dec)} ${mInfo.unit}`)
+      ));
+      if (feat.flag !== "ok") {
+        const fm = FLAG_META[feat.flag] || { label: feat.flag, color: "#fbbf24" };
+        tooltip.appendChild(el("div", { class: "tt-meta", style: { color: fm.color, marginTop: "4px" } }, `Flag: ${fm.label}`));
+      }
+      tooltip.classList.add("visible");
+      const tw = tooltip.offsetWidth || 220;
+      const th = tooltip.offsetHeight || 80;
+      const left = Math.min(state.width - tw - 14, Math.max(12, cx + 16));
+      const top = Math.min(state.height - th - 14, Math.max(66, cy - th - 12));
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    // ---------- Selection & Right Drawer ----------
+    function selectWard(id, shouldFly = false) {
+      state.selectedId = id;
+      if (id >= 0 && state.activeTab !== "inspect") {
+        state.activeTab = "inspect";
+        updateTabButtons();
+      }
+      if (rightDrawer.classList.contains("collapsed") && window.innerWidth > 880) {
+        setRightCollapsed(false);
+      }
+      if (window.innerWidth <= 880 && id >= 0) {
+        setMobileView("drawer");
+      }
+      renderDrawer();
+      if (shouldFly && id >= 0) fitToFeatures([state.features[id]], 700);
+      syncURL();
+      state.dirty = true;
+    }
+
+    function updateTabButtons() {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.setAttribute("aria-selected", b.getAttribute("data-tab") === state.activeTab ? "true" : "false");
+      });
+    }
+
+    function renderDrawer() {
+      clear(drawerBody);
+      if (state.activeTab === "inspect") renderInspectTab();
+      else if (state.activeTab === "rankings") renderRankingsTab();
+      else if (state.activeTab === "analytics") renderAnalyticsTab();
+      else renderAuditTab();
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label}`)).catch(() => showToast(`Copy failed: ${text}`));
+      } else {
+        showToast(text);
+      }
+    }
+
+    function renderInspectTab() {
+      if (state.selectedId < 0 || !state.features[state.selectedId]) {
+        const box = el("div", { class: "empty-state" },
+          el("h3", null, "Select any ward on the map"),
+          el("p", null, "Click a polygon, pick a ranked ward, hover a scatter dot, or search by ward name, constituency, IEBC code, or DHIS2 UID."),
+          el("ul", { class: "empty-tips" },
+            el("li", null, el("strong", null, "Shift + Click "), "pins a second ward for side-by-side comparison."),
+            el("li", null, el("strong", null, "Anomaly beacons "), `mark ${fmt((state.flagCounts.high_voter_ratio_gt100 || 0) + (state.flagCounts.low_voter_ratio_lt15 || 0) + (state.flagCounts.worldpop_zero_footprint_border || 0))} wards with extreme ratios or zero WorldPop footprint.`),
+            el("li", null, el("strong", null, "Quantile scale "), "recomputes breaks inside the selected county for sharp local contrast.")
+          )
+        );
+        // Quick jump shortcuts to interesting edge cases
+        const examples = [
+          { label: "Nairobi Central (297/100)", fn: () => findAndSelect("NAIROBI CENTRAL") },
+          { label: "Mathare North (162k/km²)", fn: () => findAndSelect("MATHARE NORTH") },
+          { label: "Kamenu (103k pop)", fn: () => findAndSelect("KAMENU") },
+          { label: "Kibish (0 pop border)", fn: () => findAndSelect("KIBISH") },
+          { label: "Jarajila (3.9/100)", fn: () => findAndSelect("JARAJILA") },
+        ];
+        box.appendChild(el("div", { style: { marginTop: "14px", fontSize: "11px", fontWeight: "600", color: "var(--ink-dim)" } }, "Explore notable outliers"));
+        const chips = el("div", { class: "chip-grid", style: { marginTop: "7px" } });
+        for (const ex of examples) {
+          chips.appendChild(el("button", { type: "button", class: "chip", onclick: ex.fn }, ex.label));
+        }
+        box.appendChild(chips);
+        drawerBody.appendChild(box);
+        return;
+      }
+
+      const f = state.features[state.selectedId];
+      const fm = FLAG_META[f.flag] || { label: f.flag, color: "#fbbf24", note: "" };
+
+      const header = el("div", { class: "ward-header" },
+        el("div", { class: "ward-kicker" },
+          el("span", null, `${f.countyLabel} County`),
+          el("button", {
+            type: "button",
+            class: "ctrl-reset",
+            onclick: () => { state.selectedId = -1; renderDrawer(); syncURL(); state.dirty = true; },
+          }, "Clear")
+        ),
+        el("h2", { class: "ward-title" }, f.wardLabel),
+        el("div", { class: "ward-sub" }, `${f.constituency} Constituency`),
+        el("div", { class: `flag-pill ${f.flag}` },
+          el("span", { style: { width: "6px", height: "6px", borderRadius: "99px", background: fm.color } }),
+          `Flag: ${fm.label}`
+        ),
+        fm.note ? el("div", { class: "flag-note" }, fm.note) : null
+      );
+      drawerBody.appendChild(header);
+
+      // Metric bars with national & county rank
+      const metricsToShow = [
+        { key: "KNBS_2019_Calibrated_Pop_Int", label: "2019 Calibrated Pop", val: f.pop, dec: 0, suffix: "" },
+        { key: "Density_Per_km2", label: "Density", val: f.density, dec: 1, suffix: " / km²" },
+        { key: "IEBC_Registered_Voters_2022", label: "2022 IEBC Voters", val: f.voters, dec: 0, suffix: "" },
+        { key: "Voters_Per_100_Residents", label: "Voters / 100 Residents", val: f.ratio, dec: 2, suffix: "" },
+      ];
+      const statList = el("div", { class: "stat-list" });
+      for (const ms of metricsToShow) {
+        const natRankInfo = state.ranks.nat[ms.key];
+        const ctyRankInfo = state.ranks.cty[ms.key];
+        const nr = natRankInfo ? natRankInfo.map[f.id] : -1;
+        const cr = ctyRankInfo ? ctyRankInfo.map[f.id] : -1;
+        const pct = nr > 0 ? Math.max(3, Math.round(((natRankInfo.total - nr + 1) / natRankInfo.total) * 100)) : 0;
+        statList.appendChild(el("div", { class: "stat-item" },
+          el("div", { class: "stat-top" },
+            el("span", { class: "stat-name" }, ms.label),
+            el("span", { class: "stat-num" }, ms.val === null ? "N/A" : `${fmt(ms.val, ms.dec)}${ms.suffix}`)
+          ),
+          el("div", { class: "stat-bar-bg" }, el("div", { class: "stat-bar-fill", style: { width: `${pct}%` } })),
+          el("div", { class: "stat-rank" },
+            nr > 0 ? `#${fmt(nr)} of ${fmt(natRankInfo.total)} nationally | #${cr} of ${ctyRankInfo.totals[f.countyLabel]} in ${f.countyLabel}` : "Not ranked (missing denominator)"
+          )
+        ));
+      }
+      statList.appendChild(el("div", { class: "stat-item" },
+        el("div", { class: "stat-top" },
+          el("span", { class: "stat-name" }, "Area (EPSG:6933)"),
+          el("span", { class: "stat-num" }, f.area === null ? "N/A" : `${fmt(f.area, 2)} km²`)
+        )
+      ));
+      drawerBody.appendChild(statList);
+
+      // Copyable identifiers
+      const idGrid = el("div", { class: "id-grid" },
+        el("button", { type: "button", class: "id-box", title: "Copy IEBC ward code", onclick: () => f.code && copyText(f.code, `IEBC code ${f.code}`) },
+          el("div", { class: "id-lbl" }, "IEBC ward code"),
+          el("div", { class: "id-val" }, f.code || "Missing")
+        ),
+        el("button", { type: "button", class: "id-box", title: "Copy DHIS2 UID", onclick: () => f.uid && copyText(f.uid, `DHIS2 UID ${f.uid}`) },
+          el("div", { class: "id-lbl" }, "DHIS2 UID"),
+          el("div", { class: "id-val" }, f.uid || "Missing in source")
+        )
+      );
+      drawerBody.appendChild(idGrid);
+
+      // Actions
+      const actions = el("div", { class: "action-row" },
+        el("button", { type: "button", class: "btn-sm primary", onclick: () => fitToFeatures([f], 600) }, "Zoom here"),
+        el("button", {
+          type: "button",
+          class: "btn-sm",
+          onclick: () => {
+            if (state.compareId === f.id) { state.compareId = -1; showToast("Removed comparison pin"); }
+            else { state.compareId = f.id; showToast(`Pinned ${f.wardLabel}. Click another ward to compare.`); }
+            renderDrawer();
+            state.dirty = true;
+          },
+        }, state.compareId === f.id ? "Unpin compare" : "Pin to compare"),
+        el("button", {
+          type: "button",
+          class: "btn-sm",
+          onclick: () => {
+            state.county = f.countyLabel;
+            countySelect.value = f.countyLabel;
+            applyFilters(true);
+          },
+        }, `Filter ${f.countyLabel}`),
+        el("button", {
+          type: "button",
+          class: "btn-sm",
+          onclick: () => copyText(window.location.href, "deep link"),
+        }, "Copy link")
+      );
+      drawerBody.appendChild(actions);
+
+      // Side-by-side comparison if a different ward is pinned
+      if (state.compareId >= 0 && state.compareId !== f.id && state.features[state.compareId]) {
+        const b = state.features[state.compareId];
+        const cmpBox = el("div", { class: "compare-box" },
+          el("div", { class: "compare-head" },
+            el("span", null, "Side-by-side comparison"),
+            el("button", { type: "button", class: "ctrl-reset", onclick: () => { state.compareId = -1; renderDrawer(); state.dirty = true; } }, "Clear pin")
+          ),
+          el("table", { class: "cmp-table" },
+            el("thead", null, el("tr", null,
+              el("th", null, "Metric"),
+              el("th", { class: "r" }, f.wardLabel.slice(0, 12)),
+              el("th", { class: "r", style: { color: "var(--warn)" } }, b.wardLabel.slice(0, 12))
+            )),
+            el("tbody", null,
+              el("tr", null, el("td", { class: "metric" }, "2019 Pop"), el("td", { class: "r" }, fmt(f.pop)), el("td", { class: "r" }, fmt(b.pop))),
+              el("tr", null, el("td", { class: "metric" }, "Density / km²"), el("td", { class: "r" }, fmt(f.density, 1)), el("td", { class: "r" }, fmt(b.density, 1))),
+              el("tr", null, el("td", { class: "metric" }, "2022 Voters"), el("td", { class: "r" }, fmt(f.voters)), el("td", { class: "r" }, fmt(b.voters))),
+              el("tr", null, el("td", { class: "metric" }, "Voters / 100"), el("td", { class: "r" }, fmt(f.ratio, 2)), el("td", { class: "r" }, fmt(b.ratio, 2))),
+              el("tr", null, el("td", { class: "metric" }, "Area km²"), el("td", { class: "r" }, fmt(f.area, 2)), el("td", { class: "r" }, fmt(b.area, 2)))
+            )
+          )
+        );
+        drawerBody.appendChild(cmpBox);
+      }
+    }
+
+    function renderRankingsTab() {
+      const mKey = state.rankMetric === "ACTIVE" ? state.metric : state.rankMetric;
+      const mInfo = METRICS[mKey] || { short: "Area", dec: 2, unit: "km2" };
+      const getRankVal = (f) => mKey === "Area_km2_EPSG6933" ? f.area : getVal(f, mKey);
+
+      const ctrls = el("div", { class: "rank-controls" });
+      const sel = el("select", {
+        class: "ctrl-select",
+        style: { height: "30px", fontSize: "11.5px" },
+        onchange: (e) => { state.rankMetric = e.target.value; renderDrawer(); },
+      },
+        el("option", { value: "ACTIVE" }, `Sort: Active (${METRICS[state.metric].short})`),
+        el("option", { value: "KNBS_2019_Calibrated_Pop_Int" }, "Sort: 2019 Population"),
+        el("option", { value: "Density_Per_km2" }, "Sort: Density / km²"),
+        el("option", { value: "IEBC_Registered_Voters_2022" }, "Sort: 2022 Voters"),
+        el("option", { value: "Voters_Per_100_Residents" }, "Sort: Voters / 100"),
+        el("option", { value: "Area_km2_EPSG6933" }, "Sort: Area km²")
+      );
+      sel.value = state.rankMetric;
+      const dirBtn = el("button", {
+        type: "button",
+        class: "btn-sm",
+        onclick: () => { state.rankDir = state.rankDir === "desc" ? "asc" : "desc"; renderDrawer(); },
+      }, state.rankDir === "desc" ? "Highest" : "Lowest");
+      ctrls.appendChild(sel);
+      ctrls.appendChild(dirBtn);
+      drawerBody.appendChild(ctrls);
+
+      const sorted = state.filtered
+        .filter((f) => getRankVal(f) !== null)
+        .sort((a, b) => state.rankDir === "desc" ? getRankVal(b) - getRankVal(a) : getRankVal(a) - getRankVal(b))
+        .slice(0, 30);
+
+      if (!sorted.length) {
+        drawerBody.appendChild(el("div", { class: "empty-state" }, "No wards match the active filters."));
+        return;
+      }
+
+      const maxV = Math.max(1e-9, ...sorted.map((f) => getRankVal(f)));
+      const list = el("div", { class: "rank-list" });
+      sorted.forEach((f, idx) => {
+        const val = getRankVal(f);
+        const wPct = Math.max(3, Math.round((val / maxV) * 100));
+        const row = el("button", {
+          type: "button",
+          class: `rank-row${state.selectedId === f.id ? " selected" : ""}`,
+          onmouseenter: () => { state.hoveredId = f.id; state.dirty = true; },
+          onmouseleave: () => { state.hoveredId = -1; state.dirty = true; },
+          onclick: () => selectWard(f.id, true),
+        },
+          el("span", { class: "rank-idx" }, String(idx + 1).padStart(2, "0")),
+          el("div", { style: { minWidth: 0 } },
+            el("div", { class: "rank-name" }, f.wardLabel),
+            el("div", { class: "rank-county" }, `${f.countyLabel} | ${f.constituency}`)
+          ),
+          el("span", { class: "rank-metric" }, fmt(val, mKey === "Voters_Per_100_Residents" ? 2 : mKey === "Density_Per_km2" || mKey === "Area_km2_EPSG6933" ? 1 : 0)),
+          el("div", { class: "rank-bar" }, el("i", { style: { width: `${wPct}%`, background: f.color } }))
+        );
+        list.appendChild(row);
+      });
+      drawerBody.appendChild(list);
+    }
+
+    function renderAnalyticsTab() {
+      const head = el("div", { class: "scatter-head" },
+        el("span", null, "Population vs 2022 IEBC voters"),
+        el("button", {
+          type: "button",
+          class: "ctrl-reset",
+          onclick: () => { state.scatterLog = !state.scatterLog; renderDrawer(); },
+        }, state.scatterLog ? "Switch to linear" : "Switch to log10")
+      );
+      drawerBody.appendChild(head);
+
+      const scWrap = el("div", { id: "scatterWrap" });
+      const scCanvas = el("canvas", { id: "scatterCanvas", "aria-label": "Population vs voters scatter plot" });
+      scWrap.appendChild(scCanvas);
+      drawerBody.appendChild(scWrap);
+
+      drawerBody.appendChild(el("div", { class: "scatter-note" },
+        "Hover any point to highlight on the map; click to zoom in. Dashed rose line marks 100 voters per 100 residents (commuter hubs above it); cyan line marks Kenya's ~46.5 national baseline."
+      ));
+
+      // Top 8 counties by active metric in current filter
+      const cStats = new Map();
+      for (const f of state.filtered) {
+        let e = cStats.get(f.countyLabel);
+        if (!e) { e = { label: f.countyLabel, pop: 0, voters: 0, area: 0 }; cStats.set(f.countyLabel, e); }
+        e.pop += f.pop || 0;
+        e.voters += f.voters || 0;
+        e.area += f.area || 0;
+      }
+      const getCV = (c) => {
+        if (state.metric === "Density_Per_km2") return c.area > 0 ? c.pop / c.area : 0;
+        if (state.metric === "IEBC_Registered_Voters_2022") return c.voters;
+        if (state.metric === "Voters_Per_100_Residents") return c.pop > 0 ? (c.voters / c.pop) * 100 : 0;
+        return c.pop;
+      };
+      const topC = Array.from(cStats.values()).sort((a, b) => getCV(b) - getCV(a)).slice(0, 8);
+      if (topC.length) {
+        drawerBody.appendChild(el("div", { class: "scatter-head", style: { marginTop: "6px" } },
+          el("span", null, `Top counties (${METRICS[state.metric].short})`)
+        ));
+        const maxCV = Math.max(1, ...topC.map(getCV));
+        const bars = el("div", { class: "county-bars" });
+        for (const c of topC) {
+          const val = getCV(c);
+          bars.appendChild(el("button", {
+            type: "button",
+            class: "cb-row",
+            onclick: () => {
+              state.county = c.label;
+              countySelect.value = c.label;
+              applyFilters(true);
+            },
+          },
+            el("div", { class: "cb-top" },
+              el("b", null, c.label),
+              el("span", { class: "mono" }, fmt(val, state.metric === "Density_Per_km2" || state.metric === "Voters_Per_100_Residents" ? 1 : 0))
+            ),
+            el("div", { class: "cb-track" }, el("div", { class: "cb-fill", style: { width: `${Math.max(4, Math.round((val / maxCV) * 100))}%` } }))
+          ));
+        }
+        drawerBody.appendChild(bars);
+      }
+
+      // Draw scatter on next frame so layout width is accurate
+      requestAnimationFrame(() => drawScatter(scCanvas));
+    }
+
+    function drawScatter(scCanvas) {
+      if (!scCanvas || !scCanvas.parentElement) return;
+      const cw = scCanvas.parentElement.clientWidth || 280;
+      const ch = 224;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      scCanvas.width = Math.round(cw * dpr);
+      scCanvas.height = Math.round(ch * dpr);
+      scCanvas.style.width = `${cw}px`;
+      scCanvas.style.height = `${ch}px`;
+      const sctx = scCanvas.getContext("2d");
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const isLight = state.theme === "light";
+      const pad = { l: 38, r: 12, t: 12, b: 26 };
+      const pw = cw - pad.l - pad.r;
+      const ph = ch - pad.t - pad.b;
+
+      const validAll = state.features.filter((f) => (f.pop || 0) > 0 && (f.voters || 0) > 0);
+      const useLog = state.scatterLog;
+      const tx = (v) => useLog ? Math.log10(Math.max(1000, v)) : v;
+      const ty = (v) => useLog ? Math.log10(Math.max(500, v)) : v;
+
+      let xMin = useLog ? 3.2 : 0;
+      let xMax = useLog ? 5.1 : Math.max(100000, ...validAll.map((f) => f.pop));
+      let yMin = useLog ? 2.9 : 0;
+      let yMax = useLog ? 4.85 : Math.max(60000, ...validAll.map((f) => f.voters));
+
+      const px = (v) => pad.l + ((tx(v) - xMin) / (xMax - xMin)) * pw;
+      const py = (v) => pad.t + ph - ((ty(v) - yMin) / (yMax - yMin)) * ph;
+
+      // Grid
+      sctx.strokeStyle = isLight ? "rgba(15,42,85,0.08)" : "rgba(148,163,184,0.12)";
+      sctx.lineWidth = 1;
+      for (let g = 0; g <= 3; g++) {
+        const yy = pad.t + (ph * g) / 3;
+        sctx.beginPath(); sctx.moveTo(pad.l, yy); sctx.lineTo(cw - pad.r, yy); sctx.stroke();
+      }
+
+      // Reference ratio lines
+      const drawRef = (slope, color, label) => {
+        sctx.save();
+        sctx.strokeStyle = color;
+        sctx.setLineDash([4, 4]);
+        sctx.lineWidth = 1.1;
+        sctx.beginPath();
+        const xs = useLog ? [2000, 120000] : [0, xMax];
+        sctx.moveTo(px(xs[0]), py(xs[0] * slope));
+        sctx.lineTo(px(xs[1]), py(xs[1] * slope));
+        sctx.stroke();
+        sctx.setLineDash([]);
+        sctx.font = "9px monospace";
+        sctx.fillStyle = color;
+        sctx.fillText(label, pad.l + 4, Math.max(pad.t + 10, Math.min(pad.t + ph - 6, py((useLog ? 9000 : xMax * 0.25) * slope) - 4)));
+        sctx.restore();
+      };
+      drawRef(1.0, "rgba(251,113,133,0.65)", "100%");
+      drawRef(0.465, "rgba(34,211,238,0.55)", "46.5%");
+
+      // Points
+      const pts = [];
+      for (let i = 0; i < validAll.length; i++) {
+        const f = validAll[i];
+        const x = px(f.pop);
+        const y = py(f.voters);
+        const inFilter = state.filteredSet.has(f.id);
+        pts.push({ f, x, y });
+        sctx.beginPath();
+        sctx.arc(x, y, inFilter ? 2.5 : 1.7, 0, Math.PI * 2);
+        if (!inFilter) {
+          sctx.fillStyle = isLight ? "rgba(100,116,139,0.22)" : "rgba(100,116,139,0.24)";
+        } else if (f.flag === "high_voter_ratio_gt100") {
+          sctx.fillStyle = "#fb7185";
+        } else if (f.flag === "low_voter_ratio_lt15") {
+          sctx.fillStyle = "#fbbf24";
+        } else {
+          sctx.fillStyle = isLight ? "rgba(2,132,199,0.72)" : "rgba(34,211,238,0.68)";
+        }
+        sctx.fill();
+      }
+
+      if (state.selectedId >= 0) {
+        const sf = state.features[state.selectedId];
+        if (sf && (sf.pop || 0) > 0 && (sf.voters || 0) > 0) {
+          sctx.beginPath();
+          sctx.arc(px(sf.pop), py(sf.voters), 5.5, 0, Math.PI * 2);
+          sctx.strokeStyle = isLight ? "#0f172a" : "#ffffff";
+          sctx.lineWidth = 2;
+          sctx.stroke();
+        }
+      }
+
+      // Axis labels
+      sctx.fillStyle = isLight ? "#475569" : "#7f97b8";
+      sctx.font = "9.5px monospace";
+      sctx.textAlign = "center";
+      sctx.fillText("2019 KNBS Population", pad.l + pw / 2, ch - 6);
+      sctx.textAlign = "left";
+      sctx.fillText(useLog ? "2k" : "0", pad.l, ch - 14);
+      sctx.textAlign = "right";
+      sctx.fillText(useLog ? "120k" : fmtCompact(xMax), cw - pad.r, ch - 14);
+      sctx.fillText(useLog ? "70k" : fmtCompact(yMax), pad.l - 4, pad.t + 8);
+      sctx.fillText(useLog ? "800" : "0", pad.l - 4, pad.t + ph);
+
+      scCanvas.onmousemove = (ev) => {
+        const rect = scCanvas.getBoundingClientRect();
+        const mx = ev.clientX - rect.left;
+        const my = ev.clientY - rect.top;
+        let best = null, bestD = 144;
+        for (let i = 0; i < pts.length; i++) {
+          const dx = pts[i].x - mx, dy = pts[i].y - my;
+          const d = dx * dx + dy * dy;
+          if (d < bestD) { bestD = d; best = pts[i].f; }
+        }
+        const nid = best ? best.id : -1;
+        if (nid !== state.scatterHoverId) {
+          state.scatterHoverId = nid;
+          state.dirty = true;
+          showTooltip(best, ev.clientX, ev.clientY);
+        } else if (best) {
+          showTooltip(best, ev.clientX, ev.clientY);
+        }
+      };
+      scCanvas.onmouseleave = () => {
+        state.scatterHoverId = -1;
+        showTooltip(null);
+        state.dirty = true;
+      };
+      scCanvas.onclick = () => {
+        if (state.scatterHoverId >= 0) selectWard(state.scatterHoverId, true);
+      };
+    }
+
+    function renderAuditTab() {
+      const nat = state.nationalStats;
+      if (!nat) return;
+      drawerBody.appendChild(el("div", { class: "audit-block" },
+        el("h4", null, "Dataset audit"),
+        el("dl", { class: "audit-kv" },
+          el("dt", null, "Total wards"), el("dd", null, fmt(nat.wards)),
+          el("dt", null, "Counties"), el("dd", null, fmt(nat.counties)),
+          el("dt", null, "Constituencies"), el("dd", null, fmt(nat.constituencies)),
+          el("dt", null, "2019 KNBS total pop"), el("dd", null, fmt(nat.pop)),
+          el("dt", null, "2022 IEBC voters"), el("dd", null, fmt(nat.voters)),
+          el("dt", null, "EPSG:6933 land area"), el("dd", null, `${fmt(nat.area, 2)} km²`),
+          el("dt", null, "Max county raking error"), el("dd", null, "0 residents"),
+          el("dt", null, "Verified ok wards"), el("dd", null, fmt(state.flagCounts.ok || 0)),
+          el("dt", null, "High voter ratio (>100)"), el("dd", null, fmt(state.flagCounts.high_voter_ratio_gt100 || 0)),
+          el("dt", null, "Low voter ratio (<15)"), el("dd", null, fmt(state.flagCounts.low_voter_ratio_lt15 || 0)),
+          el("dt", null, "Zero-pop border"), el("dd", null, fmt(state.flagCounts.worldpop_zero_footprint_border || 0)),
+          el("dt", null, "Missing DHIS2 UIDs"), el("dd", null, fmt(state.missingUids.length))
+        )
+      ));
+
+      if (state.missingUids.length) {
+        const listText = state.missingUids.map((u) => `${u.ward} (${u.county}, code ${u.code || "N/A"})`).join("; ");
+        drawerBody.appendChild(el("div", { class: "flag-note", style: { marginBottom: "14px" } },
+          el("strong", null, "Wards without DHIS2 UID: "),
+          listText
+        ));
+      }
+
+      drawerBody.appendChild(el("div", { class: "audit-block" },
+        el("h4", null, "Export current slice"),
+        el("div", { class: "export-grid" },
+          el("button", { type: "button", class: "btn-sm primary", onclick: exportCSV }, "Download CSV"),
+          el("button", { type: "button", class: "btn-sm", onclick: exportGeoJSON }, "Download GeoJSON"),
+          el("button", { type: "button", class: "btn-sm", onclick: exportPNG }, "Save Map PNG"),
+          el("button", { type: "button", class: "btn-sm", onclick: () => copyText(window.location.href, "share link") }, "Copy Share Link")
+        )
+      ));
+
+      drawerBody.appendChild(el("div", { class: "audit-block" },
+        el("h4", null, "Methodology"),
+        el("p", { style: { margin: "0 0 8px" } },
+          "100m building-constrained WorldPop population counts are extracted per repaired ward polygon and raked within each of Kenya's 47 counties via Largest Remainder integer allocation to match 2019 KNBS Census totals exactly. Areas use equal-area EPSG:6933 to avoid UTM zone 36/37 distortion."
+        ),
+        el("p", { style: { margin: 0 } },
+          "Boundaries are simplified for fast browser rendering (minor urban edge overlaps appear only above 50x zoom). Sources: KNBS 2019 Census, IEBC 2022 registered voters per CAW, WorldPop 2020 constrained, and HDX/American Red Cross ward boundaries. Published under CC BY 4.0 by ",
+          el("a", { href: "https://nzamuwe.com/" }, "Prince Nzamuwe"),
+          " (ORCID ",
+          el("a", { href: "https://orcid.org/0009-0003-0946-0097", target: "_blank", rel: "noopener" }, "0009-0003-0946-0097"),
+          ")."
+        )
+      ));
+    }
+
+    function findAndSelect(rawName) {
+      const target = state.features.find((f) => f.wardRaw.toUpperCase() === rawName.toUpperCase());
+      if (!target) return;
+      state.county = "ALL";
+      state.constituency = "ALL";
+      state.flag = "ALL";
+      countySelect.value = "ALL";
+      applyFilters(false);
+      selectWard(target.id, true);
+    }
+
+    // ---------- Exports ----------
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function csvCell(v) {
+      const s = v === null || v === undefined ? "" : String(v);
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function exportCSV() {
+      const cols = [
+        "county", "IEBC_Constituency", "IEBC_Ward_Code", "IEBC_Ward_Name", "uid",
+        "Area_km2_EPSG6933", "KNBS_2019_Calibrated_Pop_Int", "Density_Per_km2",
+        "IEBC_Registered_Voters_2022", "Voters_Per_100_Residents", "Quality_Flag",
+      ];
+      const rows = [cols.join(",")];
+      for (const f of state.filtered) {
+        rows.push(cols.map((k) => csvCell(f.p[k])).join(","));
+      }
+      downloadBlob(new Blob([rows.join("\n")], { type: "text/csv;charset=utf-8" }), `kenya_wards_${state.county.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.csv`);
+      showToast(`Exported ${fmt(state.filtered.length)} rows to CSV`);
+    }
+
+    function exportGeoJSON() {
+      const fc = {
+        type: "FeatureCollection",
+        features: state.filtered.map((f) => f.raw),
+      };
+      downloadBlob(new Blob([JSON.stringify(fc)], { type: "application/geo+json" }), `kenya_wards_${state.county.toLowerCase().replace(/[^a-z0-9]+/g, "_")}.geojson`);
+      showToast(`Exported ${fmt(state.filtered.length)} features to GeoJSON`);
+    }
+
+    function exportPNG() {
+      // Composite crisp background + live map canvas + attribution watermark
+      const out = document.createElement("canvas");
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const octx = out.getContext("2d");
+      octx.fillStyle = state.theme === "light" ? "#eef3f9" : "#040914";
+      octx.fillRect(0, 0, out.width, out.height);
+      octx.drawImage(canvas, 0, 0);
+      octx.scale(state.dpr, state.dpr);
+      octx.font = `600 13px ${getComputedStyle(document.documentElement).getPropertyValue("--font-sans")}`;
+      octx.fillStyle = state.theme === "light" ? "#0f1b33" : "#eaf2ff";
+      octx.fillText(`Kenya 1,450-Ward Atlas | ${METRICS[state.metric].label} (${state.county === "ALL" ? "All 47 Counties" : state.county})`, 20, state.height - 28);
+      octx.font = `11px ${getComputedStyle(document.documentElement).getPropertyValue("--font-mono")}`;
+      octx.fillStyle = state.theme === "light" ? "#475569" : "#7f97b8";
+      octx.fillText("nzamuwe.com/kenya-wards | KNBS 2019 + IEBC 2022 + WorldPop 2020 (CC BY 4.0)", 20, state.height - 12);
+      out.toBlob((blob) => {
+        if (blob) downloadBlob(blob, `kenya_wards_${METRICS[state.metric].key}.png`);
+        showToast("Saved PNG snapshot");
+      }, "image/png");
+    }
+
+    // ---------- Omnibox Search ----------
+    function runSearch(q) {
+      const term = q.trim().toLowerCase();
+      if (!term) {
+        searchResults.classList.remove("open");
+        state.searchMatches = [];
+        state.searchIdx = -1;
+        return;
+      }
+      const matches = [];
+      for (let i = 0; i < state.features.length; i++) {
+        const f = state.features[i];
+        const idx = f.searchKey.indexOf(term);
+        if (idx === -1) continue;
+        const score = f.wardLabel.toLowerCase().startsWith(term) ? 0 : f.countyLabel.toLowerCase().startsWith(term) ? 1 : idx + 2;
+        matches.push({ f, score });
+      }
+      matches.sort((a, b) => a.score - b.score || (b.f.pop || 0) - (a.f.pop || 0));
+      state.searchMatches = matches.slice(0, 12).map((m) => m.f);
+      state.searchIdx = state.searchMatches.length ? 0 : -1;
+      renderSearchResults();
+    }
+
+    function renderSearchResults() {
+      clear(searchResults);
+      if (!state.searchMatches.length) {
+        searchResults.appendChild(el("div", { class: "sr-meta", style: { padding: "10px" } }, "No matching wards, counties, or UIDs."));
+        searchResults.classList.add("open");
+        return;
+      }
+      const mInfo = METRICS[state.metric];
+      state.searchMatches.forEach((f, idx) => {
+        const v = getVal(f, state.metric);
+        searchResults.appendChild(el("button", {
+          type: "button",
+          role: "option",
+          class: `sr-item${idx === state.searchIdx ? " active" : ""}`,
+          onclick: () => {
+            searchResults.classList.remove("open");
+            searchInput.blur();
+            if (!state.filteredSet.has(f.id)) {
+              state.county = "ALL";
+              state.constituency = "ALL";
+              state.flag = "ALL";
+              countySelect.value = "ALL";
+              applyFilters(false);
+            }
+            selectWard(f.id, true);
+          },
+        },
+          el("div", { class: "sr-main" },
+            el("div", { class: "sr-name" }, f.wardLabel),
+            el("div", { class: "sr-meta" }, `${f.countyLabel} | ${f.constituency}${f.uid ? ` | ${f.uid}` : ""}`)
+          ),
+          el("span", { class: "sr-val" }, v === null ? "N/A" : fmtCompact(v))
+        ));
+      });
+      searchResults.classList.add("open");
+    }
+
+    // ---------- URL Deep-Link State ----------
+    function readURLParams() {
+      const sp = new URLSearchParams(window.location.search);
+      const mk = sp.get("metric");
+      if (mk) {
+        const found = Object.entries(METRICS).find(([k, m]) => m.key === mk || k === mk);
+        if (found) state.metric = found[0];
+      }
+      const sc = sp.get("scale");
+      if (sc && ["domain", "quantile", "log"].includes(sc)) state.scaleMode = sc;
+      const rm = sp.get("ramp");
+      if (rm && RAMPS[rm]) state.ramp = rm;
+      const th = sp.get("theme");
+      if (th === "light" || th === "dark") setTheme(th, false);
+      return {
+        county: sp.get("county"),
+        flag: sp.get("flag"),
+        ward: sp.get("ward"),
+      };
+    }
+
+    function syncURL() {
+      if (!state.features.length) return;
+      const sp = new URLSearchParams();
+      sp.set("metric", METRICS[state.metric].key);
+      if (state.scaleMode !== "domain") sp.set("scale", state.scaleMode);
+      if (state.ramp !== METRICS[state.metric].defaultRamp) sp.set("ramp", state.ramp);
+      if (state.county !== "ALL") sp.set("county", state.county);
+      if (state.constituency !== "ALL") sp.set("constituency", state.constituency);
+      if (state.flag !== "ALL") sp.set("flag", state.flag);
+      if (state.selectedId >= 0 && state.features[state.selectedId]?.code) {
+        sp.set("ward", state.features[state.selectedId].code);
+      }
+      if (state.theme === "light") sp.set("theme", "light");
+      const qs = sp.toString();
+      try {
+        history.replaceState(null, "", qs ? `${location.pathname}?${qs}` : location.pathname);
+      } catch (_) {}
+    }
+
+    // ---------- Panel & Theme Toggles ----------
+    function setTheme(theme, sync = true) {
+      state.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#eef3f9" : "#040914");
+      if (state.features.length) recomputeColors();
+      state.dirty = true;
+      if (sync) syncURL();
+    }
+
+    function setLeftCollapsed(c) {
+      leftRail.classList.toggle("collapsed", c);
+      document.getElementById("toggleLeftBtn").setAttribute("aria-pressed", String(!c));
+      if (state.features.length && window.innerWidth > 880) state.dirty = true;
+    }
+
+    function setRightCollapsed(c) {
+      rightDrawer.classList.toggle("collapsed", c);
+      document.body.classList.toggle("right-collapsed", c);
+      document.getElementById("toggleRightBtn").setAttribute("aria-pressed", String(!c));
+      if (state.features.length && window.innerWidth > 880) state.dirty = true;
+    }
+
+    function setMobileView(mode) {
+      document.querySelectorAll(".ms-btn").forEach((b) => b.setAttribute("aria-pressed", String(b.getAttribute("data-ms") === mode)));
+      if (mode === "map") {
+        leftRail.classList.add("collapsed");
+        rightDrawer.classList.add("collapsed");
+      } else if (mode === "filters") {
+        leftRail.classList.remove("collapsed");
+        rightDrawer.classList.add("collapsed");
+      } else {
+        leftRail.classList.add("collapsed");
+        rightDrawer.classList.remove("collapsed");
+      }
+    }
+
+    // ---------- Load Data ----------
+    function initData(geojson, sourceLabel = "kenya_1450_wards_simplified.geojson") {
+      buildFeatures(geojson);
+      populateCountyDropdown();
+      buildFlagChips();
+      buildRampButtons();
+
+      const pending = readURLParams();
+      if (pending.county) {
+        const nc = normalizeCounty(pending.county);
+        if (state.counties.some((c) => c.label === nc)) {
+          state.county = nc;
+          countySelect.value = nc;
+        }
+      }
+      if (pending.flag && FLAG_META[pending.flag]) state.flag = pending.flag;
+
+      updateMetricButtons();
+      updateScaleButtons();
+      updateRampButtons();
+
+      applyFilters(false);
+
+      // Fit immediately (no animation on cold start) and record baseScale
+      state.baseScale = computeFitCam(state.worldBbox, 0.88).s;
+      if (pending.ward) {
+        const wf = state.features.find((f) => f.code === pending.ward || f.uid === pending.ward);
+        if (wf) {
+          state.selectedId = wf.id;
+          state.activeTab = "inspect";
+          updateTabButtons();
+          fitToFeatures([wf], 0);
+          renderDrawer();
+        } else {
+          fitToFeatures(state.filtered.length ? state.filtered : state.features, 0);
+        }
+      } else {
+        fitToFeatures(state.filtered.length ? state.filtered : state.features, 0);
+      }
+
+      const dot = document.getElementById("statusDot");
+      dot.className = "live-dot";
+      document.getElementById("statusText").textContent = `${fmt(state.features.length)} wards | ${state.counties.length} counties | ${sourceLabel}`;
+      document.getElementById("loader").classList.add("hidden");
+      updateTelemetry();
+      state.dirty = true;
+    }
+
+    async function autoLoadGeoJSON() {
+      const candidates = location.pathname.endsWith("/kenya-wards")
+        ? ["/kenya-wards/kenya_1450_wards_simplified.geojson", "kenya_1450_wards_simplified.geojson"]
+        : ["kenya_1450_wards_simplified.geojson", "/kenya-wards/kenya_1450_wards_simplified.geojson"];
+
+      let lastErr = null;
+      for (const url of candidates) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const total = Number(res.headers.get("content-length") || 0);
+          let text;
+          if (res.body && res.body.getReader && total > 0) {
+            const reader = res.body.getReader();
+            const chunks = [];
+            let received = 0;
+            while (true) {
+              const { done, value } = await reader.read();
+              if (done) break;
+              chunks.push(value);
+              received += value.length;
+              const pct = Math.min(92, Math.round((received / total) * 90));
+              document.getElementById("loaderBar").style.width = `${Math.max(12, pct)}%`;
+              document.getElementById("loaderSub").textContent = `Streaming boundaries (${(received / 1e6).toFixed(2)} / ${(total / 1e6).toFixed(2)} MB)...`;
+            }
+            const blob = new Blob(chunks);
+            text = await blob.text();
+          } else {
+            document.getElementById("loaderBar").style.width = "60%";
+            text = await res.text();
+          }
+          document.getElementById("loaderBar").style.width = "96%";
+          document.getElementById("loaderSub").textContent = "Indexing 1,450 polygons and topology...";
+          await new Promise((r) => setTimeout(r, 10));
+          initData(JSON.parse(text), url.split("/").pop());
+          return;
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      document.getElementById("statusDot").className = "live-dot error";
+      document.getElementById("statusText").textContent = "GeoJSON load failed. Use Load button.";
+      const errEl = document.getElementById("loaderErr");
+      errEl.style.display = "block";
+      errEl.textContent = `Could not auto-load kenya_1450_wards_simplified.geojson (${lastErr ? lastErr.message : "network error"}). Place it beside this file or click Load above to choose a local copy.`;
+      document.getElementById("loaderBar").style.width = "100%";
+      document.getElementById("loaderBar").style.background = "var(--high)";
+      setTimeout(() => document.getElementById("loader").classList.add("hidden"), 3200);
+    }
+
+    function loadLocalFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(String(ev.target.result));
+          initData(parsed, file.name);
+          showToast(`Loaded ${file.name}`);
+        } catch (err) {
+          showToast(`Invalid GeoJSON: ${err.message}`);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function updateMetricButtons() {
+      document.querySelectorAll(".metric-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-metric") === state.metric));
+      });
+    }
+
+    function updateScaleButtons() {
+      document.querySelectorAll(".seg-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.getAttribute("data-scale") === state.scaleMode));
+      });
+    }
+
+    function setMetric(metricKey) {
+      if (!METRICS[metricKey]) return;
+      state.metric = metricKey;
+      state.ramp = METRICS[metricKey].defaultRamp;
+      updateMetricButtons();
+      updateRampButtons();
+      recomputeColors();
+      renderDrawer();
+      syncURL();
+      state.dirty = true;
+    }
+
+    // ---------- Event Wiring ----------
+    let wasMobile = window.innerWidth <= 880;
+    function wireEvents() {
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        const isMobile = window.innerWidth <= 880;
+        if (isMobile && !wasMobile) {
+          setMobileView("map");
+        } else if (!isMobile && wasMobile) {
+          setLeftCollapsed(false);
+          setRightCollapsed(false);
+        }
+        wasMobile = isMobile;
+      });
+
+      document.querySelectorAll(".metric-btn").forEach((b) => {
+        b.addEventListener("click", () => setMetric(b.getAttribute("data-metric")));
+      });
+
+      document.querySelectorAll(".seg-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.scaleMode = b.getAttribute("data-scale");
+          updateScaleButtons();
+          recomputeColors();
+          syncURL();
+          state.dirty = true;
+        });
+      });
+
+      countySelect.addEventListener("change", () => {
+        state.county = countySelect.value;
+        state.constituency = "ALL";
+        state.preset = state.county === "ALL" ? "kenya" : state.county.toLowerCase();
+        applyFilters(true);
+      });
+
+      constSelect.addEventListener("change", () => {
+        state.constituency = constSelect.value;
+        applyFilters(true);
+      });
+
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        state.county = "ALL";
+        state.constituency = "ALL";
+        state.flag = "ALL";
+        state.selectedId = -1;
+        state.compareId = -1;
+        countySelect.value = "ALL";
+        searchInput.value = "";
+        searchResults.classList.remove("open");
+        applyFilters(true);
+        showToast("Filters reset");
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.activeTab = b.getAttribute("data-tab");
+          updateTabButtons();
+          renderDrawer();
+        });
+      });
+
+      document.querySelectorAll(".preset-btn").forEach((b) => {
+        b.addEventListener("click", () => activatePreset(b.getAttribute("data-preset")));
+      });
+
+      const layerMap = {
+        togAnomalies: "anomalies",
+        togLabels: "labels",
+        togGrid: "grid",
+        togBorders: "borders",
+        togGlow: "glow",
+      };
+      for (const [id, key] of Object.entries(layerMap)) {
+        const node = document.getElementById(id);
+        node.addEventListener("click", () => {
+          state.layers[key] = !state.layers[key];
+          node.setAttribute("aria-checked", String(state.layers[key]));
+          state.dirty = true;
+        });
+      }
+
+      document.getElementById("toggleLeftBtn").addEventListener("click", () => {
+        if (window.innerWidth <= 880) setMobileView(leftRail.classList.contains("collapsed") ? "filters" : "map");
+        else setLeftCollapsed(!leftRail.classList.contains("collapsed"));
+      });
+      document.getElementById("toggleRightBtn").addEventListener("click", () => {
+        if (window.innerWidth <= 880) setMobileView(rightDrawer.classList.contains("collapsed") ? "drawer" : "map");
+        else setRightCollapsed(!rightDrawer.classList.contains("collapsed"));
+      });
+      document.querySelectorAll(".ms-btn").forEach((b) => {
+        b.addEventListener("click", () => setMobileView(b.getAttribute("data-ms")));
+      });
+
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        setTheme(state.theme === "dark" ? "light" : "dark");
+      });
+
+      document.getElementById("zoomInBtn").addEventListener("click", () => {
+        flyTo({ x: state.cam.x, y: state.cam.y, s: Math.min(60, state.cam.s * 1.55) }, 240);
+      });
+      document.getElementById("zoomOutBtn").addEventListener("click", () => {
+        flyTo({ x: state.cam.x, y: state.cam.y, s: Math.max(0.12, state.cam.s / 1.55) }, 240);
+      });
+      document.getElementById("fitBtn").addEventListener("click", () => fitToFeatures(state.filtered.length ? state.filtered : state.features, 540));
+      document.getElementById("pngBtn").addEventListener("click", exportPNG);
+
+      // Search box events
+      searchInput.addEventListener("input", () => runSearch(searchInput.value));
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown" && state.searchMatches.length) {
+          e.preventDefault();
+          state.searchIdx = (state.searchIdx + 1) % state.searchMatches.length;
+          renderSearchResults();
+        } else if (e.key === "ArrowUp" && state.searchMatches.length) {
+          e.preventDefault();
+          state.searchIdx = (state.searchIdx - 1 + state.searchMatches.length) % state.searchMatches.length;
+          renderSearchResults();
+        } else if (e.key === "Enter" && state.searchIdx >= 0) {
+          e.preventDefault();
+          const f = state.searchMatches[state.searchIdx];
+          searchResults.classList.remove("open");
+          searchInput.blur();
+          if (!state.filteredSet.has(f.id)) {
+            state.county = "ALL"; state.constituency = "ALL"; state.flag = "ALL"; countySelect.value = "ALL"; applyFilters(false);
+          }
+          selectWard(f.id, true);
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-wrap")) searchResults.classList.remove("open");
+      });
+
+      // File upload & drag-drop
+      document.getElementById("fileInput").addEventListener("change", (e) => {
+        loadLocalFile(e.target.files[0]);
+        e.target.value = "";
+      });
+      const dropOverlay = document.getElementById("dropOverlay");
+      let dragDepth = 0;
+      window.addEventListener("dragenter", (e) => {
+        if (e.dataTransfer && e.dataTransfer.types && e.dataTransfer.types.includes("Files")) {
+          dragDepth++;
+          dropOverlay.classList.add("visible");
+        }
+      });
+      window.addEventListener("dragleave", () => {
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (!dragDepth) dropOverlay.classList.remove("visible");
+      });
+      window.addEventListener("dragover", (e) => e.preventDefault());
+      window.addEventListener("drop", (e) => {
+        e.preventDefault();
+        dragDepth = 0;
+        dropOverlay.classList.remove("visible");
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) loadLocalFile(e.dataTransfer.files[0]);
+      });
+
+      // Shortcuts modal
+      const kbdModal = document.getElementById("kbdModal");
+      document.getElementById("kbdBtn").addEventListener("click", () => kbdModal.classList.toggle("open"));
+      document.getElementById("kbdClose").addEventListener("click", () => kbdModal.classList.remove("open"));
+      kbdModal.addEventListener("click", (e) => { if (e.target === kbdModal) kbdModal.classList.remove("open"); });
+
+      // Global keyboard shortcuts
+      window.addEventListener("keydown", (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        if (e.key === "Escape") {
+          if (kbdModal.classList.contains("open")) { kbdModal.classList.remove("open"); return; }
+          if (searchResults.classList.contains("open")) { searchResults.classList.remove("open"); searchInput.blur(); return; }
+          if (state.selectedId >= 0) { state.selectedId = -1; renderDrawer(); syncURL(); state.dirty = true; }
+          return;
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault(); searchInput.focus(); searchInput.select(); return;
+        }
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (e.key === "/") { e.preventDefault(); searchInput.focus(); }
+        else if (e.key === "1") setMetric("KNBS_2019_Calibrated_Pop_Int");
+        else if (e.key === "2") setMetric("Density_Per_km2");
+        else if (e.key === "3") setMetric("IEBC_Registered_Voters_2022");
+        else if (e.key === "4") setMetric("Voters_Per_100_Residents");
+        else if (e.key.toLowerCase() === "r") fitToFeatures(state.filtered.length ? state.filtered : state.features, 520);
+        else if (e.key.toLowerCase() === "a") document.getElementById("togAnomalies").click();
+        else if (e.key.toLowerCase() === "b") document.getElementById("togBorders").click();
+        else if (e.key.toLowerCase() === "g") document.getElementById("togGrid").click();
+        else if (e.key.toLowerCase() === "l") setTheme(state.theme === "dark" ? "light" : "dark");
+        else if (e.key === "?") kbdModal.classList.toggle("open");
+      });
+
+      // Canvas pointer + touch interactions
+      const activePointers = new Map();
+      let lastPinchDist = null;
+
+      canvas.addEventListener("pointerdown", (e) => {
+        canvas.setPointerCapture(e.pointerId);
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          state.pointer.down = true;
+          state.pointer.dragged = false;
+          state.pointer.sx = e.clientX;
+          state.pointer.sy = e.clientY;
+          state.pointer.lx = e.clientX;
+          state.pointer.ly = e.clientY;
+          state.vel.x = 0;
+          state.vel.y = 0;
+          state.anim = null;
+          canvas.classList.add("dragging");
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        state.pointer.cx = e.clientX;
+        state.pointer.cy = e.clientY;
+        if (activePointers.has(e.pointerId)) activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const mx = (pts[0].x + pts[1].x) / 2;
+          const my = (pts[0].y + pts[1].y) / 2;
+          if (lastPinchDist && d > 0) {
+            const factor = d / lastPinchDist;
+            zoomAt(mx, my, factor);
+          }
+          lastPinchDist = d;
+          return;
+        }
+
+        if (state.pointer.down) {
+          const dx = e.clientX - state.pointer.lx;
+          const dy = e.clientY - state.pointer.ly;
+          if (Math.hypot(e.clientX - state.pointer.sx, e.clientY - state.pointer.sy) > 4) state.pointer.dragged = true;
+          state.cam.x -= dx / state.cam.s;
+          state.cam.y += dy / state.cam.s;
+          state.vel.x = dx * 0.6;
+          state.vel.y = dy * 0.6;
+          state.pointer.lx = e.clientX;
+          state.pointer.ly = e.clientY;
+          showTooltip(null);
+          state.dirty = true;
+          updateTelemetry(e.clientX, e.clientY);
+          return;
+        }
+
+        updateTelemetry(e.clientX, e.clientY);
+        const hit = pickWardAt(e.clientX, e.clientY);
+        if (hit !== state.hoveredId) {
+          state.hoveredId = hit;
+          canvas.classList.toggle("pointer", hit >= 0);
+          state.dirty = true;
+        }
+        showTooltip(hit >= 0 ? state.features[hit] : null, e.clientX, e.clientY);
+      });
+
+      const endPointer = (e) => {
+        const wasSingle = activePointers.size === 1;
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) lastPinchDist = null;
+        if (!wasSingle || !state.pointer.down) return;
+        state.pointer.down = false;
+        canvas.classList.remove("dragging");
+        if (!state.pointer.dragged) {
+          const hit = pickWardAt(e.clientX, e.clientY);
+          if (hit >= 0) {
+            if (e.shiftKey) {
+              state.compareId = hit;
+              showToast(`Pinned ${state.features[hit].wardLabel} to compare`);
+              renderDrawer();
+              state.dirty = true;
+            } else {
+              selectWard(hit, false);
+            }
+          }
+        }
+      };
+      canvas.addEventListener("pointerup", endPointer);
+      canvas.addEventListener("pointercancel", endPointer);
+      canvas.addEventListener("pointerleave", () => {
+        state.hoveredId = -1;
+        showTooltip(null);
+        state.dirty = true;
+      });
+
+      canvas.addEventListener("dblclick", (e) => {
+        e.preventDefault();
+        const hit = pickWardAt(e.clientX, e.clientY);
+        if (hit >= 0) selectWard(hit, true);
+        else zoomAt(e.clientX, e.clientY, 1.9);
+      });
+
+      canvas.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = Math.pow(1.00145, -e.deltaY);
+        zoomAt(e.clientX, e.clientY, factor);
+      }, { passive: false });
+    }
+
+    function zoomAt(sx, sy, factor) {
+      state.anim = null;
+      const oldS = state.cam.s;
+      const newS = Math.max(0.12, Math.min(60, oldS * factor));
+      const wx = (sx - state.width / 2) / oldS + state.cam.x;
+      const wy = -((sy - state.height / 2) / oldS) + state.cam.y;
+      state.cam.s = newS;
+      state.cam.x = wx - (sx - state.width / 2) / newS;
+      state.cam.y = wy + (sy - state.height / 2) / newS;
+      state.dirty = true;
+      updateTelemetry(sx, sy);
+    }
+
+    // ---------- Boot ----------
+    resizeCanvas();
+    if (window.innerWidth <= 880) setMobileView("map");
+    wireEvents();
+    requestAnimationFrame(tick);
+    autoLoadGeoJSON();
+  })();
+  </script>
+</body>
+</html>
