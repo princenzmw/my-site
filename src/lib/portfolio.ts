@@ -431,9 +431,9 @@ export const SHIPPED_BUILDS: ShippedBuild[] = [
     category: "Systems & Web",
     venue: "Founder & Engineer · Dec 2026",
     summary:
-      "Pay-transparent remote hiring board enforcing annual salary ranges, explicit legal hiring regions, 30-day expiry with cron freshness pings, capped proof-of-work applications (5 to 100), domain-verified employers, Paystack checkout, and private signed CV storage.",
-    proofMetric: "Live production · Postgres RLS + Paystack + Resend",
-    stack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers", "Paystack"],
+      "Pay-transparent remote hiring platform with mandatory salary ranges, legal hiring regions, 30-day freshness crons, capped proof-of-work apps (5 to 100), daily ATS Ghost Radar (/radar), 2026 Pay Oracle (/pay), GitHub-verified Builder Cards (/builders), and a 4-tool MCP server (/api/mcp).",
+    proofMetric: "Live · Postgres RLS + Paystack + /api/v1 + /api/mcp",
+    stack: ["Next.js", "TypeScript", "Supabase", "Cloudflare Workers", "Paystack", "MCP"],
     privateRepo: true,
     demo: "https://meritvane.com/",
     highlight: true,
@@ -826,6 +826,7 @@ export const EXPERIENCE = [
     points: [
       "Built and run a pay-transparent remote tech, data, and AI hiring platform enforcing annual salary ranges, explicit legal hiring regions, 30-day listing expiry with daily freshness crons, and capped proof-of-work applications (5 to 100 in Postgres).",
       "Shipped Next.js 16 on Cloudflare Workers, Supabase Postgres with RLS and private signed CV storage, domain-verified employer badges, Paystack checkout with HMAC-SHA512 webhooks, and Resend transactional/digest emails.",
+      "Added daily ATS Ghost Radar (/radar) against Ashby, Greenhouse, and Lever APIs, a 2026 Africa/EMEA take-home Pay Oracle (/pay) with live FX, opt-in GitHub-verified Builder Cards (/builders, /u/[handle]), a read-only JSON API (/api/v1/*), and a stateless 4-tool MCP server (/api/mcp).",
     ],
   },
   {
