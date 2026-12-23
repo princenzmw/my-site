@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink, MapPin, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -98,10 +99,10 @@ export default function ResearchPage() {
                 </p>
               </div>
               <Button asChild size="sm" className="min-h-10 shrink-0">
-                <a href="/kenya-wards/" data-pla="kenya-wards-atlas">
+                <Link href="/kenya-wards" data-pla="kenya-wards-atlas">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   Launch atlas
-                </a>
+                </Link>
               </Button>
             </div>
           </div>
