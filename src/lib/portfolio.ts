@@ -537,6 +537,15 @@ export type OpenSourcePR = {
 
 export const OPEN_SOURCE: OpenSourcePR[] = [
   {
+    repo: "apache/iceberg-python",
+    prNumber: 5015,
+    title: "Build: Enable ruff PT030 and PT031 rules",
+    status: "merged",
+    checks: "Merged Dec 24, 2026 · +9 / -8",
+    summary: "Enabled ruff PT030 and PT031 rules and fixed all 7 pytest.warns violations across 3 test files (315 tests passed locally).",
+    href: "https://github.com/apache/iceberg-python/pull/5015",
+  },
+  {
     repo: "py-pdf/pypdf",
     prNumber: 4640,
     title: "TST: Enable type checking for actions, annotations, and protocols tests",
@@ -644,16 +653,6 @@ export const OPEN_SOURCE: OpenSourcePR[] = [
     checks: "21/21 checks passing · +12 / -12",
     summary: "Enables strict mypy type checking across configuration, constants, and pdfa test suites (4 files) and resolves Ruff SIM103.",
     href: "https://github.com/py-pdf/pypdf/pull/4713",
-  },
-  {
-    repo: "apache/iceberg-python",
-    prNumber: 5015,
-    title: "Build: Enable ruff PT030 and PT031 rules",
-    status: "open",
-    ciStatus: "passing",
-    checks: "20/20 checks passing · +9 / -8",
-    summary: "Enables ruff PT030 and PT031 rules and fixes all 7 pytest.warns violations across 3 test files (315 tests passed locally).",
-    href: "https://github.com/apache/iceberg-python/pull/5015",
   },
   {
     repo: "vega/altair",
@@ -863,7 +862,7 @@ export const EXPERIENCE = [
     period: "2024 to present",
     points: [
       "Authored Nairobi single-motherhood sampling-bias paper (under review at Demographic Research) with open replication CSV/Python artifacts archived on Zenodo.",
-      "Shipped 11 merged PRs to apache/iceberg-python (#4888, #4931, #4932, #4937, #4984), py-pdf/pypdf (#4640), cognizant-ai-labs/agentic-web (#282), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to apache/iceberg-python (#5015), py-pdf/pypdf (#4713), vega/altair (#4202), narwhals (#4212), and streamlit-extras (#421).",
+      "Shipped 12 merged PRs to apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, #5015), py-pdf/pypdf (#4640), cognizant-ai-labs/agentic-web (#282), translate/translate (#6766, #6775, #6776), and streamlit-extras (#422), plus open PRs to py-pdf/pypdf (#4713), vega/altair (#4202), narwhals (#4212), and streamlit-extras (#421).",
       "Built Credio, FinAccess Kenya, Mzigo Chakula (55,692 World Bank food price records), SokoRelay, NuktaQR (qr.nzamuwe.com), and grid-ops-search alongside USIU-Africa coursework.",
     ],
   },

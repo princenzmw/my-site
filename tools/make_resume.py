@@ -141,10 +141,10 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, merged)",
+        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, #5015, merged)",
         detail="Typing fixes, dead arg removal & ruff rules",
-        display_url="github.com/apache/iceberg-python/pull/4984",
-        href="https://github.com/apache/iceberg-python/pull/4984",
+        display_url="github.com/apache/iceberg-python/pull/5015",
+        href="https://github.com/apache/iceberg-python/pull/5015",
     ),
     OpenSourceItem(
         repo="cognizant-ai-labs/agentic-web (#282, merged)",
