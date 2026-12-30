@@ -74,7 +74,7 @@ for (const file of htmlFiles) {
     s.src = urls[i];
     s.async = false;
     s.fetchPriority = "low";
-    document.body.appendChild(s);
+    document.head.appendChild(s);
   }
 })();
 </script>`;

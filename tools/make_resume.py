@@ -141,16 +141,16 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, #5015, merged)",
-        detail="Typing fixes, dead arg removal & ruff rules",
-        display_url="github.com/apache/iceberg-python/pull/5015",
-        href="https://github.com/apache/iceberg-python/pull/5015",
+        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, #5015, #5083, #5099, merged)",
+        detail="Empty-table, hashing, typing & ruff fixes",
+        display_url="github.com/apache/iceberg-python/pull/5099",
+        href="https://github.com/apache/iceberg-python/pull/5099",
     ),
     OpenSourceItem(
-        repo="cognizant-ai-labs/agentic-web (#282, merged)",
-        detail="Listed SokoRelay in Open Agentic Web directory",
-        display_url="github.com/cognizant-ai-labs/agentic-web/pull/282",
-        href="https://github.com/cognizant-ai-labs/agentic-web/pull/282",
+        repo="py-pdf/pypdf (#4640, #4726 merged; #4713, #4735 open)",
+        detail="Annotation /F fix, outlines & strict mypy",
+        display_url="github.com/py-pdf/pypdf/pull/4726",
+        href="https://github.com/py-pdf/pypdf/pull/4726",
     ),
     OpenSourceItem(
         repo="translate/translate (#6766, #6775, #6776, merged)",
@@ -165,16 +165,16 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         href="https://github.com/arnaudmiribel/streamlit-extras/pull/422",
     ),
     OpenSourceItem(
-        repo="py-pdf/pypdf (#4640, merged)",
-        detail="Strict mypy typing for actions, annotations & protocols tests",
-        display_url="github.com/py-pdf/pypdf/pull/4640",
-        href="https://github.com/py-pdf/pypdf/pull/4640",
+        repo="agentic-web (#282), selfhost-hub (#69), up-for-grabs (#6808, merged)",
+        detail="Listed SokoRelay & NuktaQR in OSS directories",
+        display_url="github.com/up-for-grabs/up-for-grabs.net/pull/6808",
+        href="https://github.com/up-for-grabs/up-for-grabs.net/pull/6808",
     ),
     OpenSourceItem(
-        repo="narwhals (#4212) & vega/altair (#4202, open)",
-        detail="PyArrow cum_max/min NaN & interval typing",
-        display_url="github.com/narwhals-dev/narwhals/pull/4212",
-        href="https://github.com/narwhals-dev/narwhals/pull/4212",
+        repo="narwhals (#4212, #4391) & vega/altair (#4202, open)",
+        detail="PyArrow str.split/NaN & interval typing",
+        display_url="github.com/narwhals-dev/narwhals/pull/4391",
+        href="https://github.com/narwhals-dev/narwhals/pull/4391",
     ),
 )
 

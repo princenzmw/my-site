@@ -35,7 +35,7 @@ export function Footer() {
             </div>
             <Separator className="md:hidden" />
             <p className="text-xs text-muted-foreground">
-              {FOOTER.copyright} · <Link href="/research" className="underline-offset-4 hover:underline">Research</Link> · <Link href="/contact" className="underline-offset-4 hover:underline">Contact</Link>
+              {FOOTER.copyright} · <a href={SITE.github} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">GitHub</a> · <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">LinkedIn</a> · <a href={SITE.x} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">X</a> · <Link href="/research" className="underline-offset-4 hover:underline">Research</Link> · <Link href="/contact" className="underline-offset-4 hover:underline">Contact</Link>
             </p>
           </div>
         </div>
