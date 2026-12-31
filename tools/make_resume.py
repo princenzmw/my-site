@@ -44,6 +44,31 @@ NOWRAP_TOKENS = (
     "16-thread",
     "OpenAI-compatible",
     "Figma-to-HTML/CSS/Django",
+    "gemini-3.5-flash-lite",
+    "zero-figure",
+    "browser-only",
+    "balance-chain",
+    "on-device",
+    "four-origin",
+    "prompt-injection",
+    "hash-chained",
+    "ECDSA P-256",
+    "SHA-256",
+    "5-tool",
+    "4-tool",
+    "1536-dim",
+    "HMAC-SHA512",
+    "30-day",
+    "pay-transparent",
+    "proof-of-work",
+    "full-stack",
+    "JSON-schema",
+    "cold-start",
+    "Nov 2026",
+    "Dec 2026",
+    "Jun 2024",
+    "Sep 2024",
+    "Sep 2028",
 )
 
 
@@ -95,6 +120,10 @@ class ResumeVariant:
     coursework: str
     projects: tuple[Entry, ...]
     skills: tuple[SkillGroup, ...]
+    summary: str = ""
+    experience: tuple[Entry, ...] | None = None
+    open_source: tuple[OpenSourceItem, ...] | None = None
+    ats_pro_layout: bool = False
 
 
 HEADER = {
@@ -141,10 +170,10 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (#4888, #4931, #4932, #4937, #4984, #5015, #5083, #5099, merged)",
-        detail="Empty-table, hashing, typing & ruff fixes",
-        display_url="github.com/apache/iceberg-python/pull/5099",
-        href="https://github.com/apache/iceberg-python/pull/5099",
+        repo="apache/iceberg-python (10 merged: #4888-#5180)",
+        detail="Dotted filters, path boundary, bin-pack, typing & ruff",
+        display_url="github.com/apache/iceberg-python/pull/5179",
+        href="https://github.com/apache/iceberg-python/pull/5179",
     ),
     OpenSourceItem(
         repo="py-pdf/pypdf (#4640, #4726 merged; #4713, #4735 open)",
@@ -153,8 +182,8 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         href="https://github.com/py-pdf/pypdf/pull/4726",
     ),
     OpenSourceItem(
-        repo="translate/translate (#6766, #6775, #6776, merged)",
-        detail="Term freq sort, HTML attr & WebExtension JSON",
+        repo="translate/translate (3 merged: #6766-#6776; 3 open: #6897-#6899)",
+        detail="PO encoding, safe overwrite, Qt TS & HTML/JSON fixes",
         display_url="github.com/translate/translate/pull/6776",
         href="https://github.com/translate/translate/pull/6776",
     ),
@@ -171,10 +200,10 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         href="https://github.com/up-for-grabs/up-for-grabs.net/pull/6808",
     ),
     OpenSourceItem(
-        repo="narwhals (#4212, #4391) & vega/altair (#4202, open)",
-        detail="PyArrow str.split/NaN & interval typing",
-        display_url="github.com/narwhals-dev/narwhals/pull/4391",
-        href="https://github.com/narwhals-dev/narwhals/pull/4391",
+        repo="narwhals (#4212, #4391, #4404) & vega/altair (#4202, open)",
+        detail="PyArrow to_dummies/split/NaN & interval typing",
+        display_url="github.com/narwhals-dev/narwhals/pull/4404",
+        href="https://github.com/narwhals-dev/narwhals/pull/4404",
     ),
 )
 
@@ -289,7 +318,105 @@ SHARED_PROJECTS = {
             "Implemented dual embedding providers (OpenAI-compatible API and deterministic keyless hashing fallback), automatic substation ID resolution, masked DATABASE_URL logging, --json CLI output, Ruff linting, and 16 pytest CI tests.",
         ),
     ),
+    "tunzasiri_ai": Entry(
+        title="TunzaSiri: Privacy-First Hybrid AI Financial Proof App",
+        meta="Nov 2026 - Dec 2026 | TypeScript, Firebase AI Logic, Gemini Nano, gemini-3.5-flash-lite, Vitest",
+        links=(
+            LinkItem("Live", "tunzasiri.web.app", "https://tunzasiri.web.app/"),
+            LinkItem("Code", "github.com/princenzmw/tunzasiri", "https://github.com/princenzmw/tunzasiri"),
+        ),
+        bullets=(
+            "Built a browser-only M-Pesa PDF/SMS parser (71 Safaricom patterns, 12 SMS formats), balance-chain tamper check, and SHA-256 QR proof issuer enforcing data minimization under Kenya's Data Protection Act.",
+            "Engineered a zero-figure hybrid AI router (on-device Gemini Nano, gemini-3.5-flash-lite, offline rules) with compact JSON-schema fact picking, placeholder guardrails, stall timeouts, lazy Firebase loading (829 kB to 187 kB), and 283 Vitest tests.",
+        ),
+    ),
+    "sokorelay_ai": Entry(
+        title="SokoRelay: Multi-Agent Procurement Network & MCP Price Oracle",
+        meta="Dec 2026 | TypeScript, MCP, Cloudflare Workers/Pages, Web Crypto",
+        links=(
+            LinkItem("Live", "sokorelay.pages.dev", "https://sokorelay.pages.dev/"),
+            LinkItem("Code", "github.com/princenzmw/sokorelay", "https://github.com/princenzmw/sokorelay"),
+        ),
+        bullets=(
+            "Built a four-origin multi-agent procurement network for Kenyan maize, beans, and goats backed by 55,692 World Bank food price rows (233 markets, 27 counties) and a public 5-tool Streamable HTTP MCP Worker.",
+            "Implemented browser-only sly_data privacy vaults, Kenyan phone/budget PII scrubbing, ECDSA P-256 hash-chained receipts, and English/Swahili prompt-injection defense verified by 20 adversarial security evals and 9 unit tests.",
+        ),
+    ),
+    "grid_ops_ai": Entry(
+        title="grid-ops-search: Hybrid Vector & Time-Series RAG CLI",
+        meta="Nov 2026 | Python, PostgreSQL, TimescaleDB, pgvector, StreamingDiskANN",
+        links=(
+            LinkItem("Code", "github.com/princenzmw/grid-ops-search", "https://github.com/princenzmw/grid-ops-search"),
+        ),
+        bullets=(
+            "Built a Python/PostgreSQL RAG CLI joining 1536-dim pgvector note embeddings (StreamingDiskANN, HNSW fallback) with 5-minute TimescaleDB rollups in one SQL query, dual OpenAI-compatible/keyless embeddings, --json output, and 16 pytest tests.",
+        ),
+    ),
+    "dukapulse_ai": Entry(
+        title="DukaPulse: Retail POS, Swahili Semantic Search & Demand Telemetry",
+        meta="Nov 2026 | Python, FastAPI, PostgreSQL, TimescaleDB, FastEmbed ONNX, Auth0",
+        links=(
+            LinkItem("Live", "dukapulse-kiosk.onrender.com/kiosk", "https://dukapulse-kiosk.onrender.com/kiosk"),
+            LinkItem("Code", "github.com/princenzmw/DukaPulse", "https://github.com/princenzmw/DukaPulse"),
+        ),
+        bullets=(
+            "Enforced atomic SQL checkouts (CHECK current_stock >= 0, savepoints); 16-thread CI race of 10,000 attempts on 1 unit yielded 1 success, 9,999 HTTP 409s, and 0 oversells (30 pytest tests).",
+            "Shipped Swahili 384-dim ONNX semantic search, Auth0 RS256 RBAC, TimescaleDB continuous aggregates, and backtested demand forecasts (Seasonal-Naive won 14/14 SKUs at 1.01% to 5.43% MAPE).",
+        ),
+    ),
 }
+
+APPLIED_AI_EXPERIENCE: tuple[Entry, ...] = (
+    Entry(
+        title="Founder & Full-Stack AI Engineer | MeritVane",
+        meta="Remote | Dec 2026 - Present",
+        links=(
+            LinkItem("", "meritvane.com", "https://meritvane.com/"),
+        ),
+        bullets=(
+            "Built a pay-transparent hiring platform (Next.js 16, TypeScript, Cloudflare Workers, Supabase Postgres/RLS, Paystack HMAC-SHA512) enforcing salary ranges, legal hiring regions, 30-day freshness crons, and capped proof-of-work apps.",
+            "Shipped ATS Ghost Radar (Ashby, Greenhouse, Lever), Africa/EMEA Pay Oracle, JSON API (/api/v1), and a stateless 4-tool MCP server (/api/mcp).",
+        ),
+    ),
+    Entry(
+        title="Software Engineering Apprentice (ATLP) | Andela",
+        meta="Kigali, Rwanda (Remote) | Jan 2024 - Sep 2024",
+        links=(),
+        bullets=(
+            "Shipped 5 merged PRs and 18 peer code reviews in a 9-person Agile squad, building 5 Swagger REST endpoints (password reset, admin roles), 2 React admin dashboards, and a 6-module Node.js/Express API.",
+            "Wrote 22 Jest unit tests for profile and permission controllers and designed normalized PostgreSQL schemas for products, users, and orders.",
+        ),
+    ),
+    Entry(
+        title="Software Development Trainee (Industrial-Based Training) | Ida Technology",
+        meta="Kigali, Rwanda | Dec 2023 - Jun 2024",
+        links=(),
+        bullets=(
+            "Completed a 6-month Rwanda TVET Board program across Python, React, Next.js, Node.js, and DevOps; built Django auth and booking modules (7 templates), 4 responsive pages, and JWT-secured Django REST APIs.",
+        ),
+    ),
+)
+
+APPLIED_AI_OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
+    OpenSourceItem(
+        repo="apache/iceberg-python (10 merged: #4888-#5180)",
+        detail="Dotted filters, path boundary, bin-pack, typing & Ruff rules",
+        display_url="github.com/apache/iceberg-python",
+        href="https://github.com/apache/iceberg-python/pulls?q=author%3Aprincenzmw",
+    ),
+    OpenSourceItem(
+        repo="translate/translate (3 merged, 3 open) & py-pdf/pypdf (2 merged, 2 open)",
+        detail="PO encoding, safe overwrite, Qt TS, PDF /F & mypy fixes",
+        display_url="github.com/py-pdf/pypdf",
+        href="https://github.com/py-pdf/pypdf/pulls?q=author%3Aprincenzmw",
+    ),
+    OpenSourceItem(
+        repo="streamlit-extras (#422 merged, #421 open), narwhals (3 open) & vega/altair (#4202 open)",
+        detail="Windows npm build, PyArrow to_dummies/split/NaN & interval checks",
+        display_url="github.com/narwhals-dev/narwhals",
+        href="https://github.com/narwhals-dev/narwhals/pulls?q=author%3Aprincenzmw",
+    ),
+)
 
 VARIANTS: dict[str, ResumeVariant] = {
     "data_science": ResumeVariant(
@@ -348,6 +475,43 @@ VARIANTS: dict[str, ResumeVariant] = {
             ),
         ),
     ),
+    "applied_ai": ResumeVariant(
+        key="applied_ai",
+        title="Applied AI & Software Engineer",
+        target_line="",
+        pdf_name="Prince_Nzamuwe_Resume_Applied_AI.pdf",
+        docx_name="Prince_Nzamuwe_Resume_Applied_AI.docx",
+        public_pdf_name="",
+        coursework="Machine Learning, Statistical Modeling, Database Systems, Optimization.",
+        summary=(
+            "Software and applied AI engineer shipping Python, TypeScript, and PostgreSQL systems with LLM structured "
+            "outputs, hybrid vector search (pgvector, ONNX), MCP servers, and safety evals across East African retail, "
+            "food-price, and privacy tools, with 14 merged open-source Python PRs."
+        ),
+        experience=APPLIED_AI_EXPERIENCE,
+        open_source=APPLIED_AI_OPEN_SOURCE,
+        ats_pro_layout=True,
+        projects=(
+            SHARED_PROJECTS["tunzasiri_ai"],
+            SHARED_PROJECTS["sokorelay_ai"],
+            SHARED_PROJECTS["grid_ops_ai"],
+            SHARED_PROJECTS["dukapulse_ai"],
+        ),
+        skills=(
+            SkillGroup(
+                "Languages",
+                "Python, TypeScript, JavaScript, SQL (PostgreSQL, MySQL), Bash, C",
+            ),
+            SkillGroup(
+                "Applied AI & LLMs",
+                "LLM Integration, Prompt Engineering, Structured Outputs (JSON Schema), RAG & Vector Search (pgvector, StreamingDiskANN, ONNX), MCP, AI Agents & Tool Calling, Safety & Adversarial Evals, On-Device/Hybrid Inference (Gemini Nano, OpenAI APIs), scikit-learn",
+            ),
+            SkillGroup(
+                "Backend, Data & Cloud",
+                "FastAPI, Django REST Framework, Next.js, React, Node.js, REST APIs, PostgreSQL, TimescaleDB, Supabase (RLS), Docker, Git, GitHub Actions CI/CD, pytest, Vitest, Jest, Playwright, Cloudflare Workers, Firebase, Auth0/JWT",
+            ),
+        ),
+    ),
 }
 
 
@@ -381,8 +545,251 @@ def _html_links(links: tuple[LinkItem, ...], sep: str = " | ") -> str:
     return sep.join(parts)
 
 
+def render_applied_ai_html(variant: ResumeVariant) -> str:
+    """Render an ATS-hardened, single-column, high-readability 1-page HTML resume."""
+
+    def split_entry_date(meta: str) -> tuple[str, str]:
+        parts = [p.strip() for p in meta.split("|")]
+        if len(parts) >= 2 and any(
+            m in parts[-1] for m in ("2023", "2024", "2025", "2026", "2027", "2028", "Present")
+        ):
+            return " | ".join(parts[:-1]), parts[-1]
+        if len(parts) >= 2 and any(
+            m in parts[0] for m in ("2023", "2024", "2025", "2026", "2027", "2028", "Present")
+        ):
+            return " | ".join(parts[1:]), parts[0]
+        return meta, ""
+
+    def render_pro_entries(entries: tuple[Entry, ...]) -> str:
+        blocks: list[str] = []
+        for entry in entries:
+            rest_meta, date_str = split_entry_date(entry.meta)
+            sub_parts: list[str] = []
+            if rest_meta:
+                sub_parts.append(_format_body_html(rest_meta))
+            if entry.links:
+                sub_parts.append(_html_links(entry.links))
+            sub_html = " | ".join(sub_parts)
+            date_html = f'<span class="entry-date">{_format_body_html(date_str)}</span>' if date_str else ""
+            bullets_html = (
+                f"<ul>{''.join(f'<li>{_format_body_html(b)}</li>' for b in entry.bullets)}</ul>"
+                if entry.bullets
+                else ""
+            )
+            blocks.append(
+                f"""<div class="entry">
+                  <div class="entry-head"><span class="entry-title">{_format_body_html(entry.title)} </span>{date_html}</div>
+                  {f'<div class="entry-sub">{sub_html}</div>' if sub_html else ''}
+                  {bullets_html}
+                </div>"""
+            )
+        return "\n".join(blocks)
+
+    skills_html = "\n".join(
+        f'<div class="skill-line"><strong>{html.escape(s.label)}:</strong> {_format_body_html(s.items)}</div>'
+        for s in variant.skills
+    )
+    os_html = "\n".join([
+        '<li><a href="https://github.com/apache/iceberg-python/pulls?q=author%3Aprincenzmw"><strong>apache/iceberg-python</strong></a> (10 merged: #4888-#5180): Dotted filters, path boundary, bin-pack, typing &amp; Ruff rules</li>',
+        '<li><a href="https://github.com/translate/translate/pulls?q=author%3Aprincenzmw"><strong>translate/translate</strong></a> (3 merged, 3 open) &amp; <a href="https://github.com/py-pdf/pypdf/pulls?q=author%3Aprincenzmw"><strong>py-pdf/pypdf</strong></a> (2 merged, 2 open): PO encoding, overwrite safety, Qt TS, PDF /F &amp; mypy</li>',
+        '<li><a href="https://github.com/arnaudmiribel/streamlit-extras/pulls?q=author%3Aprincenzmw"><strong>streamlit-extras</strong></a> (#422 merged, #421 open), <a href="https://github.com/narwhals-dev/narwhals/pulls?q=author%3Aprincenzmw"><strong>narwhals</strong></a> (3 open) &amp; <a href="https://github.com/vega/altair/pulls?q=author%3Aprincenzmw"><strong>vega/altair</strong></a> (#4202 open): Windows build, PyArrow &amp; interval fixes</li>',
+    ])
+
+    exp_items = variant.experience if variant.experience is not None else EXPERIENCE
+    contact_links = _html_links(HEADER["links"])  # type: ignore[arg-type]
+
+    certs_inline_1 = (
+        '<strong>Rwanda TVET Software Development</strong> (Ida Tech, <span class="nowrap">Jun 2024</span>, Ref: RTB/NEET/DIS/2024/ST0020657) | '
+        '<a href="https://www.coursera.org/account/accomplishments/verify/Q8VBEPM7UWZV"><strong>Back-End Development</strong></a> (Meta, Coursera)'
+    )
+    certs_inline_2 = (
+        '<a href="https://freecodecamp.org/certification/princenzmw/javascript-algorithms-and-data-structures-v8"><strong>JavaScript Algorithms &amp; Data Structures</strong></a> (freeCodeCamp) | '
+        '<a href="https://www.credly.com/badges/0dab507a-1b76-4d5f-9244-26d6da1ca4e3"><strong>Artificial Intelligence Fundamentals</strong></a> (IBM SkillsBuild)'
+    )
+
+    pub = PUBLICATIONS[0]
+    pub_links = _html_links(pub.links)
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prince Nzamuwe - {html.escape(variant.title)} Resume</title>
+  <style>
+    @page {{
+      size: letter;
+      margin: 0.30in 0.43in;
+    }}
+    * {{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      hyphens: none;
+      font-variant-ligatures: none;
+      font-feature-settings: "liga" 0, "clig" 0, "dlig" 0;
+    }}
+    body {{
+      font-family: Calibri, Arial, Helvetica, sans-serif;
+      font-size: 8.6pt;
+      line-height: 1.12;
+      color: #1f2937;
+      background: #ffffff;
+    }}
+    .nowrap {{
+      white-space: nowrap;
+    }}
+    a {{
+      color: #1d4ed8;
+      text-decoration: none;
+    }}
+    .header {{
+      margin-bottom: 3.4pt;
+    }}
+    .header h1 {{
+      font-size: 16.2pt;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: 0.2pt;
+      line-height: 1.04;
+    }}
+    .role-title {{
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #1d4ed8;
+    }}
+    .contact {{
+      font-size: 8.7pt;
+      color: #334155;
+      margin-top: 1.3pt;
+      line-height: 1.15;
+    }}
+    h2 {{
+      font-size: 8.95pt;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.48pt;
+      border-bottom: 0.85pt solid #1d4ed8;
+      padding-bottom: 0.6pt;
+      margin-top: 4.0pt;
+      margin-bottom: 1.8pt;
+    }}
+    .summary {{
+      font-size: 8.6pt;
+      line-height: 1.14;
+      color: #1f2937;
+    }}
+    .skill-line {{
+      margin-bottom: 1.0pt;
+      line-height: 1.12;
+    }}
+    .skill-line:last-child {{
+      margin-bottom: 0;
+    }}
+    .entry {{
+      margin-bottom: 2.3pt;
+    }}
+    .entry:last-child {{
+      margin-bottom: 0;
+    }}
+    .entry-head {{
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+    }}
+    .entry-title {{
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.05pt;
+    }}
+    .entry-date {{
+      font-size: 8.4pt;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }}
+    .entry-sub {{
+      font-size: 8.3pt;
+      color: #475569;
+      margin-top: 0.25pt;
+    }}
+    ul {{
+      margin-top: 0.8pt;
+      padding-left: 10.6pt;
+    }}
+    li {{
+      margin-bottom: 0.7pt;
+      text-align: left;
+    }}
+    li:last-child {{
+      margin-bottom: 0;
+    }}
+    .compact-line {{
+      margin-bottom: 1.0pt;
+      line-height: 1.13;
+    }}
+    .compact-line:last-child {{
+      margin-bottom: 0;
+    }}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>{html.escape(HEADER["name"])}</h1>
+    <div class="contact">
+      <span class="role-title">{html.escape(variant.title)}</span> | {html.escape(HEADER["location"])} | {html.escape(HEADER["phone"])} |
+      <a href="mailto:{html.escape(HEADER["email"])}">{html.escape(HEADER["email"])}</a>
+    </div>
+    <div class="contact">{contact_links}</div>
+  </div>
+
+  <h2>Summary</h2>
+  <p class="summary">{_format_body_html(variant.summary)}</p>
+
+  <h2>Technical Skills</h2>
+  {skills_html}
+
+  <h2>Experience</h2>
+  {render_pro_entries(exp_items)}
+
+  <h2>Projects</h2>
+  {render_pro_entries(variant.projects)}
+
+  <h2>Open Source</h2>
+  <ul>
+    {os_html}
+  </ul>
+
+  <h2>Education</h2>
+  <div class="entry">
+    <div class="entry-head"><span class="entry-title">United States International University - Africa (USIU-Africa) </span><span class="entry-date">Sep 2024 - Sep 2028 (Expected)</span></div>
+    <div class="entry-sub">BSc Data Science &amp; Analytics (3rd Year) | Nairobi, Kenya | Mastercard Foundation Scholar | ML, Statistical Modeling, Databases, Optimization</div>
+  </div>
+  <div class="entry">
+    <div class="entry-head"><span class="entry-title">ALX Software Engineering Programme </span><span class="entry-date">Jun 2023 - May 2024</span></div>
+    <div class="entry-sub">Software Engineering Foundations (9 Months) | Remote | C Unix shell, Flask/MySQL API, data structures, Linux, Git</div>
+  </div>
+
+  <h2>Publications</h2>
+  <div class="entry">
+    <div class="entry-head"><span class="entry-title">{_format_body_html(pub.title)} </span><span class="entry-date">Nov 2026</span></div>
+    <div class="entry-sub">SocArXiv Preprint (Under Review, Demographic Research) | {pub_links}</div>
+  </div>
+
+  <h2>Certifications</h2>
+  <div class="compact-line">{certs_inline_1}</div>
+  <div class="compact-line">{certs_inline_2}</div>
+</body>
+</html>
+"""
+
+
 def render_html(variant: ResumeVariant) -> str:
     """Render an ATS-safe single-column HTML document for one resume variant."""
+    if variant.ats_pro_layout:
+        return render_applied_ai_html(variant)
     def render_entries(entries: tuple[Entry, ...]) -> str:
         blocks: list[str] = []
         for entry in entries:
@@ -794,6 +1201,13 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
         "Built a C Unix shell, Flask/MySQL AirBnB API, data structures, Linux shell scripts, and Git workflows."
     )
 
+    # Summary (if present)
+    if variant.summary:
+        add_heading("Summary")
+        ps = add_p(space_before=0, space_after=0.8)
+        rs = ps.add_run(variant.summary)
+        rs.font.size = Pt(9.5)
+
     # Technical Skills
     add_heading("Technical Skills")
     for sg in variant.skills:
@@ -832,11 +1246,11 @@ def build_docx(variant: ResumeVariant, out_path: Path, copy_to: Path | None = No
             for b in entry.bullets:
                 add_bullet(b)
 
-    write_entries("Experience", EXPERIENCE)
+    write_entries("Experience", variant.experience if variant.experience is not None else EXPERIENCE)
     write_entries("Projects", variant.projects)
 
     add_heading("Open Source")
-    for item in OPEN_SOURCE:
+    for item in (variant.open_source if variant.open_source is not None else OPEN_SOURCE):
         add_bullet(item.detail, prefix_bold=f"{item.repo}: ", link=(item.display_url, item.href), link_pt=9.0)
 
     write_entries("Research", PUBLICATIONS)
