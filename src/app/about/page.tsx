@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageShell } from "@/components/site/page-shell";
 import { SectionHeading } from "@/components/site/section-heading";
-import { ABOUT, COURSEWORK, PUBLICATIONS, SITE, SKILLS } from "@/lib/portfolio";
+import { ABOUT, COURSEWORK, OPEN_SOURCE, PUBLICATIONS, SITE, SKILLS } from "@/lib/portfolio";
 
 export const metadata: Metadata = {
   title: "About",
@@ -65,7 +65,7 @@ export default function AboutPage() {
                   Building MeritVane
                 </Badge>
                 <Badge variant="outline" className="border-blue-600/40 bg-blue-500/10 text-blue-700 dark:text-blue-400">
-                  12 merged OSS PRs
+                  {OPEN_SOURCE.filter((p) => p.status === "merged").length} merged OSS PRs
                 </Badge>
                 <a
                   href={SITE.orcid}
