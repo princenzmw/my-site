@@ -170,8 +170,8 @@ EXPERIENCE: tuple[Entry, ...] = (
 
 OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (10 merged: #4888-#5180)",
-        detail="Dotted filters, path boundary, bin-pack, typing & ruff",
+        repo="apache/iceberg-python (10 merged: #4888-#5180; 2 approved: #5389, #5390)",
+        detail="Dotted filters, path boundary, bin-pack, Puffin DVs, Decimal & typing",
         display_url="github.com/apache/iceberg-python/pull/5179",
         href="https://github.com/apache/iceberg-python/pull/5179",
     ),
@@ -182,10 +182,10 @@ OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
         href="https://github.com/py-pdf/pypdf/pull/4726",
     ),
     OpenSourceItem(
-        repo="translate/translate (3 merged: #6766-#6776; 3 open: #6897-#6899)",
-        detail="PO encoding, safe overwrite, Qt TS & HTML/JSON fixes",
-        display_url="github.com/translate/translate/pull/6776",
-        href="https://github.com/translate/translate/pull/6776",
+        repo="translate/translate (5 merged: #6766-#6899; 5 open: #6897, #6915-#6918)",
+        detail="PO encoding, safe overwrite, Qt TS, MO, JSON & Android fixes",
+        display_url="github.com/translate/translate/pull/6898",
+        href="https://github.com/translate/translate/pull/6898",
     ),
     OpenSourceItem(
         repo="streamlit-extras (#422 merged, #421 open)",
@@ -399,14 +399,14 @@ APPLIED_AI_EXPERIENCE: tuple[Entry, ...] = (
 
 APPLIED_AI_OPEN_SOURCE: tuple[OpenSourceItem, ...] = (
     OpenSourceItem(
-        repo="apache/iceberg-python (10 merged: #4888-#5180)",
-        detail="Dotted filters, path boundary, bin-pack, typing & Ruff rules",
+        repo="apache/iceberg-python (10 merged: #4888-#5180; 2 approved: #5389, #5390)",
+        detail="Dotted filters, path boundary, bin-pack, Puffin DVs, Decimal & Ruff rules",
         display_url="github.com/apache/iceberg-python",
         href="https://github.com/apache/iceberg-python/pulls?q=author%3Aprincenzmw",
     ),
     OpenSourceItem(
-        repo="translate/translate (3 merged, 3 open) & py-pdf/pypdf (2 merged, 2 open)",
-        detail="PO encoding, safe overwrite, Qt TS, PDF /F & mypy fixes",
+        repo="translate/translate (5 merged, 5 open) & py-pdf/pypdf (2 merged, 2 open)",
+        detail="PO/MO/JSON/Android, safe overwrite, Qt TS, PDF /F & mypy fixes",
         display_url="github.com/py-pdf/pypdf",
         href="https://github.com/py-pdf/pypdf/pulls?q=author%3Aprincenzmw",
     ),
@@ -486,7 +486,7 @@ VARIANTS: dict[str, ResumeVariant] = {
         summary=(
             "Software and applied AI engineer shipping Python, TypeScript, and PostgreSQL systems with LLM structured "
             "outputs, hybrid vector search (pgvector, ONNX), MCP servers, and safety evals across East African retail, "
-            "food-price, and privacy tools, with 14 merged open-source Python PRs."
+            "food-price, and privacy tools, with 18 merged open-source Python PRs."
         ),
         experience=APPLIED_AI_EXPERIENCE,
         open_source=APPLIED_AI_OPEN_SOURCE,
@@ -590,8 +590,8 @@ def render_applied_ai_html(variant: ResumeVariant) -> str:
         for s in variant.skills
     )
     os_html = "\n".join([
-        '<li><a href="https://github.com/apache/iceberg-python/pulls?q=author%3Aprincenzmw"><strong>apache/iceberg-python</strong></a> (10 merged: #4888-#5180): Dotted filters, path boundary, bin-pack, typing &amp; Ruff rules</li>',
-        '<li><a href="https://github.com/translate/translate/pulls?q=author%3Aprincenzmw"><strong>translate/translate</strong></a> (3 merged, 3 open) &amp; <a href="https://github.com/py-pdf/pypdf/pulls?q=author%3Aprincenzmw"><strong>py-pdf/pypdf</strong></a> (2 merged, 2 open): PO encoding, overwrite safety, Qt TS, PDF /F &amp; mypy</li>',
+        '<li><a href="https://github.com/apache/iceberg-python/pulls?q=author%3Aprincenzmw"><strong>apache/iceberg-python</strong></a> (10 merged: #4888-#5180; 2 approved: #5389, #5390): Dotted filters, Puffin DVs, Decimal &amp; typing</li>',
+        '<li><a href="https://github.com/translate/translate/pulls?q=author%3Aprincenzmw"><strong>translate/translate</strong></a> (5 merged, 5 open) &amp; <a href="https://github.com/py-pdf/pypdf/pulls?q=author%3Aprincenzmw"><strong>py-pdf/pypdf</strong></a> (2 merged, 2 open): PO/MO/JSON, overwrite safety, Qt TS, PDF /F &amp; mypy</li>',
         '<li><a href="https://github.com/arnaudmiribel/streamlit-extras/pulls?q=author%3Aprincenzmw"><strong>streamlit-extras</strong></a> (#422 merged, #421 open), <a href="https://github.com/narwhals-dev/narwhals/pulls?q=author%3Aprincenzmw"><strong>narwhals</strong></a> (3 open) &amp; <a href="https://github.com/vega/altair/pulls?q=author%3Aprincenzmw"><strong>vega/altair</strong></a> (#4202 open): Windows build, PyArrow &amp; interval fixes</li>',
     ])
 
